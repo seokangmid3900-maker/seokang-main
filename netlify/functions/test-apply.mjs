@@ -27,15 +27,15 @@ export default async (req) => {
   const slot = clean(d.slot, 5);
   const app = {
     type: "추가 반배치", event: EVENT.id, slot,
-    studentName: clean(d.studentName, 30), school: clean(d.school, 40), grade: "초6 (예비중1)",
-    member: clean(d.member, 20), parentName: clean(d.parentName, 30), parentPhone: clean(d.parentPhone, 20),
+    studentName: clean(d.studentName, 30), school: clean(d.school, 40) || "미입력", grade: "초6 (예비중1)",
+    member: clean(d.member, 20) || "미입력", parentName: clean(d.parentName, 30), parentPhone: clean(d.parentPhone, 20),
     study: clean(d.study, 30), progress: clean(d.progress, 60), memo: clean(d.memo, 500),
     referrer: clean(d.referrer, 30), source: clean(d.source, 30) || "진단평가 페이지",
     adConsent: d.adConsent === true, adConsentAt: d.adConsent === true ? new Date().toISOString() : null,
     method: "진단평가 후 결과 상담", when: `${EVENT.dateLabel} ${slot}`, days: "",
   };
   if (!EVENT.slots[slot]) return json({ ok: false, message: "회차를 선택해 주세요." }, 400);
-  if (!app.studentName || !app.school || !app.member) return json({ ok: false, message: "필수 항목을 모두 입력해 주세요." }, 400);
+  if (!app.studentName) return json({ ok: false, message: "필수 항목을 모두 입력해 주세요." }, 400);
   if (!/^01\d-\d{3,4}-\d{4}$/.test(app.parentPhone)) return json({ ok: false, message: "학부모 연락처를 확인해 주세요." }, 400);
   if (d.agree !== true) return json({ ok: false, message: "개인정보 수집·이용에 동의해 주세요." }, 400);
 

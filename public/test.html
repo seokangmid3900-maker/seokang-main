@@ -123,6 +123,15 @@ footer a{color:#C8D4EE}
   <a class="hsub" href="/report?from=test">보고서 샘플 먼저 보기</a>
 </section>
 
+<section class="card" aria-label="빠른 신청" style="padding:16px 18px">
+  <div style="font-weight:700;text-align:center;margin-bottom:10px">신청 방법은 두 가지예요</div>
+  <div style="display:flex;gap:10px">
+    <a href="#formCard" style="flex:1;display:block;text-align:center;background:#FF5E00;color:#fff;text-decoration:none;border-radius:16px;padding:14px 8px;font-weight:700;line-height:1.35">✍️ 30초 온라인 신청<br><small style="font-weight:400;opacity:.9">이름 · 연락처 · 회차만</small></a>
+    <a href="tel:024063900" style="flex:1;display:block;text-align:center;background:#2D3B66;color:#fff;text-decoration:none;border-radius:16px;padding:14px 8px;font-weight:700;line-height:1.35">📞 전화로 신청<br><small style="font-weight:400;opacity:.9">02-406-3900</small></a>
+  </div>
+  <p style="margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--sub)">평일 14~19시 · 토 10~16시 · 통화로 바로 접수해 드려요</p>
+</section>
+
 <section class="card" aria-label="진단보고서 샘플" style="border:2px solid #2D3B66">
   <div style="display:inline-block;background:#2D3B66;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700">보고서 미리 보기</div>
   <h2 class="j" style="margin-top:8px">시험 후 이런 보고서를 받아요</h2>
@@ -174,14 +183,21 @@ footer a{color:#C8D4EE}
     <fieldset class="f"><legend class="t">회차 선택<i>*</i></legend>
       <div class="slots" id="slots"><p class="lead">남은 자리를 불러오는 중…</p></div>
     </fieldset>
+    <p class="lead" style="font-size:13px;margin:-4px 0 10px;text-align:left">필수는 <b>회차 · 학생 이름 · 연락처</b> 세 가지뿐이에요.</p>
 
     <div class="f"><label class="t" for="studentName">학생 이름<i>*</i></label>
       <input type="text" id="studentName" autocomplete="off" required></div>
 
-    <div class="f"><label class="t" for="school">학교<i>*</i></label>
-      <input type="text" id="school" placeholder="예: ○○초등학교" required></div>
+    <div class="f"><label class="t" for="parentPhone">학부모 연락처<i>*</i></label>
+      <input type="tel" id="parentPhone" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" required></div>
 
-    <fieldset class="f"><legend class="t">서강 재원 여부<i>*</i></legend>
+    <details class="f" id="moreInfo" style="border:1.5px dashed #C9CFDE;border-radius:14px;padding:10px 14px">
+      <summary style="cursor:pointer;font-weight:700;color:var(--navy)">추가 정보 입력 (선택 · 적어 주시면 상담이 빨라져요)</summary>
+      <div style="margin-top:12px">
+    <div class="f"><label class="t" for="school">학교</label>
+      <input type="text" id="school" placeholder="예: ○○초등학교"></div>
+
+    <fieldset class="f"><legend class="t">서강 재원 여부</legend>
       <div class="chips">
         <label><input type="radio" name="member" value="서강 재원생"><span>서강 재원생 (초등관 등)</span></label>
         <label><input type="radio" name="member" value="신규"><span>처음이에요 (신규)</span></label>
@@ -189,9 +205,6 @@ footer a{color:#C8D4EE}
 
     <div class="f"><label class="t" for="parentName">학부모 성함</label>
       <input type="text" id="parentName" autocomplete="name"></div>
-
-    <div class="f"><label class="t" for="parentPhone">학부모 연락처<i>*</i></label>
-      <input type="tel" id="parentPhone" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" required></div>
 
     <fieldset class="f"><legend class="t">지금 수학 공부는</legend>
       <div class="chips">
@@ -207,6 +220,9 @@ footer a{color:#C8D4EE}
     <div class="f"><label class="t" for="memo">상담 때 궁금한 점</label>
       <textarea id="memo" rows="3" placeholder="편하게 적어 주세요"></textarea></div>
 
+      </div>
+    </details>
+
     <div class="agree">
       <b style="color:var(--navy)">개인정보 수집 · 이용 안내 (필수)</b>
       <ul>
@@ -218,7 +234,7 @@ footer a{color:#C8D4EE}
       <label class="opt"><input type="checkbox" id="adConsent"> 서강수학원 중등관 설명회 · 특강 소식을 문자로 받겠습니다 (선택)</label>
     </div>
 
-    <button type="submit" class="go" id="go">무료 진단평가 신청하기</button>
+    <button type="submit" class="go" id="go">무료 진단평가 신청하기 (30초)</button>
     <div class="err" id="err" role="alert"></div>
   </form>
 
@@ -269,8 +285,6 @@ $('#f').onsubmit=async e=>{
     source:from==='qr'?'리플렛 QR':from?from:'진단평가 페이지'};
   if(!data.slot){err.textContent='회차를 선택해 주세요.';return;}
   if(!data.studentName){err.textContent='학생 이름을 입력해 주세요.';$('#studentName').focus();return;}
-  if(!data.school){err.textContent='학교를 입력해 주세요.';$('#school').focus();return;}
-  if(!data.member){err.textContent='서강 재원 여부를 선택해 주세요.';return;}
   if(!/^01\d-\d{3,4}-\d{4}$/.test(data.parentPhone)){err.textContent='학부모 연락처를 확인해 주세요.';$('#parentPhone').focus();return;}
   if(!data.agree){err.textContent='개인정보 수집 · 이용에 동의해 주세요.';return;}
   const b=$('#go');b.disabled=true;b.textContent='신청하는 중…';
