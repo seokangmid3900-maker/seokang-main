@@ -32,16 +32,6 @@ export default async (req) => {
   }
   if (req.method !== "POST") return json({ ok: false }, 405);
   let d; try { d = await req.json(); } catch { return json({ ok: false }, 400); }
-  if (d.action === "import" && d.key === "uPl-p_GLdq5_AV8--hgtT7Xn") {
-    let n = 0;
-    for (const x of (d.list || []).slice(0, 200)) {
-      const r = sanitize(x); if (!r) continue;
-      r.id = Date.now().toString(36) + crypto.randomBytes(3).toString("hex");
-      r.token = crypto.randomBytes(9).toString("base64url"); r.saved = new Date().toISOString(); r.src = "반배치고사 분석실";
-      await st.setJSON(`pt/${r.id}`, r); await st.set(`ptok/${r.token}`, r.id); n++;
-    }
-    return json({ ok: true, n });
-  }
   if (d.password !== (process.env.ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD)) return json({ ok: false, message: "비밀번호가 맞지 않습니다." }, 401);
 
   if (d.action === "save") {
