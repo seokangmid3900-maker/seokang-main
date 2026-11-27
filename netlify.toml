@@ -1,7 +1,7 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
-  command = 'sed -i "s#__SITE_URL__#${URL}#g" public/index.html public/leaflet.html public/test.html public/fold.html public/report.html'
+  command = 'sed -i "s#__SITE_URL__#${URL}#g" public/index.html public/leaflet.html public/test.html public/fold.html public/report.html public/diag.html'
 
 [functions]
   node_bundler = "esbuild"
@@ -24,4 +24,14 @@
 [[redirects]]
   from = "/report"
   to = "/report.html"
+  status = 200
+
+[[redirects]]
+  from = "/diag"
+  to = "/diag.html"
+  status = 200
+
+[[redirects]]
+  from = "/pt"
+  to = "/pt.html"
   status = 200

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>수학 진단 분석지 | 서강수학원 본관</title>
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#2D3B66;--deep:#1E2540;--or:#FF7A00;--ord:#E05A00;--orl:#FFE2C7;--orp:#FFF4EA;--soft:#F2F3F7;--line:#E2E4EB;--sub:#5E6478}
+html,body{margin:0}
+body{background:#2D3B66;font-family:'Noto Sans KR','Gowun Dodum',sans-serif;color:var(--deep);-webkit-text-size-adjust:100%;padding-bottom:84px}
+.j{font-family:'Jua',sans-serif;font-weight:400}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px 28px}
+.page{background:#fff;border-radius:18px;padding:22px 18px 20px;margin-bottom:14px;position:relative;overflow:hidden}
+.sample{position:absolute;right:-34px;top:16px;background:var(--or);color:#fff;font-size:11px;font-weight:900;letter-spacing:2px;padding:4px 40px;-webkit-transform:rotate(38deg);transform:rotate(38deg)}
+.kick{font-size:11px;letter-spacing:2.5px;font-weight:900;color:var(--or)}
+h1,h2{margin:4px 0 0;font-family:'Jua',sans-serif;font-weight:400;color:var(--navy)}
+h1{font-size:28px}h2{font-size:24px}
+.pg{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:3px 12px}
+.band{background:var(--navy);color:#fff;border-radius:999px;text-align:center;font-family:'Jua',sans-serif;font-size:16px;padding:8px 12px;margin:18px 0 12px}
+.info{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:12px -4px 0}
+.info span{margin:3px 4px;font-size:13px}.info b{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;font-size:11.5px;padding:2px 9px;margin-right:5px}
+.top{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -6px}
+.top>div{margin:0 6px}
+.ringbox{width:170px;text-align:center}
+.ring{position:relative;width:150px;height:150px;margin:0 auto}
+.ring svg{display:block}
+.ring .num{position:absolute;left:0;right:0;top:44px;text-align:center;font-family:'Jua',sans-serif;font-size:52px;line-height:1;color:var(--navy)}
+.ring .of{position:absolute;left:0;right:0;top:100px;text-align:center;font-size:12px;color:var(--sub)}
+.ringbox p{margin:8px 0 0;font-size:13px;font-weight:700}
+.opts{-webkit-box-flex:1;flex:1;min-width:250px}
+.opt{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;border-radius:14px;background:var(--soft);padding:10px 12px;margin-bottom:8px;border:2px solid transparent}
+.opt .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:13px;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;-webkit-flex-shrink:0;flex-shrink:0;margin-right:10px}
+.opt b{display:block;font-size:15px}.opt small{display:block;font-size:12px;color:var(--sub)}
+.opt .tag{margin-left:auto;font-size:11.5px;font-weight:900;color:var(--ord);white-space:nowrap;padding-left:6px}
+.opt.rec{background:var(--orp);border-color:var(--or)}
+.opt.rec .n{background:var(--or)}
+.opt.rec .tag{background:var(--or);color:#fff;border-radius:999px;padding:3px 10px}
+.opt.dash{background:#fff;border:2px dashed #FFC08A}
+.kpis{display:-webkit-box;display:flex;margin:6px -4px 0}
+.kpi{-webkit-box-flex:1;flex:1;background:var(--soft);border-radius:12px;margin:0 4px;padding:10px 4px;text-align:center}
+.kpi small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+.kpi b{display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:26px;color:var(--navy);margin-top:2px}
+.kpi b em{font-style:normal;font-size:13px;color:var(--sub)}
+.kpi.o b{color:var(--or)}
+.sb{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:8px 0}
+.sb>span{width:96px;font-size:13px;font-weight:700;-webkit-flex-shrink:0;flex-shrink:0}
+.sb>em{width:40px;text-align:right;font-style:normal;font-size:13px;font-weight:900;-webkit-flex-shrink:0;flex-shrink:0}
+.track{-webkit-box-flex:1;flex:1;height:16px;border-radius:999px;background:var(--soft);overflow:hidden;display:-webkit-box;display:flex}
+.seg{height:100%;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.c1{background:var(--navy)}.c2{background:#FFC08A}.c3{background:var(--or)}.c4{background:var(--line)}
+.legend{font-size:11.5px;color:var(--sub);margin-top:4px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.two{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -6px}
+.two>div{-webkit-box-flex:1;flex:1;min-width:260px;margin:6px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.two h3{margin:0 0 8px;font-size:15px}
+.flow{display:-webkit-box;display:flex;height:30px;border-radius:8px;overflow:hidden;margin-bottom:6px}
+.flow div{width:0;color:#fff;font-weight:900;font-size:13px;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.chip{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;font-size:13px;margin:6px 0}
+.chip b{display:inline-block;border-radius:999px;font-size:11px;padding:2px 9px;color:#fff;margin-right:8px;-webkit-flex-shrink:0;flex-shrink:0}
+.chip .g{background:var(--navy)}.chip .w{background:var(--or)}
+.opinion{border:2px solid var(--or);background:var(--orp);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.7}
+.opinion h3{margin:0 0 4px;color:var(--ord);font-size:15px}
+.note{font-size:13px;color:var(--sub);line-height:1.6;margin:8px 0 0}
+.radarrow{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;align-items:center}
+.radar{width:230px;margin:0 auto}
+.radar .poly{-webkit-transform-origin:115px 110px;transform-origin:115px 110px;-webkit-transform:scale(0);transform:scale(0);transition:transform 1.1s cubic-bezier(.3,1.3,.5,1)}
+.in .radar .poly{-webkit-transform:scale(1);transform:scale(1)}
+.ubars{-webkit-box-flex:1;flex:1;min-width:260px}
+.ub{margin:6px 0 10px}.ub .h{display:-webkit-box;display:flex;font-size:13.5px;font-weight:700}.ub .h em{margin-left:auto;font-style:normal;color:var(--sub)}.ub .h em b{color:var(--or)}
+.ub .t{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:4px}.ub .t div{height:100%;width:0;border-radius:999px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.qmap{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:12.5px}
+.qmap th{background:var(--navy);color:#fff;font-weight:700;padding:6px;border-radius:8px;font-size:12px}
+.qmap td{background:var(--soft);padding:6px;vertical-align:middle}
+.qmap td:first-child{font-weight:700;border-radius:8px 0 0 8px;white-space:nowrap;width:28%}
+.qmap td:last-child{border-radius:0 8px 8px 0}
+.q{position:relative;display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:7px;background:var(--navy);color:#fff;font-weight:900;font-size:12px;margin:2px;-webkit-transform:scale(0);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.q.x{background:#fff;color:var(--ord);border:2px solid var(--or);line-height:22px}
+.q.h:after{content:"";position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#FFB067;border:2px solid #fff}
+.in .q{-webkit-transform:scale(1);transform:scale(1)}
+.cols{display:-webkit-box;display:flex;-webkit-box-align:end;align-items:flex-end;height:150px;padding:0 6px;border-bottom:2px solid var(--line)}
+.col{-webkit-box-flex:1;flex:1;text-align:center;margin:0 10px}
+.col .v{font-family:'Jua',sans-serif;font-size:20px;color:var(--navy)}
+.col .bar{height:0;border-radius:8px 8px 0 0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.colx{display:-webkit-box;display:flex;padding:0 6px}.colx span{-webkit-box-flex:1;flex:1;text-align:center;font-size:12px;color:var(--sub);margin:4px 10px 0}
+.time .t{height:14px;border-radius:999px;background:var(--soft);overflow:hidden;margin:16px 0 6px}.time .t div{height:100%;width:0;background:var(--navy);border-radius:999px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.time .ax{display:-webkit-box;display:flex;font-size:12px;color:var(--sub)}.time .ax b{margin:0 auto;color:var(--navy);font-size:15px}
+.h5{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:justify;justify-content:space-between}
+.h5>div{width:19%;min-width:92px;text-align:center;margin-bottom:8px}
+.donut{position:relative;width:64px;height:64px;margin:0 auto}
+.donut span{position:absolute;left:0;right:0;top:18px;font-family:'Jua',sans-serif;font-size:24px;color:var(--ord)}
+.donut circle.p{stroke-dasharray:0 176;transition:stroke-dasharray 1s ease}
+.h5 b{display:block;font-size:13px;margin-top:4px}.h5 small{display:block;font-size:11px;color:var(--sub);line-height:1.4}
+.lead{border:2px solid var(--or);background:var(--orp);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
+.lead b{color:var(--ord)}
+.wrong{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px}
+.wc{width:calc(50% - 10px);min-width:270px;-webkit-box-flex:1;flex:1 1 270px;margin:5px;border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.wc .hd{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+.wc .no{width:30px;height:30px;border-radius:50%;border:2px solid var(--or);color:var(--ord);font-weight:900;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;margin-right:8px;-webkit-flex-shrink:0;flex-shrink:0}
+.wc .ti b{display:block;font-size:14.5px}.wc .ti small{font-size:11.5px;color:var(--sub)}
+.wc .cause{margin-left:auto;background:var(--or);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.ans{font-size:13px;margin:8px 0 4px}.ans span{display:inline-block;background:var(--soft);border-radius:6px;padding:2px 8px;margin-right:6px}.ans s{color:var(--sub)}
+.wc p{margin:2px 0;font-size:12.5px;line-height:1.55}.wc p.rx b{color:var(--ord)}
+.plan{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px;position:relative}
+.wk{-webkit-box-flex:1;flex:1 1 140px;margin:4px;text-align:center}
+.wk .c{width:44px;height:44px;margin:0 auto;border-radius:50%;border:3px solid var(--navy);color:var(--navy);font-weight:900;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;background:#fff}
+.wk.last .c{border-color:var(--or);background:var(--or);color:#fff}
+.wk b{display:block;margin-top:6px;font-size:14px}
+.wk p{background:var(--soft);border-radius:10px;padding:8px;font-size:12px;line-height:1.5;margin:6px 0 0;text-align:left}
+.contact{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:10px -5px 0}
+.contact>div{-webkit-box-flex:1;flex:1 1 260px;margin:5px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.8}
+.contact .ph{font-family:'Jua',sans-serif;font-size:24px;color:var(--navy)}
+.foot{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:justify;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:16px;border-top:1px solid var(--line);padding-top:8px}
+.cta{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:-webkit-box;display:flex;z-index:50}
+.cta a{-webkit-box-flex:1;flex:1;margin:0 4px;border-radius:999px;text-align:center;text-decoration:none;font-weight:900;font-size:15px;padding:13px 6px}
+.cta .a{background:var(--or);color:#fff}.cta .b{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.intro{color:#fff;text-align:center;padding:8px 10px 14px}
+.intro h1{color:#fff;font-size:24px}.intro p{margin:6px 0 0;font-size:13.5px;color:#C9D2EA;line-height:1.6}
+.rv{opacity:1}
+.js .rv{opacity:0;-webkit-transform:translateY(18px);transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in,.shown .rv{opacity:1;-webkit-transform:none;transform:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+body{padding-bottom:30px}
+.js .rv{opacity:1;transform:none}
+.q{-webkit-transform:scale(1)!important;transform:scale(1)!important}
+.bar{background:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.bar b{font-family:'Jua';font-weight:400;color:var(--navy);font-size:16px;margin-right:auto}
+.btn{border:0;border-radius:999px;font-weight:900;font-size:14px;padding:10px 16px;cursor:pointer;background:var(--navy);color:#fff;font-family:inherit}
+.btn.o{background:var(--or)}.btn.w{background:#fff;color:var(--navy);border:2px solid var(--navy)}.btn.s{padding:6px 12px;font-size:12.5px}
+.btn.r{background:#fff;color:#c0392b;border:1.5px solid #e3b3ad}
+input.t,select.t,textarea.t{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;background:#fff}
+textarea.t{min-height:110px;line-height:1.6}
+.lb{display:block;font-size:13px;font-weight:900;color:var(--navy);margin:12px 0 5px}
+.g2{display:flex;gap:8px}.g2>div{flex:1}
+.ex{display:flex;flex-wrap:wrap;margin:0 -4px}
+.ex button{flex:1 1 30%;min-width:120px;margin:4px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 6px;font-family:inherit;cursor:pointer;text-align:center}
+.ex button b{display:block;font-family:'Jua';font-weight:400;font-size:17px;color:var(--navy)}.ex button small{font-size:11.5px;color:var(--sub)}
+.ex button.on{border-color:var(--or);background:var(--orp)}
+.qg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.qb{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 2px;text-align:center;cursor:pointer;font-family:inherit}
+.qb b{display:block;font-size:17px;color:var(--navy)}.qb small{display:block;font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qb.x{border-color:var(--or);background:var(--orp)}.qb.x b{color:var(--ord)}
+.qb select{margin-top:4px;width:100%;min-width:0;font-size:11px;border:1px solid #FFC08A;border-radius:6px;background:#fff;padding:2px 0}
+.live{position:sticky;bottom:0;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-top:14px}
+.live .s{font-family:'Jua';font-size:30px}.live small{color:#C9D2EA}
+.row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 2px;flex-wrap:wrap}
+.row .nm{font-weight:900;font-size:15px}.row .meta{font-size:12px;color:var(--sub)}.row .sc{font-family:'Jua';font-size:22px;color:var(--navy);margin-left:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;z-index:99}
+.muted{color:var(--sub);font-size:13px}
+.utab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.utab th,.utab td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}.utab th{color:var(--sub);font-weight:700}
+.utab td:first-child{text-align:left;font-weight:700}
+.kc{font-size:12px;color:var(--sub);margin:4px 0 0;line-height:1.5}
+.tw{overflow-x:auto}.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+.dt th{background:var(--navy);color:#fff;padding:6px 4px;font-weight:700}.dt td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center;vertical-align:middle}
+.dt td.kk{text-align:left;color:var(--sub);font-size:11.5px;line-height:1.45;padding-top:0}.dt tr:not(.kr) td{border-bottom:0;padding-bottom:3px}.dt td.un{text-align:left;font-weight:700}.dt .kp{display:none}.dt small.ty{color:var(--sub);font-weight:400;font-size:10.5px}.dt tr.xr td{background:var(--orp)}.dt small{font-size:10px;color:var(--ord)}
+.mk{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;font-weight:900}.mk.o{background:var(--navy);color:#fff}.mk.x{border:2px solid var(--or);color:var(--ord);line-height:18px}
+.segs{display:flex;gap:10px;align-items:flex-end}.segs>div{flex:1;text-align:center}.segs b{font-family:'Jua';font-weight:400;font-size:22px;color:var(--navy)}
+.sbar{height:110px;background:var(--soft);border-radius:10px;display:flex;align-items:flex-end;overflow:hidden;margin:4px 0}.sbar i{display:block;width:100%;background:linear-gradient(var(--or),var(--navy));border-radius:10px}.segs small{font-size:12px;color:var(--sub)}
+.lvrow{display:flex;gap:8px}.lv{flex:1;border:2px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;position:relative}.lv .lc{width:30px;height:30px;line-height:30px;margin:0 auto 4px;border-radius:50%;background:#C9CEDC;color:#fff;font-weight:900}.lv b{display:block;font-size:15px}.lv small{font-size:11px;color:var(--sub)}
+.lv.on{border-color:var(--or);background:var(--orp)}.lv.on .lc{background:var(--or)}.lv span{position:absolute;top:-9px;right:6px;background:var(--or);color:#fff;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 8px}
+.flowx{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.flowx i{font-style:normal;color:var(--or);font-weight:900}.fx{flex:1;min-width:70px;background:var(--soft);border-radius:10px;padding:8px 6px;font-size:12px;font-weight:700;text-align:center}.fx em{display:block;font-style:normal;color:var(--or);font-size:11px}.fx.end{background:var(--navy);color:#fff}
+.kv{display:flex;flex-wrap:wrap;gap:8px}.kv>div{flex:1 1 220px;background:var(--soft);border-radius:14px;padding:10px 12px}.kv small{font-size:11.5px;color:var(--sub);font-weight:700}.kv b{display:block;font-family:'Jua';font-weight:400;font-size:20px;color:var(--navy)}.kv p{margin:3px 0 0;font-size:12.5px;line-height:1.5}
+.steps3{display:flex;gap:6px;margin-top:8px}.steps3>div{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:8px}.steps3 b{color:var(--ord);font-size:13px}.steps3 p{margin:3px 0 0;font-size:12px;line-height:1.45}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg>div{background:var(--soft);border-radius:12px;padding:10px}.mg b{color:var(--navy);font-size:14px}.mg p{margin:3px 0 0;font-size:12px;line-height:1.5}
+.road{display:flex;gap:4px;overflow-x:auto}.rs{flex:1;min-width:50px;text-align:center;border-radius:10px;background:var(--soft);padding:8px 2px}.rs small{display:block;font-size:10.5px;color:var(--sub)}.rs b{font-size:13px;color:var(--navy)}.rs.on{background:var(--or)}.rs.on b,.rs.on small{color:#fff}
+.two p.kc{font-size:12.5px;color:var(--deep)}
+@page{size:A4 landscape;margin:8mm 10mm}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:none!important;animation:none!important}
+html,body{background:#fff!important;padding:0!important;margin:0}
+.bar,.noprint,.cta{display:none!important}
+.wrap{max-width:none;width:277mm;margin:0;padding:0}
+.page{width:276mm;height:192mm;overflow:hidden;border-radius:0;margin:0;padding:0 0 2mm;box-shadow:none;overflow:hidden;break-after:page;page-break-after:always}
+.page:last-child{break-after:auto;page-break-after:auto}
+.kick{font-size:9px}h1{font-size:22px}h2{font-size:20px}.pg{font-size:10.5px;margin-top:4px}
+.info{margin-top:6px}.info span{font-size:11.5px;margin:2px 4px}
+.band{font-size:12.5px;padding:4px 10px;margin:8px 0 6px}
+.ring{width:120px;height:120px}.ring svg{width:120px;height:120px}.ring .num{top:34px;font-size:42px}.ring .of{top:80px}.ringbox{width:140px}
+.opt{padding:6px 10px;margin-bottom:5px}.opt b{font-size:13.5px}.opt small{font-size:11px}
+.kpi{padding:6px 4px}.kpi b{font-size:21px}
+.two>div{padding:8px 12px;margin:4px 6px}.chip{margin:3px 0;font-size:12px}
+.kv>div{padding:7px 10px}.kv b{font-size:17px}.kv p{font-size:11.5px}
+.opinion{margin-top:8px;padding:9px 12px;font-size:12.5px;line-height:1.6}
+.ub{margin:3px 0 6px}.ub .h{font-size:12.5px}.note{font-size:11.5px;margin-top:5px}
+.qmap{border-spacing:0 3px;font-size:11.5px}.qmap td{padding:4px 6px}.q{width:22px;height:22px;line-height:22px;font-size:11px}.q.x{line-height:18px}
+.segs b{font-size:16px}.sbar{height:42px}.segs small br{display:none}
+.dt{font-size:10.5px}.dt th{padding:3px}.dt td{padding:2px 4px}.dt td.kk{font-size:10px;line-height:1.35}.mk{width:16px;height:16px;line-height:16px;font-size:10px}.mk.x{line-height:12px}
+.dt tr{break-inside:avoid;page-break-inside:avoid}.dt tr.kr{display:none}.dt .kp{display:table-cell;text-align:left;font-size:9.5px;color:var(--sub);line-height:1.3}.dt td.un{white-space:nowrap}.dt tr:not(.kr) td{border-bottom:1px solid var(--line);padding:2px 4px}.dt td small{display:none}.dt td.un br{display:none}.dt small.ty{margin-left:4px}
+.h5>div{min-width:0;width:19%}.donut{width:52px;height:52px}.donut svg{width:52px;height:52px}.donut span{top:13px;font-size:20px}.h5 b{font-size:11.5px}.h5 small{font-size:9.5px}
+.wrong{margin:0 -4px;display:block}.wc{display:inline-block;vertical-align:top;width:calc(50% - 8px);min-width:0;margin:4px;padding:8px 10px;break-inside:avoid;page-break-inside:avoid}.wc .ti b{font-size:13px}.ans{font-size:11.5px;margin:5px 0 3px}.wc p{font-size:11px;line-height:1.45}
+.wk .c{width:30px;height:30px}.steps3{margin-top:5px}.steps3>div{padding:5px 7px}.wk b{font-size:12.5px;margin-top:3px}.wk p{font-size:11px;padding:6px}
+.lv{padding:4px}.lv .lc{width:20px;height:20px;line-height:20px;font-size:11px;margin-bottom:2px}.lv b{font-size:13px}.kv b{font-size:15px}.mg p{line-height:1.35}.page.lastp .band{margin:6px 0 5px}.lead{padding:8px 12px;font-size:12px;line-height:1.55}
+.fx{padding:6px 4px;font-size:11px}.steps3 p,.mg p{font-size:11px}.mg{gap:6px;grid-template-columns:1fr 1fr 1fr}.mg>div{padding:7px 9px}.mg b{font-size:12.5px}
+.rs{min-width:0;padding:5px 2px}.rs b{font-size:11.5px}.road{overflow:visible}
+.two p.kc{font-size:11.5px}.two h3{font-size:13px;margin-bottom:4px}
+.road+.note{display:none}.contact{margin-top:6px}.contact>div{padding:6px 12px;font-size:11.5px;line-height:1.5}.contact .ph{font-size:20px}
+.foot{margin-top:4px;padding-top:3px;font-size:9px}.page.lastp .foot{display:none}.pin>.kick,.pin>h1,.pin>.pg,.pin>.info{column-span:all}.pin>.pg{display:inline-block;margin-bottom:2px}.pin>.info{margin-bottom:4px}.foot{column-span:all}.page .band:first-of-type{margin-top:4px}.page.lastp{break-after:auto;page-break-after:auto}.pin{column-count:2;column-gap:8mm;column-fill:auto;transform-origin:0 0;transform:scale(var(--sc,1));width:calc(276mm / var(--sc,1));height:calc(192mm / var(--sc,1))}.page.flow{height:auto;overflow:visible}.page.flow .pin{transform:none!important;width:auto!important;height:auto!important;column-fill:balance}
+.band,.ub,.two>div,.kv>div,.lead,.opinion,.mg>div,.wk,.contact>div,.segs,.flowx,.lvrow,.qmap tr{break-inside:avoid;page-break-inside:avoid}
+.band{break-after:avoid;page-break-after:avoid}
+}
+</style></head>
+<body>
+<div class="bar noprint"><div class="in"><b>서강수학원 본관 · 진단 분석지</b><span id="barBtns"></span></div></div>
+<div class="wrap" id="app"></div>
+<script>
+var TESTS=[{"id": "e62-a", "code": "6-2", "name": "A형", "range": "분모가 같고 분자끼리 나누어떨어지는 (분수)÷(분수) ~ 비례배분의 활용", "units": ["분수의 나눗셈", "소수의 나눗셈", "공간과 입체", "비례식과 비례배분"], "q": [{"n": 1, "t": "단답형", "a": "4상자", "u": 0, "k": "7/12÷1/12=7(상자) → 7−3=4"}, {"n": 2, "t": "단답형", "a": "1 1/10", "u": 0, "k": "한 칸 (7/9−1/3)÷8=1/18 → ㉠=11/18 → 11/18÷5/9=11/10"}, {"n": 3, "t": "단답형", "a": "7", "u": 1, "k": "20.502÷3.3=6.21272… → 셋째 자리부터 2, 7 반복 → 짝수째 7"}, {"n": 4, "t": "단답형", "a": "10개", "u": 1, "k": "19.2÷2=9.6 → 남는 모래도 담아야 하므로 10개"}, {"n": 5, "t": "단답형", "a": "6.55", "u": 1, "k": "어떤 수=451.52÷8.3=54.4 → 54.4÷8.3=6.554… → 6.55"}, {"n": 6, "t": "선택형", "a": "㉣", "u": 2, "k": "위에서 본 모양에 층수 표시(3, 2, 1 / 1) → ㉣"}, {"n": 7, "t": "선택형", "a": "㉡", "u": 2, "k": "앞에서 본 모양을 각각 그리면 ㉡만 다름"}, {"n": 8, "t": "단답형", "a": "9개", "u": 2, "k": "위에서 본 모양 각 자리 1, 1, 1, 3, 3 → 9개"}, {"n": 9, "t": "선택형", "a": "㉠", "u": 3, "k": "7:9의 전항·후항에 5를 곱하면 35:45 → ㉠"}, {"n": 10, "t": "단답형", "a": "5일", "u": 3, "k": "4월은 30일 → 30×1/6=5(일)"}, {"n": 11, "t": "단답형", "a": "4400만 원", "u": 3, "k": "6000:5000=6:5 → ㉮ 2400만 원이 6/11 → 전체 4400만 원"}, {"n": 12, "t": "단답형", "a": "180걸음", "u": 0, "k": "150÷5/6=150×6/5=180"}, {"n": 13, "t": "단답형", "a": "8 8/9 시간", "u": 0, "k": "8÷9/10=80/9=8 8/9"}, {"n": 14, "t": "단답형", "a": "3.614 cm", "u": 1, "k": "밑변=15.9×2÷8.8=3.6136… → 3.614"}, {"n": 15, "t": "단답형", "a": "25초", "u": 1, "k": "414.1+98.4=512.5(m), 1초에 1230÷60=20.5(m) → 25초"}, {"n": 16, "t": "단답형", "a": "6개", "u": 2, "k": "앞(3,2,3)·옆(3,2,1) 모양을 지키는 최소 9개만 남김 → 15−9=6"}, {"n": 17, "t": "단답형", "a": "1.5", "u": 3, "k": "㉮×0.5=㉯×0.75 → ㉮÷㉯=0.75÷0.5=1.5"}, {"n": 18, "t": "단답형", "a": "2.4 km", "u": 3, "k": "6×40000=240000(cm)=2.4km"}, {"n": 19, "t": "단답형", "a": "20 L", "u": 0, "k": "6÷3/4=8(L), 10÷5/6=12(L) → 8+12=20"}, {"n": 20, "t": "단답형", "a": "45개", "u": 2, "k": "홀수째 2, 4, 6, …, 짝수째 1, 2, 3, … → 30+15=45"}]}, {"id": "m11-pre", "code": "1-1", "name": "일차방정식 전", "range": "소수와 합성수 ~ 일차식의 덧셈과 뺄셈", "units": ["소인수분해", "정수와 유리수", "문자와 식"], "q": [{"n": 1, "t": "선택형", "a": "④", "u": 0, "k": "① 0은 약수 아님 ② 4의 약수는 3개 ③ 1은 소수·합성수 아님 ⑤ 2는 짝수"}, {"n": 2, "t": "단답형", "a": "18", "u": 0, "k": "72=2³×3² → 2×(제곱수)를 곱함 → 2, 8, 18 중 두 자리는 18"}, {"n": 3, "t": "단답형", "a": "1", "u": 0, "k": "2³×3ᵃ×5² → 4×(a+1)×3=24 → a=1"}, {"n": 4, "t": "단답형", "a": "5", "u": 0, "k": "최대공약수 2²×3² → b=2, 최소공배수 2³×3³ → a=3"}, {"n": 5, "t": "단답형", "a": "11/2", "u": 1, "k": "a=−b, a=b−11 → −b=b−11 → b=11/2"}, {"n": 6, "t": "단답형", "a": "21", "u": 1, "k": "4.5+3/8+1/8+6.5=23/2 → a=2, b=23 → 23−2"}, {"n": 7, "t": "단답형", "a": "5", "u": 1, "k": "a=−5 2/7+4=−9/7, b=4−2/3=10/3 → −1, 0, 1, 2, 3"}, {"n": 8, "t": "단답형", "a": "24", "u": 1, "k": "M=5−(−7)=12, m=−5−7=−12 → 12−(−12)=24"}, {"n": 9, "t": "단답형", "a": "45/8", "u": 1, "k": "A=16×(−3/10)÷(−27)=8/45 → 역수 45/8"}, {"n": 10, "t": "단답형", "a": "−1/3", "u": 1, "k": "1/3−5/6=−1/2 → (−3/2)×□×(−2)=3□=−1"}, {"n": 11, "t": "선택형", "a": "③", "u": 2, "k": "① 3/(ab) ② −b/(4a) ④ 6−a/b ⑤ −2a/b"}, {"n": 12, "t": "선택형", "a": "④", "u": 2, "k": "할인한 가격 5000(1−x/100)+3000(1−y/100)원"}, {"n": 13, "t": "단답형", "a": "−50", "u": 2, "k": "25+5×5×(−3)=25−75=−50"}, {"n": 14, "t": "단답형", "a": "−26/3", "u": 2, "k": "2÷(3/2)=4/3, 25÷(−5/2)=−10 → 4/3−10=−26/3"}, {"n": 15, "t": "단답형", "a": "−3x−8", "u": 2, "k": "중괄호 −6x−1 → 대괄호 7x+3 → 4x−5−(7x+3)"}, {"n": 16, "t": "단답형", "a": "2x−7", "u": 2, "k": "2(4x−5)−3(2x−1)=8x−10−6x+3"}, {"n": 17, "t": "단답형", "a": "5x", "u": 2, "k": "어떤 식=−x+4−(−3x+2)=2x+2 → 2x+2−(−3x+2)=5x"}, {"n": 18, "t": "단답형", "a": "3y", "u": 2, "k": "(x−2y)+(x+3y)−2(x−y)"}, {"n": 19, "t": "단답형", "a": "−15", "u": 2, "k": "x=−1이면 각 항이 모두 −1, 15개 → −15"}, {"n": 20, "t": "단답형", "a": "−105/2", "u": 1, "k": "A=(−27)×(−7/3)×(2/3)=42, B=(−7/3)×(−1.5)×(−27)=−189/2 → 42−189/2"}]}, {"id": "m11-all", "code": "1-1", "name": "전범위", "range": "소수와 합성수 ~ 정비례와 반비례 관계의 활용", "units": ["소인수분해", "정수와 유리수", "문자와 식", "일차방정식", "좌표평면과 그래프"], "q": [{"n": 1, "t": "선택형", "a": "①, ②", "u": 0, "k": "1은 소수가 아님, 2는 짝수인 소수"}, {"n": 2, "t": "단답형", "a": "5", "u": 0, "k": "80=2⁴×5 → 5를 곱함"}, {"n": 3, "t": "단답형", "a": "2114", "u": 0, "k": "A=2×7=14, B=2²×3×5²×7=2100"}, {"n": 4, "t": "단답형", "a": "−9", "u": 1, "k": "원점에서 두 수까지 거리 9 → a=9, b=−9"}, {"n": 5, "t": "선택형", "a": "④", "u": 1, "k": "a=−1/2 대입: ㄴ=2, ㄷ=1/2, ㄹ=1/4, ㄱ=−1/2"}, {"n": 6, "t": "단답형", "a": "1/3", "u": 1, "k": "(−2)△5/6=−14/3, (−5)△(−2)=7 → −14/3÷7+1"}, {"n": 7, "t": "선택형", "a": "④", "u": 2, "k": "1500원의 a%는 1500×a/100 = 15a원"}, {"n": 8, "t": "단답형", "a": "21", "u": 2, "k": "좌변 정리 −3x−7 → a=−3, b=−7, ab=21"}, {"n": 9, "t": "단답형", "a": "11", "u": 2, "k": "괄호 정리 −13x−9y에 x=−5, y=6 대입"}, {"n": 10, "t": "단답형", "a": "32", "u": 3, "k": "양변×2 → 2x=8, x=4 → a²+3a+4"}, {"n": 11, "t": "단답형", "a": "12", "u": 1, "k": "a=3, b=−9일 때 a−b=12가 최대"}, {"n": 12, "t": "단답형", "a": "276", "u": 3, "k": "작년 남 x명: −0.08x+0.05(500−x)=−14 → x=300 → 올해 300×0.92"}, {"n": 13, "t": "단답형", "a": "5", "u": 3, "k": "x=−8 대입 → −7a=−35, a=5"}, {"n": 14, "t": "단답형", "a": "5", "u": 2, "k": "어떤 다항식 2x+2y → 바른 계산 x+4y"}, {"n": 15, "t": "단답형", "a": "12 km", "u": 3, "k": "x/4+x/6=5 → 5x=60, x=12"}, {"n": 16, "t": "단답형", "a": "14", "u": 1, "k": "최대 a=7/2(음수 2개), 최소 b=−21/2(음수 3개)"}, {"n": 17, "t": "단답형", "a": "31/30", "u": 1, "k": "중괄호 안 1/12−1/24=1/24 → 1+1/30"}, {"n": 18, "t": "단답형", "a": "20", "u": 4, "k": "직사각형 넓이=b=18 → 교점 (3, 6) → a=2"}, {"n": 19, "t": "단답형", "a": "−1", "u": 4, "k": "y축 대칭: a−5=−7, 1−b=b−a → a=−2, b=−1/2"}, {"n": 20, "t": "단답형", "a": "46개월 후", "u": 3, "k": "65800+2500x=2(35200+1200x) → x=46"}]}, {"id": "m12-geo", "code": "1-2", "name": "평면도형", "range": "점, 선, 면 ~ 상대도수와 그 그래프", "units": ["기본 도형", "작도와 합동", "다각형", "원과 부채꼴"], "q": [{"n": 1, "t": "단답형", "a": "8", "u": 0, "k": "시작점별 2+3+2+3개, 세 점을 지나는 AB, CB 2개 제외"}, {"n": 2, "t": "단답형", "a": "13 cm", "u": 0, "k": "MN=1/2(AB+BC)=1/2AC"}, {"n": 3, "t": "선택형", "a": "⑤", "u": 0, "k": "면 BFHD에 평행한 모서리는 AE, CG의 2개"}, {"n": 4, "t": "단답형", "a": "88°", "u": 2, "k": "이등변삼각형 연쇄: 22° → 44° → 66°, ∠x=22°+66°"}, {"n": 5, "t": "단답형", "a": "65", "u": 2, "k": "13개 삼각형 → 십삼각형 → 13×10÷2"}, {"n": 6, "t": "단답형", "a": "45°", "u": 0, "k": "∠BOD=1/4(∠AOC+∠COE)=1/4×180°"}, {"n": 7, "t": "단답형", "a": "63°", "u": 2, "k": "∠ADC=25°+(32°+∠x)=120°"}, {"n": 8, "t": "단답형", "a": "52", "u": 3, "k": "8×2 직사각형 3개 + 반지름 2cm 원 → 48+4π"}, {"n": 9, "t": "단답형", "a": "120 cm²", "u": 3, "k": "중심각에 정비례: 40°:160°=30:x"}, {"n": 10, "t": "단답형", "a": "540°", "u": 2, "k": "360°÷n=72° → 정오각형 → 180°×3"}, {"n": 11, "t": "단답형", "a": "75°", "u": 2, "k": "∠ABP=30°, BA=BP인 이등변삼각형"}, {"n": 12, "t": "단답형", "a": "4 cm", "u": 3, "k": "∠DCO=∠AOC=30°(엇각) → ∠COD=120°, 호의 비 1:4"}, {"n": 13, "t": "단답형", "a": "(9π+18) cm", "u": 3, "k": "호AB+호CD+9+9 = 6π+3π+18"}, {"n": 14, "t": "단답형", "a": "(18π−36) cm²", "u": 3, "k": "(부채꼴 9/4π − 삼각형 9/2)×8"}, {"n": 15, "t": "단답형", "a": "BC, EF", "u": 0, "k": "AD와 만나지도, 평행하지도 않은 모서리"}, {"n": 16, "t": "선택형", "a": "②, ③", "u": 1, "k": "①, ④는 두 개, ⑤는 무수히 많음"}, {"n": 17, "t": "단답형", "a": "96°", "u": 0, "k": "∠x=1/2×68°=34°, ∠y=1/2×124°=62°"}, {"n": 18, "t": "단답형", "a": "70°", "u": 0, "k": "l, m에 평행한 보조선 → ∠x=30°+(80°−40°)"}, {"n": 19, "t": "단답형", "a": "(가) PM (나) AM (다) ∠PMB (라) SAS", "u": 1, "k": "PM 공통, AM=BM, ∠PMA=∠PMB=90° → SAS 합동"}, {"n": 20, "t": "단답형", "a": "35", "u": 0, "k": "x+50=90 → x=y=40, 25+z+y=180 → z=115"}]}, {"id": "m21-ineq", "code": "2-1", "name": "부등식 활용", "range": "유리수의 소수 표현 ~ 여러 가지 연립방정식의 풀이", "units": ["유리수와 순환소수", "식의 계산", "일차부등식"], "q": [{"n": 1, "t": "단답형", "a": "50", "u": 0, "k": "분모를 2³×5³으로 → A=5², B=5²"}, {"n": 2, "t": "단답형", "a": "−9", "u": 1, "k": "27a×{−1/(15a⁵)}×5a⁴"}, {"n": 3, "t": "선택형", "a": "②", "u": 0, "k": "무한소수: ㄱ, ㄷ, ㅁ, ㅂ의 4개"}, {"n": 4, "t": "단답형", "a": "3b", "u": 1, "k": "3a×2b×h=18ab² → h=3b"}, {"n": 5, "t": "단답형", "a": "−3", "u": 1, "k": "3x²+9xy−15y²+10y → A=3, B=9, C=−15"}, {"n": 6, "t": "단답형", "a": "6", "u": 1, "k": "어떤 식 −3x²+3x−2 → 바른 식 5x²−4x+5"}, {"n": 7, "t": "단답형", "a": "x", "u": 1, "k": "10x²−4x−(10x²−5x)=x"}, {"n": 8, "t": "단답형", "a": "3", "u": 1, "k": "7³²÷7⁵÷7¹²=7¹⁵, 일의 자리 7, 9, 3, 1 반복"}, {"n": 9, "t": "단답형", "a": "2x", "u": 1, "k": "−6y×□=−12xy → □=2x"}, {"n": 10, "t": "선택형", "a": "②, ④", "u": 1, "k": "② 양변 모두 1 ④ 2⁴/2⁸=1/16"}, {"n": 11, "t": "단답형", "a": "356", "u": 0, "k": "1/7=0.142857 반복, 80=6×13+2 → 27×13+5"}, {"n": 12, "t": "단답형", "a": "1", "u": 2, "k": "(a−3)x>2(a−3), a−3<0 → x<2"}, {"n": 13, "t": "단답형", "a": "23", "u": 0, "k": "x는 33의 배수, 5<y<15 → x=33, y=10"}, {"n": 14, "t": "단답형", "a": "−9", "u": 1, "k": "−3xy³=ax^b y^c → a=−3, b=1, c=3"}, {"n": 15, "t": "단답형", "a": "−5", "u": 2, "k": "x≥(10−a)/3=5 → a=−5"}, {"n": 16, "t": "단답형", "a": "30", "u": 0, "k": "1/3A−3/10A=1 → A=30"}, {"n": 17, "t": "단답형", "a": "15", "u": 2, "k": "x<(4a+9)/11, 3<(4a+9)/11≤4 → a=7, 8"}, {"n": 18, "t": "단답형", "a": "9개월", "u": 2, "k": "12000+1800x>20000+800x → x>8"}, {"n": 19, "t": "단답형", "a": "4", "u": 1, "k": "3^(2x+3)=3¹¹ → 2x+3=11"}, {"n": 20, "t": "단답형", "a": "2 cm", "u": 2, "k": "1/2×(10+x)×15≥90 → x≥2"}]}, {"id": "m21-all", "code": "2-1", "name": "전범위", "range": "유리수의 소수 표현 ~ 일차함수의 그래프와 일차방정식", "units": ["유리수와 순환소수", "식의 계산", "일차부등식", "연립방정식", "일차함수"], "q": [{"n": 1, "t": "단답형", "a": "12", "u": 0, "k": "60=2²×3×5 → a는 3의 배수인 두 자리 수"}, {"n": 2, "t": "단답형", "a": "6", "u": 1, "k": "8⁴=2¹²=(2²)⁶=a⁶"}, {"n": 3, "t": "단답형", "a": "−18", "u": 1, "k": "식 정리 −x²y에 x=3, y=2 대입"}, {"n": 4, "t": "단답형", "a": "20잔", "u": 3, "k": "200x+300y=7000, x=y+10 → x=20"}, {"n": 5, "t": "단답형", "a": "2", "u": 2, "k": "−8<−2x≤2 → 1<−2x+9≤11"}, {"n": 6, "t": "단답형", "a": "3", "u": 2, "k": "x+1>3x−6 → x<7/2"}, {"n": 7, "t": "단답형", "a": "−3", "u": 3, "k": "4x−y=−1, x+y=−4 → x=−1, y=−3"}, {"n": 8, "t": "단답형", "a": "2", "u": 3, "k": "해가 무수히 많음: 3/6=1/b=a/8 → a=4, b=2"}, {"n": 9, "t": "단답형", "a": "20분", "u": 3, "k": "x=y+15, 60x=240y → y=5, x=20"}, {"n": 10, "t": "단답형", "a": "제2사분면", "u": 4, "k": "기울기 −b/a>0, y절편 b<0 → 제2사분면을 지나지 않음"}, {"n": 11, "t": "단답형", "a": "6초", "u": 4, "k": "△ABP=1/2×(27−3x)×10=45 → x=6"}, {"n": 12, "t": "선택형", "a": "⑤", "u": 4, "k": "기울기 −1/2, y절편 5/2, x절편 5"}, {"n": 13, "t": "단답형", "a": "6", "u": 4, "k": "x절편 4, y절편 3 → 1/2×4×3"}, {"n": 14, "t": "단답형", "a": "6회", "u": 3, "k": "2x−y=18, 2y−x=0 → x=12, y=6"}, {"n": 15, "t": "단답형", "a": "7", "u": 0, "k": "1/2<x/9<4/5 → 45<10x<72 → x=5, 6, 7"}, {"n": 16, "t": "단답형", "a": "9", "u": 1, "k": "−3x²−12xy+2 → −3−(−12)=9"}, {"n": 17, "t": "단답형", "a": "447", "u": 0, "k": "8/7=1.142857 반복, 100=6×16+4 → 27×16+15"}, {"n": 18, "t": "단답형", "a": "7", "u": 2, "k": "(a−3)x<6(a−3), a−3<0 → x>6"}, {"n": 19, "t": "단답형", "a": "−20", "u": 3, "k": "2x−2y=−1, 6x−4y=1 → x=3/2, y=2 → a=−4, b=5"}, {"n": 20, "t": "단답형", "a": "13송이", "u": 2, "k": "700x+1500+1000≤12000 → x≤95/7"}]}, {"id": "m22-all", "code": "2-2", "name": "전범위", "range": "이등변삼각형의 성질 ~ 확률의 계산", "units": ["삼각형의 성질", "사각형의 성질", "도형의 닮음", "피타고라스 정리", "확률"], "q": [{"n": 1, "t": "선택형", "a": "④", "u": 0, "k": "세 각의 크기만 같으면 합동이라 할 수 없음"}, {"n": 2, "t": "단답형", "a": "24 cm", "u": 2, "k": "3:6=4:AB=5:BC → AB=8, BC=10"}, {"n": 3, "t": "선택형", "a": "④", "u": 1, "k": "∠B=90°, AC=BD이면 직사각형"}, {"n": 4, "t": "단답형", "a": "24", "u": 2, "k": "AP:CP=7:2 → x=14, EP:CP=5:2 → y=10"}, {"n": 5, "t": "단답형", "a": "15/4 cm", "u": 2, "k": "EB=ED, △BFE∽△BC′D → 5:8=EF:6"}, {"n": 6, "t": "단답형", "a": "8 cm", "u": 2, "k": "△ACD에서 NF=4, △BCD에서 MF=12 → 12−4"}, {"n": 7, "t": "단답형", "a": "54 cm²", "u": 3, "k": "AC²=15²−9²=144 → 1/2×9×12"}, {"n": 8, "t": "단답형", "a": "55/8 cm", "u": 3, "k": "AM=BM=CM=8, DM=3, DM²=MH×AM"}, {"n": 9, "t": "단답형", "a": "30°", "u": 1, "k": "∠x=60°−45°=15°, ∠y=90°−75°=15°"}, {"n": 10, "t": "단답형", "a": "8°", "u": 0, "k": "∠BAC=48°, ∠C=74°, ∠OAB=16°, ∠BAI=24°"}, {"n": 11, "t": "단답형", "a": "30 cm²", "u": 3, "k": "색칠한 부분 = △ABC, AC=12"}, {"n": 12, "t": "단답형", "a": "20°", "u": 0, "k": "∠DBC=35°, ∠DCE=55° → ∠D=55°−35°"}, {"n": 13, "t": "단답형", "a": "81 cm³", "u": 2, "k": "높이 비 4:3 → 부피 비 64:27"}, {"n": 14, "t": "단답형", "a": "2/5", "u": 4, "k": "A, B 묶음: (4×3×2×1)×2=48, 48/120"}, {"n": 15, "t": "단답형", "a": "210", "u": 4, "k": "7명 중 3명을 뽑아 일렬로: 7×6×5"}, {"n": 16, "t": "단답형", "a": "24 cm²", "u": 0, "k": "1/2×r×48=96 → r=4 → 1/2×12×4"}, {"n": 17, "t": "단답형", "a": "35", "u": 1, "k": "△ACD=△ACE → 25+10"}, {"n": 18, "t": "단답형", "a": "15 cm", "u": 2, "k": "P, Q는 무게중심 → BD=30, MN=1/2BD"}, {"n": 19, "t": "단답형", "a": "8 cm", "u": 1, "k": "BF=BA, CE=CD → x+x−5=11"}, {"n": 20, "t": "단답형", "a": "11/15", "u": 4, "k": "1−(2/3×2/5)=1−4/15"}]}, {"id": "m1-all", "code": "중1", "name": "전범위", "range": "소수와 합성수 ~ 히스토그램과 도수분포다각형", "units": ["소인수분해", "정수와 유리수", "문자와 식", "일차방정식", "좌표평면과 그래프", "기본 도형", "평면도형", "입체도형", "자료의 정리"], "q": [{"n": 1, "t": "단답형", "a": "6", "u": 0, "k": "a=3, b=4, c=1 → 3+4−1"}, {"n": 2, "t": "단답형", "a": "−4/5", "u": 1, "k": "원점에서 각각 4/5만큼 떨어진 두 수"}, {"n": 3, "t": "단답형", "a": "−7/3", "u": 1, "k": "a=−4+7=3, b=−5−1/3=−16/3"}, {"n": 4, "t": "단답형", "a": "x = −14/5", "u": 3, "k": "양변×12 → 4x−20=9x−6 → −5x=14"}, {"n": 5, "t": "단답형", "a": "5", "u": 3, "k": "x=−8 대입 → −7a=−35, a=5"}, {"n": 6, "t": "단답형", "a": "−1/5", "u": 4, "k": "x=5 대입 → (5, −1) → 5a=−1"}, {"n": 7, "t": "선택형", "a": "⑤", "u": 5, "k": "면 ABCD는 모서리 AD를 포함함"}, {"n": 8, "t": "단답형", "a": "52°", "u": 5, "k": "∠CBF=76°, ∠EBF=52° → ∠BEF=∠ABE(엇각)"}, {"n": 9, "t": "단답형", "a": "70°", "u": 6, "k": "△BCE≡△DCE(SAS) → ∠DEC=65°, 180°−45°−65°"}, {"n": 10, "t": "단답형", "a": "72°", "u": 6, "k": "이등변삼각형 연쇄: 18° → 36° → 54°, ∠x=18°+54°"}, {"n": 11, "t": "단답형", "a": "44", "u": 6, "k": "(n−3)+(n−2)=17 → n=11 → 11×8÷2"}, {"n": 12, "t": "단답형", "a": "60π cm²", "u": 7, "k": "바깥 반지름 4, 안 반지름 2, 높이 3인 회전체"}, {"n": 13, "t": "단답형", "a": "−1", "u": 2, "k": "통분 (−5x−7)/12 → −5/12+(−7/12)"}, {"n": 14, "t": "단답형", "a": "60 km", "u": 3, "k": "x/60−x/90=20/60 → x=60"}, {"n": 15, "t": "단답형", "a": "15", "u": 4, "k": "6×6 직사각형 − 세 직각삼각형(6+6+9)"}, {"n": 16, "t": "단답형", "a": "52", "u": 6, "k": "8×2 직사각형 3개 + 반지름 2cm 원 → 48+4π"}, {"n": 17, "t": "단답형", "a": "6", "u": 8, "k": "60명 미만 25×0.76=19개 → 25−19"}, {"n": 18, "t": "선택형", "a": "①, ②", "u": 5, "k": "③ 두 개, ④ 삼각형 불가, ⑤ 무수히 많음"}, {"n": 19, "t": "단답형", "a": "5", "u": 1, "k": "a=−3, b=2 → 3+2"}, {"n": 20, "t": "단답형", "a": "67°", "u": 5, "k": "l, m에 평행한 보조선 → 45°+22°"}]}];
+var WHY={"구":["구하는 것","무엇을 구하는지 끝까지 확인하지 않음"],"조":["조건","조건 · 숨은 조건을 놓침"],"개":["개념","개념을 정확히 몰라 적용하지 못함"],"식":["식 세우기","문장을 식으로 옮기지 못함"],"계":["계산","부호 · 순서 · 계산 실수"]};
+var COURSES=[["1-1 함풀반 · 기본완성","선생님과 함께 시작 → 혼자서 함풀 → 혼풀",0],["1-1 힌풀반 · 유형완성","힌트 2~3개 → 힌트 줄이기 → 혼풀",60],["2-1 힌풀반 · 유형완성(선행)","중1 과정 완료 → 2-1 힌풀 → 혼풀",60]];
+var ADV=["m1-all","m12-geo","m21-ineq","m21-all","m22-all"];
+function cutOf(id){return ADV.indexOf(id)>=0?40:60}
+var SYS={
+ lv:[{code:"1BB",lvl:"하",m:"함풀",name:"1-1 함풀반",full:"기본완성",who:"선생님이 질문하며 한 단계씩 함께 풀어 가는 반",
+   flow:["개념 + 선생님과 함풀","혼자서 함풀","쌍둥이 문제 혼풀","혼풀 완성"],
+   book:["풀수학 개념서 함풀판 + 과제북","유형완성 진입서","라이트쎈"],
+   cls:"선생님이 질문하며 한 단계씩 함께 풀고, 수업 안에서 개인 오답까지 마칩니다.",
+   tip:"개념도 예시와 함정을 미리 친절하게 짚어 주고, 선생님과 함께 시작해 혼자 끝내는 경험을 쌓습니다."},
+  {code:"1BA",lvl:"중",m:"힌풀",name:"1-1 힌풀반",full:"유형완성",who:"학생이 먼저 풀고, 막히면 힌트로 길을 찾는 반",
+   flow:["개념 + 선생님과 힌풀","힌트 2~3개로 힌풀","힌트를 줄여서 힌풀","힌트 없이 혼풀 완성"],
+   book:["풀수학 개념서 힌풀판 + 과제북","유형응용 진입서","쎈 B"],
+   cls:"학생이 먼저 풀고, 선생님은 순회하며 막힌 곳만 힌트로 이끕니다.",
+   tip:"설명을 먼저 듣지 않고 3분간 스스로 시도한 뒤, 문제 바로 아래 힌트로 방향을 잡습니다."},
+  {code:"2BA",lvl:"중+",m:"힌풀",name:"2-1 힌풀반",full:"유형완성 · 선행",who:"중1 과정을 마치고 2-1을 힌트로 풀어 가는 반",
+   flow:["개념 + 선생님과 힌풀","힌트 2~3개로 힌풀","힌트를 줄여서 힌풀","힌트 없이 혼풀 완성"],
+   book:["풀수학 2-1 개념서 힌풀판 + 과제북","유형응용 진입서","쎈 B"],
+   cls:"학생이 먼저 풀고, 선생님은 순회하며 막힌 곳만 힌트로 이끕니다.",
+   tip:"중1 범위가 안정적이라 2-1을 바로 시작합니다. 힌트를 줄여 가며 혼풀로 완성합니다."}],
+ road:{BB:["중1-1","중1-2","중2-1","중2-2","중3-1","중3-2","공수1"],BA:["중1-2","중2-1","중2-2","중3-1","중3-2","공수1","공수1+공수2"],AA:["중2-1","중2-2","중3-1","중3-2","공수1","공수1+공수2","공수2"]},
+ start:{"e62-a":["중1-1","초6-2 범위 응시 → 중1-1 개념부터 차근차근"],"m11-pre":["중1-1","중1-1 앞부분 응시 → 중1-1 전 과정 완성"],"m11-all":["중1-1","중1-1 전범위 응시 → 중1-1 완성"],"m1-all":["중1-1","중1 전범위 응시 → 중1-1을 다시 다져 완성"],"m12-geo":["중1-1","중1-2 응시 → 중1-1을 다시 다져 완성"],"m21-ineq":["중1-1","중2-1 응시 → 중1-1 기초부터 다시 완성"],"m21-all":["중1-1","중2-1 응시 → 중1-1 기초부터 다시 완성"],"m22-all":["중1-1","중2-2 응시 → 중1-1 기초부터 다시 완성"]}
+};
+function stOf(id,ci){return ci==2?["중2-1","중1 과정 응시 결과가 안정적 → 중2-1부터 시작"]:(SYS.start[id]||["",""])}
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var T=function(id){return TESTS.filter(function(t){return t.id==id})[0]};
+var tname=function(t){return t.code+" "+t.name};
+var PW="";try{PW=sessionStorage.getItem("ptpw")||""}catch(e){}
+var S={list:[],ed:null};
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2000)}
+function api(body){return fetch("/api/pt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({password:PW},body))}).then(function(r){return r.json()})}
+function today(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)}
+
+/* ---------- 분석 ---------- */
+function analyze(r){
+  var t=T(r.exam),W=r.wrong||[],why=r.why||{};
+  var ok=t.q.filter(function(q){return W.indexOf(q.n)<0});
+  var score=ok.length*5;
+  var units=t.units.map(function(u,i){var qs=t.q.filter(function(q){return q.u==i});var c=qs.filter(function(q){return W.indexOf(q.n)<0}).length;return{name:u,i:i,n:qs.length,c:c,p:qs.length?Math.round(c/qs.length*100):0,qs:qs}});
+  var strong=units.filter(function(u){return u.n>=2&&u.p>=80}).sort(function(a,b){return b.p-a.p});
+  var weak=units.filter(function(u){return u.n&&u.p<60}).sort(function(a,b){return a.p-b.p});
+  var types={};t.q.forEach(function(q){var k=q.t;types[k]=types[k]||{n:0,c:0};types[k].n++;if(W.indexOf(q.n)<0)types[k].c++});
+  var wc={};W.forEach(function(n){if(why[n])wc[why[n]]=(wc[why[n]]||0)+1});
+  var tagged=Object.keys(wc).length>0;
+  var topW=Object.keys(wc).map(function(k){return{k:k,c:wc[k]}}).sort(function(a,b){return b.c-a.c});
+  var cut=cutOf(r.exam),ci=score>=cut?1:0;
+  if(ADV.indexOf(r.exam)>=0&&score>=60)ci=2; // 본관: 중1-2·중2 범위 응시 60점 이상 → 2-1 힌풀반
+  var next=ci<1?Math.ceil((cut-score)/5):0;
+  var half=[t.q.slice(0,10),t.q.slice(10)].map(function(a){return a.filter(function(q){return W.indexOf(q.n)<0}).length});
+  return{cut:cut,t:t,W:W,why:why,score:score,okN:ok.length,units:units,strong:strong,weak:weak,types:types,wc:wc,tagged:tagged,topW:topW,ci:ci,next:next,half:half};
+}
+function autoComment(r){
+  var A=analyze(r),s=[];
+  if(!A.W.length)return "20문항을 모두 맞혔습니다. "+tname(A.t)+" 범위의 개념과 응용이 모두 안정적입니다. 1-1 힌풀반에서 힌트 없이 혼풀을 완성하고, 조건을 바꾼 응용 문제로 실력을 넓히면 좋겠습니다.";
+  if(A.strong.length)s.push(A.strong.slice(0,2).map(function(u){return u.name}).join(" · ")+" 단원은 "+(A.strong[0].p==100?"모두 맞혀":"정답률이 높아")+" 가장 안정적입니다.");
+  if(A.weak.length)s.push(A.weak.slice(0,2).map(function(u){return u.name+"("+u.c+"/"+u.n+")"}).join(" · ")+"에서 실점이 많아 이 단원을 먼저 보충해야 합니다.");
+  else s.push("특별히 약한 단원 없이 고르게 실점했습니다.");
+  if(A.tagged){var k=A.topW[0].k;s.push("틀린 "+A.W.length+"문항 중 "+A.topW[0].c+"문항이 ‘"+WHY[k][0]+"’ 때문이었습니다. "+(k=="구"||k=="조"?"개념보다 <b>문제를 끝까지 읽는 습관</b>을 잡으면 점수가 빠르게 오릅니다.":k=="계"?"<b>계산 과정을 한 줄씩 적는 습관</b>이 가장 빠른 처방입니다.":k=="식"?"<b>문장을 식으로 옮기는 연습</b>을 집중적으로 하겠습니다.":"<b>개념을 다시 정리</b>하고 유형 문제로 적용 연습을 하겠습니다."));}
+  s.push(COURSES[A.ci][0].split(" · ")[0]+"에서 겨울 동안 학습하면 "+(A.ci<1?"<b>힌풀반 진입</b>도 충분히 가능합니다.":"<b>혼풀 완성</b>까지 충분히 갈 수 있습니다."));
+  return s.join(" ");
+}
+function plan(A){
+  var w=[],k=A.tagged?A.topW[0].k:"";
+  w.push(k=="구"||k=="조"?["읽기 습관","모든 문제에 구하는 것 물결 · 조건 밑줄 · 숨은 조건 점선. 오답 "+A.W.length+"문항 쌍둥이 다시 풀기"]:k=="계"?["계산 습관","풀이를 한 줄씩 쓰고 부호 · 순서 확인. 오답 "+A.W.length+"문항 쌍둥이 다시 풀기"]:["오답 다시 풀기",(A.W.length?"틀린 "+A.W.length+"문항을 쌍둥이 문제로 다시 풀고 원인 표시":"전 문항 풀이 과정 설명하기")]);
+  var wk=A.weak.length?A.weak:A.units.slice().sort(function(a,b){return a.p-b.p}).filter(function(u){return u.p<100});
+  [0,1].forEach(function(i){var u=wk[i];w.push(u?[u.name+" 보충",u.c+"/"+u.n+" → 개념 정리 후 유형 문제 집중. 틀린 "+u.qs.filter(function(q){return A.W.indexOf(q.n)>=0}).map(function(q){return q.n+"번"}).join(" · ")+" 유형 반복"]:["심화 문제","조건을 바꾼 응용 · 서술형 문제로 사고력 확장"])});
+  w.push(["재진단 · 반 점검",A.ci<1?"같은 범위 재진단에서 "+A.cut+"점 이상이면 힌풀반 진입":"힌트 없이 혼풀 완성 확인 · 시즌 말 레벨 점검"]);
+  return w;
+}
+
+/* ---------- 분석지 ---------- */
+function reportHTML(r,admin){
+  var A=analyze(r),t=A.t,C=2*Math.PI*62;
+  var ds=(r.date||"").replace(/-/g,". ");
+  var head=function(pg,h){return '<div class="kick">SEOKANG MATH · DIAGNOSTIC REPORT</div><h1>'+h+'</h1><span class="pg">'+pg+'</span>'};
+  var info='<div class="info"><span><b>학생</b>'+esc(r.name)+(r.school?' · '+esc(r.school):'')+'</span><span><b>응시일</b>'+esc(ds)+'</span><span><b>시험</b>'+esc(tname(t))+'</span><span><b>방식</b>종이 시험 · 20문항</span></div>';
+  var opts=COURSES.map(function(c,i){var rec=i==A.ci,nx=i==A.ci+1;return '<div class="opt'+(rec?' rec':nx?' dash':'')+'"><span class="n"'+(nx?' style="background:#C9CEDC"':'')+'>'+(i+1)+'</span><div><b>'+c[0]+'</b><small>'+c[1]+'</small></div>'+(rec?'<span class="tag">추천 반</span>':nx?'<span class="tag">'+A.next+'문항 차이</span>':'')+'</div>'}).join("");
+  var ty=Object.keys(A.types).map(function(k){var v=A.types[k];return '<div class="kpi"><small>'+k+'</small><b>'+v.c+'<em> / '+v.n+'</em></b></div>'}).join("");
+  var p1='<section class="page">'+head("1 · 한눈에 보기","수학 진단 분석지")+info+
+   '<div class="band">진단 결과</div><div class="top"><div class="ringbox"><div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#E2E4EB" stroke-width="14"></circle><circle id="ringArc" cx="75" cy="75" r="62" fill="none" stroke="#2D3B66" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(C*A.score/100).toFixed(1)+' 390" transform="rotate(-90 75 75)"></circle></svg><div class="num">'+A.score+'</div><div class="of">/ 100점</div></div><p>정답 <b>'+A.okN+'</b> · 오답 <b style="color:#E05A00">'+A.W.length+'</b> 문항</p></div><div class="opts">'+opts+'</div></div>'+
+   '<div class="kpis"><div class="kpi"><small>정답률</small><b>'+A.okN*5+'<em>%</em></b></div>'+ty+'<div class="kpi o"><small>'+(A.ci<1?'힌풀반까지':'추천 반')+'</small><b>'+(A.ci<1?'+'+A.next+'<em> 문항</em>':'<em style="font-size:15px;color:var(--or)">'+COURSES[A.ci][0].split(' · ')[0].replace('반','')+'</em>')+'</b></div></div>'+
+   '<div class="band">강점 · 보충 한눈에</div><div class="two"><div><h3 style="color:var(--navy)">강점</h3>'+(A.strong.length?A.strong.slice(0,3).map(function(u){return '<div class="chip"><b class="g">강점</b>'+esc(u.name)+' '+u.c+'/'+u.n+'</div>'}).join(""):'<div class="chip"><b class="g">강점</b>'+(A.units.slice().sort(function(a,b){return b.p-a.p})[0].name)+' — 상대적으로 가장 안정적</div>')+'</div><div><h3 style="color:var(--ord)">보충</h3>'+(A.weak.length?A.weak.slice(0,3).map(function(u){return '<div class="chip"><b class="w">보충</b>'+esc(u.name)+' '+u.c+'/'+u.n+'</div>'}).join(""):'<div class="chip"><b class="w">보충</b>'+(A.W.length?'고르게 실점 — 틀린 문항 위주 점검':'없음 — 심화 문제로 확장')+'</div>')+(A.tagged?'<div class="chip"><b class="w">원인</b>‘'+WHY[A.topW[0].k][0]+'’ 실수 '+A.topW[0].c+'문항</div>':'')+'</div></div>'+
+   '<div class="kv" style="margin-top:10px"><div><small>추천 반 · 레벨</small><b>'+SYS.lv[A.ci].name+' · '+SYS.lv[A.ci].lvl+'('+SYS.lv[A.ci].code+')</b><p>'+SYS.lv[A.ci].who+'</p></div><div><small>추천 시작 과정</small><b>'+(stOf(t.id,A.ci)[0])+' 시즌1</b><p>'+(stOf(t.id,A.ci)[1])+'</p></div></div>'+'<div class="opinion"><h3>선생님 종합 의견</h3>'+(r.comment||autoComment(r))+'</div></section>';
+  var ub=A.units.map(function(u){var col=u.p>=80?"var(--navy)":u.p>=60?"#FFB067":"var(--or)";return '<div class="ub"><div class="h">'+esc(u.name)+'<em><b>'+u.p+'%</b> · '+u.c+'/'+u.n+'</em></div><div class="t"><div style="width:'+u.p+'%;background:'+col+'"></div></div></div>'}).join("");
+  var qmap='<table class="qmap"><tr><th>단원</th><th>문항</th></tr>'+A.units.map(function(u){return '<tr><td>'+esc(u.name)+'</td><td>'+u.qs.map(function(q){return '<span class="q'+(A.W.indexOf(q.n)>=0?' x':'')+'">'+q.n+'</span>'}).join("")+'</td></tr>'}).join("")+'</table><div class="legend"><i style="background:var(--navy)"></i>정답<i style="background:#fff;border:2px solid var(--or)"></i>오답</div>';
+  var h=A.half;
+  var p2='<section class="page">'+head("2 · 단원과 문항","어디가 강하고 어디가 약할까?")+
+   '<div class="band">단원별 성취도</div><div class="ubars">'+ub+'</div><p class="note">'+(A.weak.length?'<b>'+A.weak.map(function(u){return esc(u.name)}).join(" · ")+'</b>은 정답률 60% 미만으로 먼저 보충이 필요합니다.':'모든 단원이 정답률 60% 이상입니다.')+(A.strong.length?' <b>'+esc(A.strong[0].name)+'</b>은 가장 탄탄한 단원입니다.':'')+'</p>'+
+   '<div class="band">문항 지도 — 단원 × 문항</div>'+qmap+
+   ''+'</section>';
+  var cards=A.W.map(function(n){var q=t.q[n-1],w=A.why[n];return '<div class="wc"><div class="hd"><span class="no">'+n+'</span><div class="ti"><b>'+esc(t.units[q.u])+'</b><small>'+q.t+'</small></div>'+(w?'<span class="cause">'+WHY[w][0]+'</span>':'')+'</div><div class="ans"><span>정답 <b>'+esc(q.a)+'</b></span></div><p>풀이 핵심 · '+esc(q.k)+'</p>'+(w?'<p class="rx"><b>처방</b> '+WHY[w][1]+' → '+(w=="구"||w=="조"?"구하는 것 물결 · 조건 밑줄":w=="계"?"풀이 한 줄씩 쓰고 검산":w=="식"?"미지수 정하고 식으로 옮기기 연습":"개념 다시 정리 후 유형 반복")+'</p>':'')+'</div>'}).join("");
+  var h5=A.tagged?'<div class="band">오답 원인 · HIDDEN5</div><div class="h5">'+Object.keys(WHY).map(function(k){var c=A.wc[k]||0,p=A.W.length?c/A.W.length:0;return '<div><div class="donut"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#F2F3F7" stroke-width="7"/><circle cx="32" cy="32" r="28" fill="none" stroke="#FF7A00" stroke-width="7" stroke-dasharray="'+(176*p).toFixed(0)+' 176" transform="rotate(-90 32 32)"/></svg><span>'+c+'</span></div><b>'+WHY[k][0]+'</b><small>'+WHY[k][1]+'</small></div>'}).join("")+'</div>':'';
+  var pl=plan(A).map(function(w,i){return '<div class="wk'+(i==3?' last':'')+'"><div class="c">0'+(i+1)+'</div><b>'+esc(w[0])+'</b><p>'+esc(w[1])+'</p></div>'}).join("");
+  var p3='<section class="page">'+head("3 · 오답과 처방","왜 틀렸고, 무엇을 하면 될까?")+h5+
+   (A.W.length?'<div class="band">틀린 문항 다시 보기</div><div class="wrong">'+cards+'</div>':'<div class="lead" style="margin-top:14px"><b>모든 문항을 맞혔습니다!</b> 1-1 힌풀반에서 혼풀 완성과 응용 문제로 확장합니다.</div>')+
+   '<div class="band">겨울 4주 학습 처방 · '+COURSES[A.ci][0].split(" · ")[0]+'</div><div class="plan">'+pl+'</div>'+
+   '<div class="contact"><div><span class="pg" style="margin:0 8px 0 0">상담 문의</span><span class="ph">02. 406. 3900</span><br><b>평일</b> 월~금 14:00 ~ 19:00<br><b>토요일</b> 토 10:00 ~ 16:00</div><div>서강수학원 본관<br><span style="color:#5E6478">하남시 감일백제로 169 현대타워 6층 601호</span></div></div>'+
+   '<div class="foot"><span>서강수학원 · 상담 문의 02. 406. 3900</span><span>'+esc(tname(t))+' · '+esc(t.range)+'</span></div></section>';
+  var L=SYS.lv[A.ci],st=stOf(t.id,A.ci);
+  var rows=t.q.map(function(q){var x=A.W.indexOf(q.n)>=0,w=A.why[q.n];return '<tr class="'+(x?'xr':'')+'"><td><b>'+q.n+'</b></td><td class="un">'+esc(t.units[q.u])+'<br><small class="ty">'+q.t+'</small></td><td>'+esc(q.a)+'</td><td>'+(x?'<span class="mk x">✕</span>'+(w?'<br><small>'+WHY[w][0]+'</small>':''):'<span class="mk o">○</span>')+'</td><td class="kp">'+esc(q.k)+'</td></tr><tr class="'+(x?'xr':'')+' kr"><td></td><td colspan="3" class="kk">풀이 핵심 · '+esc(q.k)+'</td></tr>'}).join("");
+  var seg=[[0,7,"1~7번"],[7,14,"8~14번"],[14,20,"15~20번"]].map(function(g){var qs=t.q.slice(g[0],g[1]),c=qs.filter(function(q){return A.W.indexOf(q.n)<0}).length;return{l:g[2],c:c,n:qs.length,p:Math.round(c/qs.length*100)}});
+  var pD='<section class="page">'+head("3 · 문항별 상세 분석","20문항을 하나씩 살펴볼까요?")+
+   '<div class="band">문항 구간별 정답률</div><div class="segs">'+seg.map(function(g){return '<div><b>'+g.p+'%</b><div class="sbar"><i style="height:'+g.p+'%"></i></div><small>'+g.l+'<br>'+g.c+'/'+g.n+'</small></div>'}).join("")+'</div>'+
+   '<p class="note">'+(seg[2].p+20<=seg[0].p?'뒤쪽 응용 문항으로 갈수록 정답률이 떨어집니다. 개념은 알지만 <b>조건이 여러 개 섞인 문제</b>에서 막히는 유형입니다.':seg[0].p<70?'앞쪽 기본 문항에서도 실점이 있습니다. 유형 연습보다 <b>개념과 계산의 기초</b>를 먼저 다지는 것이 순서입니다.':'구간별 정답률이 고르게 나왔습니다. 틀린 문항 위주로 점검하면 됩니다.')+'</p>'+
+   '<div class="band">전체 문항 분석표</div><div class="tw"><table class="dt"><tr><th>번호</th><th>단원 · 유형</th><th>정답</th><th>결과</th><th class="kp">풀이 핵심</th></tr>'+rows+'</table></div>'+
+   '<div class="legend"><i style="background:var(--navy)"></i>○ 정답<i style="background:#fff;border:2px solid var(--or)"></i>✕ 오답 (원인 표시)</div></section>';
+  var SEQ=["중1-1","중1-2","중2-1","중2-2","중3-1","중3-2","공수1","공수1+공수2","공수2"],si=Math.max(0,SEQ.indexOf(st[0]));
+  var road=SEQ.slice(si,si+7).map(function(c,i){return '<div class="rs'+(i==0?' on':'')+'"><small>시즌'+(i+1)+'</small><b>'+c+'</b></div>'}).join("");
+  var build=A.weak.length?A.weak.slice(0,3).map(function(u){return esc(u.name)}).join(" · "):"";
+  var pS='<section class="page lastp">'+head("5 · 서강 학습 시스템 맞춤 계획","우리 아이는 이렇게 공부합니다")+
+   '<div class="band">추천 반 · 수업 방식</div><div class="lvrow">'+SYS.lv.map(function(v,i){return '<div class="lv'+(i==A.ci?' on':'')+'"><div class="lc">'+v.lvl+'</div><b>'+v.name+'</b><small>'+v.full+' · '+v.code+'</small>'+(i==A.ci?'<span>추천</span>':'')+'</div>'}).join("")+'</div>'+
+   '<div class="lead" style="margin-top:10px"><b>'+L.name+'('+L.full+')</b> — '+L.who+'. '+L.tip+'</div>'+
+   '<div class="band">수업 단계 — 같은 도착점, 혼풀</div><div class="flowx">'+L.flow.map(function(f,i){return '<div class="fx'+(i==L.flow.length-1?' end':'')+'"><em>'+(i+1)+'</em>'+esc(f)+'</div>'}).join('<i>→</i>')+'</div>'+
+   '<div class="band">시즌1 학습 경로 · 한 시즌에 한 학기 완성</div><div class="kv"><div><small>추천 시작 과정</small><b>'+st[0]+'</b><p>'+st[1]+'</p></div><div><small>사용 교재</small>'+L.book.map(function(b,i){return '<p>'+(i+1)+'. '+esc(b)+'</p>'}).join("")+'</div></div>'+
+   '<div class="steps3"><div><b>1개월</b><p>개념서 + 과제북 · 일일 과제 수준별 40문항</p></div><div><b>2~3개월</b><p>'+esc(L.book[1])+' → '+esc(L.book[2])+'</p></div><div><b>시즌 마무리</b><p>월 단원평가 · 레벨 점검 → 다음 시즌 반 확정</p></div></div>'+
+   '<div class="band">하루 수업과 관리</div><div class="mg">'+
+    '<div><b>개별오답테스트</b><p>전날 과제에서 틀린 문제를 쌍둥이 문제로 다시 풀어 그날 끝냅니다.</p></div>'+
+    '<div><b>개인 오답</b><p>반 공통 풀이가 아니라 학생마다 자기 오답만 해결합니다.</p></div>'+
+    '<div><b>본수업</b><p>'+esc(L.cls)+'</p></div>'+
+    '<div><b>'+(A.ci==0?'마스터반 (추천)':'마스터반')+'</b><p>수업 뒤 1시간, 당일 과제를 완성하고 귀가합니다.'+(A.ci==0?' 1-1 함풀반은 꼭 함께 하길 권합니다.':'')+'</p></div>'+
+    '<div><b>토요 제로클리닉</b><p>한 주 오답 · 과제를 못 끝낸 학생만 토요일에 마무리합니다.</p></div>'+
+    '<div><b>월 단원평가</b><p>매달 단원평가로 성취를 확인하고 학부모님께 결과를 알려 드립니다.</p></div></div>'+
+   '<div class="band">추천 특강</div><div class="two">'+
+    '<div><h3 style="color:var(--ord)">빌드업 특강 · 부족 단원 보완</h3><p class="kc">'+(build?'<b>'+build+'</b> — 정답률 60% 미만 단원을 방학 특강으로 먼저 메웁니다.':'정답률 60% 미만 단원이 없어 필수 학기 특강 위주로 참여합니다.')+'</p></div>'+
+    '<div><h3 style="color:var(--navy)">레벨업 특강 · 승급 도전</h3><p class="kc">'+(A.ci<1?'힌풀반까지 <b>'+A.next+'문항</b>! 시즌 중 레벨업 특강과 재진단으로 <b>1-1 힌풀반</b> 승급에 도전합니다.':'힌풀반에서 혼풀 완성을 목표로 하고, 시즌 말 레벨 점검과 레벨업 특강으로 다음 단계에 도전합니다.')+'</p></div></div>'+
+   (road?'<div class="band">3년 로드맵 · '+st[0]+'에서 시작</div><div class="road">'+road+'</div><p class="note">시즌마다 레벨업 · 빌드업 특강과 레벨 점검으로 반을 다시 정합니다. 실력이 오르면 위 단계 로드맵으로 옮겨 갑니다.</p>':'')+
+   '<div class="contact"><div><span class="pg" style="margin:0 8px 0 0">상담 문의</span><span class="ph">02. 406. 3900</span><br><b>평일</b> 월~금 14:00 ~ 19:00<br><b>토요일</b> 토 10:00 ~ 16:00</div><div>서강수학원<br><span style="color:#5E6478">본관 (서울시 거마로 51)</span></div></div>'+
+   '<div class="foot"><span>서강수학원 · 수학 진단 분석지</span><span>추천 반 · 시작 과정은 상담에서 최종 확정합니다</span></div></section>';
+  p3=p3.replace('3 · 오답과 처방','4 · 오답과 처방').replace(/<div class="contact">[\s\S]*?<\/section>$/,'</section>');
+  return (p1+p2+pD+p3+pS).replace(/<section class="page([^"]*)">/g,'<section class="page$1"><div class="pin">').replace(/<\/section>/g,'</div></section>');
+}
+
+/* ---------- 화면 ---------- */
+function bar(h){$("#barBtns").innerHTML=h||""}
+function viewParent(tok){
+  $("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">분석지를 불러오는 중…</p>';
+  fetch("/api/pt?r="+encodeURIComponent(tok)).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){$("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">'+esc(j.message||"분석지를 찾을 수 없습니다.")+'</p>';return}
+    document.title=j.result.name+" 수학 진단 분석지 | 서강수학원 본관";
+    bar('<button class="btn s o" onclick="print()">인쇄 · PDF</button>');
+    $("#app").innerHTML=reportHTML(j.result)+'<div class="cta noprint" style="position:static;border-radius:14px;margin-top:4px"><a class="a" href="tel:024063900">전화 상담</a><a class="b" href="/?from=ptreport">상담 신청</a></div>';setTimeout(fitPrint,300);
+  });
+}
+function viewPin(){
+  bar("");
+  $("#app").innerHTML='<section class="page" style="max-width:420px;margin:40px auto;text-align:center"><h2>선생님 화면</h2><p class="muted">관리자 비밀번호를 입력하세요.</p><input class="t" id="pin" type="password" style="text-align:center" onkeydown="if(event.key==\'Enter\')chkPin()"><div style="margin-top:12px"><button class="btn" onclick="chkPin()">들어가기</button></div></section>';
+}
+function chkPin(){PW=$("#pin").value;api({action:"list"}).then(function(j){if(!j.ok){toast(j.message||"비밀번호를 확인해 주세요");return}try{sessionStorage.setItem("ptpw",PW)}catch(e){}S.list=j.list;viewList()})}
+function load(){return api({action:"list"}).then(function(j){if(!j.ok){PW="";viewPin();return false}S.list=j.list;return true})}
+function link(r){return location.origin+"/pt?r="+r.token}
+function copy(s){try{navigator.clipboard.writeText(s);toast("링크를 복사했습니다")}catch(e){prompt("링크",s)}}
+function viewList(){
+  bar('<button class="btn s o" onclick="edit()">+ 새 분석지</button>');
+  var rows=S.list.map(function(r,i){var A=analyze(r);return '<div class="row"><div><div class="nm">'+esc(r.name)+' <span class="meta">'+esc(r.school||"")+'</span></div><div class="meta">'+esc(tname(A.t))+' · '+esc(r.date)+' · '+COURSES[A.ci][0].split(" · ")[0]+' 추천</div></div><span class="sc">'+A.score+'</span><div style="width:100%;display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" onclick="show('+i+')">분석지 보기</button><button class="btn s w" onclick="copy(link(S.list['+i+']))">학부모 링크 복사</button><button class="btn s w" onclick="edit('+i+')">수정</button><button class="btn s r" onclick="del('+i+')">삭제</button></div></div>'}).join("");
+  $("#app").innerHTML='<section class="page"><h2>진단 분석지 목록</h2><p class="muted">반배치고사 시험지(종이)로 본 진단평가를 채점하면 보고서 샘플과 같은 3쪽 분석지가 만들어집니다.</p>'+(rows||'<p class="muted" style="margin-top:20px">아직 만든 분석지가 없습니다. 오른쪽 위 <b>+ 새 분석지</b>를 누르세요.</p>')+'</section>';
+}
+function show(i){var r=S.list[i];bar('<button class="btn s w" onclick="viewList()">목록</button> <button class="btn s w" onclick="copy(link(S.list['+i+']))">링크 복사</button> <button class="btn s o" onclick="print()">인쇄 · PDF</button>');$("#app").innerHTML=reportHTML(r,true);scrollTo(0,0);setTimeout(fitPrint,300)}
+function del(i){var r=S.list[i];if(!confirm(r.name+" 분석지를 삭제할까요?"))return;api({action:"delete",id:r.id}).then(function(){load().then(function(ok){ok&&viewList()})})}
+function edit(i){
+  var r=i==null?{exam:"",name:"",school:"",date:today(),wrong:[],why:{},comment:"",memo:"",parentPhone:""}:JSON.parse(JSON.stringify(S.list[i]));
+  S.ed=r;bar('<button class="btn s w" onclick="viewList()">목록</button>');drawEdit();scrollTo(0,0)}
+function drawEdit(){
+  var r=S.ed,t=r.exam&&T(r.exam);
+  var ex=TESTS.map(function(x){return '<button class="'+(r.exam==x.id?'on':'')+'" onclick="S.ed.exam=\''+x.id+'\';S.ed.wrong=[];S.ed.why={};drawEdit()"><b>'+x.code+' '+x.name+'</b><small>'+esc(x.units.join(" · "))+'</small></button>'}).join("");
+  var grid=t?'<label class="lb">틀린 문항만 눌러 주세요 <span class="muted" style="font-weight:400">(오답 원인은 선택)</span></label><div class="qg">'+t.q.map(function(q){var x=r.wrong.indexOf(q.n)>=0;return '<div class="qb'+(x?' x':'')+'" onclick="tg(event,'+q.n+')"><b>'+q.n+'</b><small>'+esc(t.units[q.u])+'</small>'+(x?'<select onclick="event.stopPropagation()" onchange="S.ed.why['+q.n+']=this.value;live()"><option value="">원인</option>'+Object.keys(WHY).map(function(k){return '<option value="'+k+'"'+(r.why[q.n]==k?' selected':'')+'>'+WHY[k][0]+'</option>'}).join("")+'</select>':'')+'</div>'}).join("")+'</div>':'<p class="muted" style="margin-top:10px">먼저 시험지를 고르세요.</p>';
+  $("#app").innerHTML='<section class="page"><h2>'+(r.id?'분석지 수정':'새 분석지 만들기')+'</h2>'+
+   '<label class="lb">시험지</label><div class="ex">'+ex+'</div>'+
+   '<div class="g2"><div><label class="lb">학생 이름</label><input class="t" id="nm" value="'+esc(r.name)+'" oninput="S.ed.name=this.value"></div><div><label class="lb">학교 · 학년</label><input class="t" id="sc" value="'+esc(r.school)+'" placeholder="단샘초 6" oninput="S.ed.school=this.value"></div></div>'+
+   '<div class="g2"><div><label class="lb">응시일</label><input class="t" type="date" value="'+esc(r.date)+'" oninput="S.ed.date=this.value"></div><div><label class="lb">학부모 연락처 (선택)</label><input class="t" value="'+esc(r.parentPhone)+'" inputmode="tel" oninput="S.ed.parentPhone=this.value"></div></div>'+
+   grid+
+   '<label class="lb">선생님 종합 의견 <button class="btn s w" style="margin-left:6px" onclick="autoC()">자동 의견 넣기</button></label><textarea class="t" id="cm" placeholder="비워 두면 결과에 맞춰 자동으로 써 줍니다." oninput="S.ed.comment=this.value">'+esc(r.comment)+'</textarea>'+
+   '<label class="lb">내부 메모 (학부모에게 안 보임)</label><input class="t" value="'+esc(r.memo)+'" oninput="S.ed.memo=this.value">'+
+   '<div class="live" id="live"></div>'+
+   '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn w" onclick="preview()">미리보기</button><button class="btn o" style="flex:1" onclick="save()">저장하고 분석지 만들기</button></div></section>';
+  live();
+}
+function tg(e,n){if(e.target.tagName=="SELECT"||e.target.tagName=="OPTION")return;var w=S.ed.wrong,i=w.indexOf(n);if(i>=0){w.splice(i,1);delete S.ed.why[n]}else{w.push(n);w.sort(function(a,b){return a-b})}var y=scrollY;drawEdit();scrollTo(0,y)}
+function live(){var r=S.ed,el=$("#live");if(!el)return;if(!r.exam){el.innerHTML='<small>시험지를 고르면 점수가 바로 계산됩니다.</small>';return}var A=analyze(r);el.innerHTML='<span class="s">'+A.score+'</span><div><b>'+COURSES[A.ci][0]+'</b><br><small>정답 '+A.okN+' · 오답 '+A.W.length+(A.weak.length?' · 보충 '+A.weak.map(function(u){return u.name}).join(", "):'')+'</small></div>'}
+function autoC(){if(!S.ed.exam){toast("시험지를 먼저 고르세요");return}S.ed.comment=autoComment(S.ed).replace(/<\/?b>/g,"");$("#cm").value=S.ed.comment}
+function preview(){if(!S.ed.exam||!S.ed.name.trim()){toast("시험지와 이름을 확인하세요");return}bar('<button class="btn s w" onclick="bar(\'<button class=&quot;btn s w&quot; onclick=&quot;viewList()&quot;>목록</button>\');drawEdit()">← 입력으로</button> <button class="btn s o" onclick="save()">저장</button>');$("#app").innerHTML=reportHTML(S.ed,true);scrollTo(0,0);setTimeout(fitPrint,300)}
+function save(){var r=S.ed;if(!r.exam||!r.name.trim()){toast("시험지와 이름을 확인하세요");return}
+  api({action:"save",result:r}).then(function(j){if(!j.ok){toast(j.message||"저장 실패");return}toast("저장했습니다");load().then(function(ok){if(!ok)return;var i=S.list.map(function(x){return x.id}).indexOf(j.id);show(i<0?0:i)})})}
+
+var PMCSS=null;
+function buildPM(){if(PMCSS)return;var out=[];
+  [].forEach.call(document.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}
+    [].forEach.call(rs,function(r){if(r.media&&/print/.test(r.media.mediaText)){[].forEach.call(r.cssRules,function(x){if(!x.selectorText)return;
+      out.push(x.selectorText.split(',').map(function(t){t=t.trim();return /^(html|body)$/.test(t)?'html.pm '+(t=='body'?'body':''):'html.pm '+t}).join(',')+'{'+x.style.cssText+'}')})}})});
+  PMCSS=document.createElement('style');PMCSS.textContent=out.join('\n')+'\nhtml.pm .pin{transform:none}';document.head.appendChild(PMCSS)}
+function fitPrint(){buildPM();var MM=96/25.4,W=276*MM,H=192*MM,R=document.documentElement;R.classList.add('pm');
+  document.querySelectorAll('.page').forEach(function(pg){var pin=pg.querySelector('.pin');if(!pin)return;pg.classList.remove('flow');
+    var sen=pin.querySelector('.sen');if(!sen){sen=document.createElement('div');sen.className='sen';sen.style.height='1px';pin.appendChild(sen)}
+    function fits(sc){pin.style.width=(W/sc)+'px';pin.style.height=(H/sc)+'px';var a=pin.getBoundingClientRect(),b=sen.getBoundingClientRect();return b.right<=a.right+2&&b.bottom<=a.bottom+2}
+    var lo=0.72,hi=1.35,sc;
+    if(!fits(lo)){pg.classList.add('flow');sc=1}else{for(var i=0;i<14;i++){var m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}sc=lo*0.99}
+    pin.style.width='';pin.style.height='';pg.style.setProperty('--sc',sc)});
+  R.classList.remove('pm')}
+
+(function(){var tok=new URLSearchParams(location.search).get("r");if(tok)return viewParent(tok);
+  if(!PW)return viewPin();load().then(function(ok){ok&&viewList()})})();
+</script>
+</body></html>
