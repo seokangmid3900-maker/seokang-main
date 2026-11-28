@@ -347,8 +347,13 @@ function reportHTML(r,admin){
 function bar(h){$("#barBtns").innerHTML=h||""}
 
 /* ---------- 통합 분석지 (같은 학생이 시험 2개 이상) ---------- */
-function gkey(r){return (r.name||"").trim()+"|"+(r.school||"").replace(/\s+/g,"")}
-function groups(){var g={};S.list.forEach(function(r,i){var k=gkey(r);(g[k]=g[k]||[]).push(i)});return g}
+function nm(r){return (r.name||"").replace(/\s+/g,"")}
+function sch(r){return (r.school||"").replace(/\s+|초등학교|초|학년|[0-9]/g,"")}
+var GK={};
+function groups(){var g={},keys=[];GK={};S.list.forEach(function(r,i){var n=nm(r),c=sch(r),k=null;
+    keys.forEach(function(x){if(k)return;if(x.n==n&&(!x.c||!c||x.c.indexOf(c)>=0||c.indexOf(x.c)>=0)){k=x.k;if(!x.c&&c)x.c=c}});
+    if(!k){k=n+"|"+c+"|"+keys.length;keys.push({n:n,c:c,k:k})}(g[k]=g[k]||[]).push(i);GK[i]=k});return g}
+function gkey(r){if(!(S.list.indexOf(r) in GK))groups();return GK[S.list.indexOf(r)]}
 function comboHTML(rs){
   rs=rs.slice().sort(function(a,b){return TESTS.map(function(t){return t.id}).indexOf(a.exam)-TESTS.map(function(t){return t.id}).indexOf(b.exam)});
   var As=rs.map(analyze),r0=rs[0];
