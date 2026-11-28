@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>입학 원서 | 서강수학원 본관</title>
+<meta name="description" content="서강수학원 본관 입학 원서 — 휴대폰으로 바로 작성하고 서명까지 끝내세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="서강수학원 본관">
+<meta property="og:title" content="[서강수학원 본관] 입학 원서 온라인 작성">
+<meta property="og:description" content="휴대폰으로 3분이면 작성 끝 · 학생·보호자 정보와 서명까지 한 번에">
+<meta property="og:image" content="__SITE_URL__/og-enroll.png?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2D3B66">
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#2D3B66;--gold:#C9A365;--goldt:#8A6428;--ink:#1E2540;--sub:#555B6E;--line:#E2E4EB;--soft:#F2F3F7;--red:#C2364F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Gowun Dodum',sans-serif;background:var(--navy);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.j{font-family:'Jua',sans-serif;font-weight:400}
+.wrap{max-width:600px;margin:0 auto;padding:16px 12px 48px}
+.wrap.wide{max-width:1100px}
+.card{background:#fff;border-radius:18px;padding:24px 20px;margin-bottom:14px}
+.hero{text-align:center;color:#fff;padding:26px 10px 18px}
+.hero .eng{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:700}
+.hero h1{font-size:34px;margin-top:8px}
+.hero p{color:#C9D2EA;font-size:15px;margin-top:6px}
+h2{font-size:20px;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+h2 .n{width:26px;height:26px;border-radius:999px;background:var(--navy);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.f{margin-top:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.t{display:block;font-size:15px;color:var(--navy);margin-bottom:5px;font-weight:700}
+label.t i{color:var(--red);font-style:normal;margin-left:2px}
+input[type=text],input[type=tel],input[type=date],input[type=password],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy)}
+textarea{min-height:80px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{cursor:pointer}
+.chips input{display:none}
+.chips span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:15px;background:#fff}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.agree{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px;color:var(--sub)}
+.agree b{color:var(--navy)}
+.agree ul{padding-left:18px;margin:6px 0}
+.ck{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:15px;color:var(--ink);cursor:pointer}
+.ck input{width:20px;height:20px;margin-top:3px;accent-color:var(--navy);flex-shrink:0}
+.sigbox{border:1.5px dashed var(--navy);border-radius:12px;background:#fff;position:relative;height:170px;touch-action:none}
+.sigbox canvas{width:100%;height:100%;display:block}
+.sigbox .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#AAB;pointer-events:none;font-size:15px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 18px;font-family:inherit;font-size:16px;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none}
+.btn.o{background:var(--gold);color:#fff}
+.btn.w{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.s{padding:6px 10px;font-size:13.5px;border-radius:9px}
+.btn.big{width:100%;font-size:19px;padding:15px}
+.muted{color:var(--sub);font-size:13.5px}
+.err{color:var(--red);font-size:14.5px;margin-top:10px;min-height:1em}
+.hp{position:absolute;left:-9999px}
+table.l{width:100%;border-collapse:collapse;font-size:14px}
+table.l th,table.l td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+table.l th{color:var(--navy);background:var(--soft)}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;background:var(--soft);color:var(--navy)}
+.tag.new{background:#FDECEF;color:var(--red)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;border-radius:999px;padding:9px 18px;font-size:14px;display:none;z-index:99}
+/* 원서 보기·인쇄 */
+.doc{background:#fff;max-width:794px;margin:0 auto;padding:34px 38px;color:#111}
+.doc .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--navy);padding-bottom:8px}
+.doc .top h1{font-size:30px;color:var(--navy);letter-spacing:8px}
+.doc .top .br{font-size:13px;color:var(--sub);text-align:right}
+.doc .top .br b{color:var(--navy);font-size:16px}
+.doc table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+.doc th,.doc td{border:1px solid #9AA3BC;padding:6px 8px;text-align:left}
+.doc th{background:#EEF0F6;color:var(--navy);width:16%;white-space:nowrap;font-weight:700}
+.doc .sec{background:var(--navy);color:#fff;text-align:center;font-weight:700;letter-spacing:2px}
+.doc .ag{font-size:12.5px;line-height:1.55;margin-top:10px;color:#333}
+.doc .sg{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:14px;font-size:15px}
+.doc .sg img{height:64px;border-bottom:1px solid #333}
+.doc .foot{text-align:center;margin-top:16px;color:var(--navy);font-size:14px}
+.bar{max-width:794px;margin:0 auto 10px;display:flex;gap:6px;flex-wrap:wrap}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body{background:#fff}
+  .bar,.noprint,#toast{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .doc{padding:0;max-width:none}
+}
+</style></head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+var BRANCH="본관", ADDR="", PHONE="02.406.3900";
+var COURSES=["1-1 함풀반","1-1 힌풀반","2-1 힌풀반","상담 후 결정"];
+var GRADES=["예비중1","중1","중2","중3","초6","초5"];
+var STATUSES=["접수","확인","등록 완료","보류"];
+function $(q){return document.querySelector(q)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(function(){t.style.display="none"},2200)}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("복사했습니다")},function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("복사했습니다")})}
+function chips(name,list,val){return '<div class="chips">'+list.map(function(x){return '<label><input type="radio" name="'+name+'" value="'+esc(x)+'"'+(x===val?" checked":"")+'><span>'+esc(x)+'</span></label>'}).join("")+'</div>'}
+function fmtPhone(v){var d=v.replace(/\D/g,"").slice(0,11);return d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)}
+var Q=new URLSearchParams(location.search);
+
+/* ---------- 작성 화면 ---------- */
+function formView(){
+  var pre={n:Q.get("n")||"",s:Q.get("s")||"",g:Q.get("g")||"",c:Q.get("c")||"",p:Q.get("p")||""};
+  $("#app").innerHTML='<div class="wrap">'+
+  '<div class="hero"><div class="eng">SEOKANG MATH · '+BRANCH+'</div><h1 class="j">입학 원서</h1><p>휴대폰으로 작성하고 서명까지 한 번에 끝내세요. (약 3분)</p></div>'+
+  '<form id="ef" autocomplete="on" onsubmit="return submitForm(event)">'+
+  '<div class="card"><h2 class="j"><span class="n">1</span>학생 정보</h2>'+
+   '<div class="g2"><div class="f"><label class="t">학생 이름<i>*</i></label><input type="text" name="studentName" value="'+esc(pre.n)+'" required></div>'+
+   '<div class="f"><label class="t">성별</label>'+chips("gender",["남","여"],"")+'</div></div>'+
+   '<div class="g2"><div class="f"><label class="t">생년월일</label><input type="date" name="birth"></div>'+
+   '<div class="f"><label class="t">학생 연락처</label><input type="tel" name="studentPhone" placeholder="010-0000-0000" oninput="this.value=fmtPhone(this.value)"></div></div>'+
+   '<div class="g2"><div class="f"><label class="t">학교<i>*</i></label><input type="text" name="school" value="'+esc(pre.s)+'" placeholder="예) 거원초" required></div>'+
+   '<div class="f"><label class="t">학년 (2027년 기준)<i>*</i></label><select name="grade" required><option value="">선택</option>'+GRADES.map(function(g){return '<option'+(g===pre.g?" selected":"")+'>'+g+'</option>'}).join("")+'</select></div></div>'+
+  '</div>'+
+  '<div class="card"><h2 class="j"><span class="n">2</span>보호자 정보</h2>'+
+   '<div class="g2"><div class="f"><label class="t">보호자 이름<i>*</i></label><input type="text" name="parentName" required></div>'+
+   '<div class="f"><label class="t">관계</label>'+chips("relation",["모","부","기타"],"모")+'</div></div>'+
+   '<div class="g2"><div class="f"><label class="t">보호자 연락처<i>*</i></label><input type="tel" name="parentPhone" value="'+esc(pre.p)+'" placeholder="010-0000-0000" oninput="this.value=fmtPhone(this.value)" required></div>'+
+   '<div class="f"><label class="t">비상 연락처</label><input type="tel" name="parentPhone2" placeholder="다른 보호자 번호" oninput="this.value=fmtPhone(this.value)"></div></div>'+
+   '<div class="f"><label class="t">주소</label><input type="text" name="address" placeholder="예) 송파구 거여동 ○○아파트"></div>'+
+  '</div>'+
+  '<div class="card"><h2 class="j"><span class="n">3</span>수강 정보</h2>'+
+   '<div class="f"><label class="t">수강 반</label>'+chips("course",COURSES,COURSES.indexOf(pre.c)>=0?pre.c:"")+'<p class="muted" style="margin-top:4px">진단평가 결과에 따라 상담 후 최종 배정됩니다.</p></div>'+
+   '<div class="g2"><div class="f"><label class="t">수업 시작 희망일</label><input type="date" name="startDate" value="2026-12-01"></div>'+
+   '<div class="f"><label class="t">희망 요일</label>'+chips("days",["월수금","화목","상담 후 결정"],"")+'</div></div>'+
+   '<div class="g2"><div class="f"><label class="t">차량 이용</label>'+chips("bus",["이용","미이용"],"")+'</div>'+
+   '<div class="f"><label class="t">승하차 장소</label><input type="text" name="busStop" placeholder="차량 이용 시"></div></div>'+
+   '<div class="f"><label class="t">형제·자매 재원</label><input type="text" name="sibling" placeholder="예) 형 김○○ 중2"></div>'+
+  '</div>'+
+  '<div class="card"><h2 class="j"><span class="n">4</span>학습 정보</h2>'+
+   '<div class="g2"><div class="f"><label class="t">이전 학원·학습 방법</label><input type="text" name="prevAcademy" placeholder="예) ○○학원 1년 / 학습지"></div>'+
+   '<div class="f"><label class="t">현재 진도</label><input type="text" name="progress" placeholder="예) 중1-1 개념 완료"></div></div>'+
+   '<div class="f"><label class="t">학원을 알게 된 경로</label>'+chips("source",["지인 소개","현수막·전단","인스타그램","카페·블로그","설명회","기타"],"")+'</div>'+
+   '<div class="f"><label class="t">학생 특이사항 (선택)</label><textarea name="note" placeholder="선생님이 알아 두면 좋은 점 (성향, 주의할 점 등)"></textarea></div>'+
+   '<div class="f"><label class="t">학원에 바라는 점</label><textarea name="request" placeholder="학습 목표, 걱정되는 부분 등을 편하게 적어 주세요."></textarea></div>'+
+  '</div>'+
+  '<div class="card"><h2 class="j"><span class="n">5</span>동의 및 서명</h2>'+
+   '<div class="agree"><b>개인정보 수집·이용 안내</b><ul><li>수집 항목: 학생·보호자 이름, 연락처, 학교·학년, 주소, 학습 정보, 서명</li><li>이용 목적: 수강 등록·출결·학습 관리, 학부모 안내 연락</li><li>보유 기간: 퇴원 후 1년 (요청 시 즉시 파기)</li></ul></div>'+
+   '<label class="ck"><input type="checkbox" id="agP"><span>개인정보 수집·이용에 동의합니다. <i style="color:var(--red);font-style:normal">(필수)</i></span></label>'+
+   '<div class="agree"><b>학원 이용 규정</b><ul><li>교습비는 매월 수업 시작 전에 납부합니다.</li><li>교습비 반환은 「학원의 설립·운영 및 과외교습에 관한 법률」 시행령의 반환 기준을 따릅니다.</li><li>결석·보충 수업은 학원 안내 기준에 따릅니다.</li><li>학생은 학원의 안전·생활 규정을 지킵니다.</li></ul></div>'+
+   '<label class="ck"><input type="checkbox" id="agR"><span>학원 이용 규정을 확인했습니다. <i style="color:var(--red);font-style:normal">(필수)</i></span></label>'+
+   '<label class="ck"><input type="checkbox" id="agS" checked><span>학습 리포트·안내 문자를 받겠습니다. (선택)</span></label>'+
+   '<label class="ck"><input type="checkbox" id="agPh"><span>수업 활동 사진을 학원 소식(얼굴 가림)에 쓰는 것에 동의합니다. (선택)</span></label>'+
+   '<div class="f"><label class="t">보호자 서명<i>*</i> <button type="button" class="btn s w" style="float:right" onclick="sigClear()">다시 쓰기</button></label><div class="sigbox" id="sigbox"><canvas id="sig"></canvas><div class="ph" id="sigph">여기에 손가락으로 서명해 주세요</div></div></div>'+
+   '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">'+
+   '<div class="err" id="err"></div>'+
+   '<button class="btn o big j" id="sb" type="submit" style="margin-top:12px">입학 원서 제출하기</button>'+
+   '<p class="muted" style="text-align:center;margin-top:10px">문의 서강수학원 '+BRANCH+' '+PHONE+'</p>'+
+  '</div></form></div>';
+  sigInit();
+}
+var SIG={has:false};
+function sigInit(){var c=$("#sig"),b=$("#sigbox"),r=window.devicePixelRatio||1;c.width=b.clientWidth*r;c.height=b.clientHeight*r;var x=c.getContext("2d");x.scale(r,r);x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#111";SIG={has:false,ctx:x,c:c};
+  var dn=false,pos=function(e){var q=c.getBoundingClientRect();return[e.clientX-q.left,e.clientY-q.top]};
+  c.addEventListener("pointerdown",function(e){dn=true;c.setPointerCapture(e.pointerId);var p=pos(e);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+.1,p[1]+.1);x.stroke();SIG.has=true;$("#sigph").style.display="none"});
+  c.addEventListener("pointermove",function(e){if(!dn)return;var p=pos(e);x.lineTo(p[0],p[1]);x.stroke()});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){c.addEventListener(ev,function(){dn=false})})}
+function sigClear(){var c=SIG.c;SIG.ctx.clearRect(0,0,c.width,c.height);SIG.has=false;$("#sigph").style.display="flex"}
+function sigData(){var c=SIG.c,w=Math.min(600,c.width),h=Math.round(c.height*w/c.width),o=document.createElement("canvas");o.width=w;o.height=h;o.getContext("2d").drawImage(c,0,0,w,h);return o.toDataURL("image/png")}
+function submitForm(e){e.preventDefault();var fm=$("#ef"),fd=new FormData(fm),f={};fd.forEach(function(v,k){f[k]=String(v)});
+  var err=$("#err");err.textContent="";
+  if(!f.studentName||!f.school||!f.grade||!f.parentName||!f.parentPhone){err.textContent="필수 항목(*)을 모두 입력해 주세요.";return false}
+  if(!/^01\d-\d{3,4}-\d{4}$/.test(f.parentPhone)){err.textContent="보호자 연락처를 확인해 주세요.";return false}
+  if(!$("#agP").checked||!$("#agR").checked){err.textContent="필수 동의 항목에 체크해 주세요.";return false}
+  if(!SIG.has){err.textContent="보호자 서명을 해 주세요.";return false}
+  f.agreePrivacy=true;f.agreeRule=true;f.agreeSms=$("#agS").checked;f.agreePhoto=$("#agPh").checked;f.sign=sigData();
+  var sb=$("#sb");sb.disabled=true;sb.textContent="제출 중…";
+  fetch("/api/enroll",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"submit",form:f})}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){err.textContent=j.message||"제출하지 못했습니다.";sb.disabled=false;sb.textContent="입학 원서 제출하기";return}
+    doneView(j.token,f.studentName)}).catch(function(){err.textContent="네트워크 오류입니다. 다시 시도해 주세요.";sb.disabled=false;sb.textContent="입학 원서 제출하기"});
+  return false}
+function doneView(tok,nm){window.scrollTo(0,0);$("#app").innerHTML='<div class="wrap"><div class="hero"><div class="eng">SEOKANG MATH · '+BRANCH+'</div><h1 class="j">제출 완료</h1></div><div class="card" style="text-align:center"><p style="font-size:18px">'+esc(nm)+' 학생의 입학 원서가 접수되었습니다.</p><p class="muted" style="margin-top:8px">확인 후 '+BRANCH+'에서 연락드리겠습니다. 감사합니다.</p><a class="btn w" style="margin-top:16px" href="/enroll?r='+encodeURIComponent(tok)+'">제출한 원서 보기</a><p class="muted" style="margin-top:14px">문의 '+PHONE+'</p></div></div>'}
+
+/* ---------- 원서 보기 · 인쇄 ---------- */
+function docHTML(r){var row=function(a,b,c,d){return '<tr><th>'+a+'</th><td'+(c==null?' colspan="3"':'')+'>'+esc(b)+'</td>'+(c!=null?'<th>'+c+'</th><td>'+esc(d)+'</td>':'')+'</tr>'};
+  var dt=(r.createdAt||"").slice(0,10).split("-");
+  return '<div class="doc"><div class="top"><h1 class="j">입 학 원 서</h1><div class="br"><b>서강수학원 '+BRANCH+'</b><br>SEOKANG MATH · 접수 '+esc((r.createdAt||"").slice(0,10))+'</div></div>'+
+  '<table><tr><td class="sec" colspan="4">학생 정보</td></tr>'+row("학생 이름",r.studentName,"성별",r.gender)+row("생년월일",r.birth,"학생 연락처",r.studentPhone)+row("학교",r.school,"학년",r.grade)+
+  '<tr><td class="sec" colspan="4">보호자 정보</td></tr>'+row("보호자",r.parentName+(r.relation?" ("+r.relation+")":""),"연락처",r.parentPhone)+row("비상 연락처",r.parentPhone2,"문자 수신",r.agreeSms?"동의":"미동의")+row("주소",r.address)+
+  '<tr><td class="sec" colspan="4">수강 정보</td></tr>'+row("수강 반",r.course,"시작 희망일",r.startDate)+row("희망 요일",r.days,"차량",(r.bus||"")+(r.busStop?" · "+r.busStop:""))+row("형제·자매",r.sibling)+
+  '<tr><td class="sec" colspan="4">학습 정보</td></tr>'+row("이전 학습",r.prevAcademy,"현재 진도",r.progress)+row("알게 된 경로",r.source)+row("특이사항",r.note)+row("바라는 점",r.request)+'</table>'+
+  '<div class="ag">☑ 개인정보 수집·이용 동의 (필수) — 수강 등록·학습 관리·학부모 안내 목적, 퇴원 후 1년 보관<br>☑ 학원 이용 규정 확인 (필수) — 교습비 반환은 학원법 시행령 기준<br>'+(r.agreePhoto?"☑":"☐")+' 수업 활동 사진 활용 동의 (선택)</div>'+
+  '<div class="sg">위와 같이 입학을 신청합니다. &nbsp; '+(dt[0]||"")+'년 '+(+dt[1]||"")+'월 '+(+dt[2]||"")+'일 &nbsp; 보호자 <b>'+esc(r.parentName)+'</b> '+(r.sign?'<img src="'+esc(r.sign)+'" alt="서명">':'(서명)')+'</div>'+
+  '<div class="foot j">서강수학원 '+BRANCH+' 귀중 · '+PHONE+'</div></div>'}
+function viewDoc(tok){$("#app").innerHTML='<div class="wrap" style="max-width:860px"><p style="color:#fff;text-align:center">불러오는 중…</p></div>';
+  fetch("/api/enroll?r="+encodeURIComponent(tok)).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){$("#app").innerHTML='<div class="wrap"><div class="card">원서를 찾을 수 없습니다.</div></div>';return}
+    $("#app").innerHTML='<div class="wrap" style="max-width:860px"><div class="bar"><button class="btn o" onclick="print()">인쇄 · PDF 저장</button></div>'+docHTML(j.result)+'</div>'})}
+
+/* ---------- 관리자 ---------- */
+var A={pw:"",list:[]};
+function adminView(){$("#app").innerHTML='<div class="wrap"><div class="hero"><div class="eng">'+BRANCH+' · 선생님 화면</div><h1 class="j">입학 원서 관리</h1></div><div class="card"><label class="t">관리자 비밀번호</label><input type="password" id="pw" onkeydown="if(event.key===\'Enter\')login()"><button class="btn" style="margin-top:10px" onclick="login()">들어가기</button><div class="err" id="err"></div></div></div>'}
+function api(o){o.password=A.pw;return fetch("/api/enroll",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function login(){A.pw=$("#pw").value;api({action:"list"}).then(function(j){if(!j.ok){$("#err").textContent=j.message||"오류";return}A.list=j.list;listView()})}
+function reload(){api({action:"list"}).then(function(j){if(j.ok){A.list=j.list;listView()}})}
+function fillLink(){var n=$("#ln").value.trim(),s=$("#ls").value.trim(),g=$("#lg").value,c=$("#lc").value,p=$("#lp").value.trim();var q=[];if(n)q.push("n="+encodeURIComponent(n));if(s)q.push("s="+encodeURIComponent(s));if(g)q.push("g="+encodeURIComponent(g));if(c)q.push("c="+encodeURIComponent(c));return location.origin+"/enroll"+(q.length?"?"+q.join("&"):"")}
+function linkSms(){var n=$("#ln").value.trim(),p=$("#lp").value.replace(/\D/g,""),lk=fillLink();
+  var tx="[서강수학원 "+BRANCH+"] 입학 원서 작성 안내\n\n안녕하세요, 어머님. 서강수학원 "+BRANCH+"입니다.\n"+(n?n+" 학생의 ":"")+"입학 원서를 아래 링크에서 작성해 주세요. 휴대폰으로 3분이면 서명까지 끝납니다.\n\n▶ "+lk+"\n\n작성해 주시면 확인 후 연락드리겠습니다.\n서강수학원 "+BRANCH+" "+PHONE;
+  if(!p){copy(tx);toast("번호가 없어 문자 내용을 복사했습니다");return}
+  location.href="sms:"+p+(/iPhone|iPad/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(tx)}
+function listView(){var L=A.list;
+  $("#app").innerHTML='<div class="wrap wide"><div class="hero" style="padding:14px"><h1 class="j" style="font-size:26px">입학 원서 관리 · '+BRANCH+'</h1></div>'+
+  '<div class="card"><h2 class="j">학부모에게 작성 링크 보내기</h2><p class="muted">이름·학교를 넣으면 원서에 미리 채워진 링크가 만들어집니다.</p>'+
+   '<div class="g2" style="grid-template-columns:repeat(5,1fr)"><input type="text" id="ln" placeholder="학생 이름"><input type="text" id="ls" placeholder="학교"><select id="lg"><option value="">학년</option>'+GRADES.map(function(g){return "<option>"+g+"</option>"}).join("")+'</select><select id="lc"><option value="">반</option>'+COURSES.map(function(g){return "<option>"+g+"</option>"}).join("")+'</select><input type="tel" id="lp" placeholder="학부모 번호" oninput="this.value=fmtPhone(this.value)"></div>'+
+   '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn s o" onclick="linkSms()">문자 보내기</button><button class="btn s w" onclick="copy(fillLink())">링크 복사</button></div></div>'+
+  '<div class="card"><h2 class="j">접수된 원서 '+L.length+'건 <button class="btn s w" style="margin-left:auto" onclick="reload()">새로고침</button></h2>'+
+  (L.length?'<div style="overflow:auto"><table class="l"><tr><th>접수</th><th>학생</th><th>학교·학년</th><th>반</th><th>보호자</th><th>차량</th><th>상태</th><th>메모</th><th></th></tr>'+
+   L.map(function(r,i){return '<tr><td>'+esc((r.createdAt||"").slice(5,16).replace("T"," "))+'</td><td><b>'+esc(r.studentName)+'</b> '+esc(r.gender)+'</td><td>'+esc(r.school)+' '+esc(r.grade)+'</td><td>'+esc(r.course)+'</td><td>'+esc(r.parentName)+'<br><a href="tel:'+esc(r.parentPhone)+'">'+esc(r.parentPhone)+'</a></td><td>'+esc(r.bus)+(r.busStop?"<br>"+esc(r.busStop):"")+'</td><td><select onchange="setSt('+i+',this.value)">'+STATUSES.map(function(s){return "<option"+(s===r.status?" selected":"")+">"+s+"</option>"}).join("")+'</select></td><td><textarea style="min-height:40px;font-size:13px" onchange="setMemo('+i+',this.value)">'+esc(r.adminMemo)+'</textarea></td><td style="white-space:nowrap"><button class="btn s" onclick="showDoc('+i+')">원서</button> <button class="btn s w" onclick="copy(location.origin+\'/enroll?r=\'+A.list['+i+'].token)">링크</button> <button class="btn s w" onclick="del('+i+')">삭제</button></td></tr>'}).join("")+'</table></div>':'<p class="muted">아직 접수된 원서가 없습니다.</p>')+'</div></div>'}
+function setSt(i,v){api({action:"update",id:A.list[i].id,status:v}).then(function(j){if(j.ok){A.list[i].status=v;toast("저장했습니다")}})}
+function setMemo(i,v){api({action:"update",id:A.list[i].id,adminMemo:v}).then(function(j){if(j.ok){A.list[i].adminMemo=v;toast("메모 저장")}})}
+function del(i){var r=A.list[i];var b=$("#delbox");if(b)b.remove();var d=document.createElement("div");d.id="delbox";d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:flex;align-items:center;justify-content:center";d.innerHTML='<div class="card" style="max-width:340px"><p>'+esc(r.studentName)+' 학생 원서를 삭제할까요? 되돌릴 수 없습니다.</p><div style="margin-top:12px;display:flex;gap:6px"><button class="btn" id="dy">삭제</button><button class="btn w" onclick="this.closest(\'#delbox\').remove()">취소</button></div></div>';document.body.appendChild(d);
+  $("#dy").onclick=function(){api({action:"delete",id:r.id}).then(function(){d.remove();reload()})}}
+function showDoc(i){var r=A.list[i];$("#app").innerHTML='<div class="wrap" style="max-width:860px"><div class="bar"><button class="btn w" onclick="listView()">← 목록</button><button class="btn o" onclick="print()">인쇄 · PDF 저장</button></div>'+docHTML(r)+'</div>';window.scrollTo(0,0)}
+
+if(Q.get("r"))viewDoc(Q.get("r"));else if(Q.has("admin"))adminView();else formView();
+</script>
+</body></html>
