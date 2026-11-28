@@ -1,17 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
 <meta name="description" content="점수 · 단원별 성취도 · 오답 원인부터 맞춤 반과 학습 계획까지 — 서강수학원 본관 수학 진단 분석지">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="서강수학원 본관">
 <meta property="og:title" content="[서강수학원 본관] 우리 아이 수학 진단 분석지">
 <meta property="og:description" content="점수 · 단원별 성취도 · 오답 원인부터 맞춤 반과 학습 계획까지 확인하세요.">
-<meta property="og:image" content="__SITE_URL__/og-report.png?v=1">
+<meta property="og:image" content="__SITE_URL__/og-report.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="__SITE_URL__/pt">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="__SITE_URL__/og-report.png?v=1">
+<meta name="twitter:image" content="__SITE_URL__/og-report.png?v=2">
 
 <title>수학 진단 분석지 | 서강수학원 본관</title>
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -401,7 +399,7 @@ function ovSet(k,v){try{v==null?localStorage.removeItem("ptov:"+k):localStorage.
 function showCombo(k){var ids=groups()[k];if(!ids)return;var rs=ids.map(function(i){return S.list[i]});var ov=ovGet(k);
   bar('<button class="btn s w" onclick="viewList()">목록</button> <button class="btn s w" onclick="copy(comboLink(\''+k.replace(/'/g,"")+'\'))">통합 링크 복사</button> <button class="btn s w" onclick="smsCombo(\''+k.replace(/'/g,"")+'\')">문자</button> <button class="btn s o" onclick="print()">인쇄 · PDF</button>');
   var kk=k.replace(/'/g,"");$("#app").innerHTML='<div class="noprint" style="background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px"><b>최종 추천 반 지정</b> '+[["자동",null]].concat(COURSES.map(function(c,i){return [c[0].split(" · ")[0],i]})).map(function(o){return '<button class="btn s '+((ov===o[1])?'o':'w')+'" style="margin:2px" onclick="ovSet(\''+kk+'\','+o[1]+')">'+o[0]+'</button>'}).join("")+'<br><span class="muted">지정한 반이 통합 분석지와 통합 링크에 반영됩니다.</span></div>'+comboHTML(rs,ov);scrollTo(0,0);setTimeout(fitPrint,300)}
-function comboLink(k){var ids=groups()[k]||[],ov=ovGet(k);return location.origin+"/pt?r="+ids.map(function(i){return S.list[i].token}).join(",")+(ov!=null?"&c="+ov:"")}
+function comboLink(k){var ids=groups()[k]||[],ov=ovGet(k);return location.origin+"/pt?r="+ids.map(function(i){return tk(S.list[i].token)}).join(".")+(ov!=null?"&c="+ov:"")}
 
 
 /* ---------- 학부모 문자 ---------- */
@@ -419,7 +417,7 @@ function smsCombo(k){var ids=groups()[k]||[],rs=ids.map(function(i){return S.lis
 
 function viewParent(tok){
   $("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">분석지를 불러오는 중…</p>';
-  var toks=tok.split(",").filter(Boolean).slice(0,8);
+  var toks=tok.split(/[.,]/).filter(Boolean).slice(0,8).map(function(t){return (t.length==14&&t.slice(0,2)=="d-")?"d:"+t.slice(2):t});
   var one=function(t){return t.indexOf("d:")==0?fetch("/api/diag?r="+encodeURIComponent(t.slice(2))).then(function(r){return r.json()}).then(function(j){var c=j.ok&&conv(j.result);return c?{ok:true,result:c}:{ok:false}}):fetch("/api/pt?r="+encodeURIComponent(t)).then(function(r){return r.json()})};
   if(toks.length>1||toks[0].indexOf("d:")==0){Promise.all(toks.map(one)).then(function(js){var rs=js.filter(function(j){return j.ok}).map(function(j){return j.result});
     if(!rs.length){$("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">분석지를 찾을 수 없습니다.</p>';return}
@@ -443,7 +441,8 @@ function conv(d){var ex=DMAP[d.exam];if(!ex||!d.items)return null;var why={},hin
 function load(){return api({action:"list"}).then(function(j){if(!j.ok){PW="";viewPin();return false}S.list=j.list;
   return fetch("/api/diag",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:PW,action:"list"})}).then(function(r){return r.json()}).then(function(k){
     if(k&&k.ok&&k.results)k.results.forEach(function(d){var c=conv(d);if(c)S.list.push(c)});return true}).catch(function(){return true})})}
-function link(r){return location.origin+"/pt?r="+r.token}
+function tk(t){return String(t).replace(/^d:/,"d-")}
+function link(r){return location.origin+"/pt?r="+tk(r.token)}
 function copy(s){try{navigator.clipboard.writeText(s);toast("링크를 복사했습니다")}catch(e){prompt("링크",s)}}
 function viewList(){
   bar('<button class="btn s o" onclick="edit()">+ 새 분석지</button>');
