@@ -168,6 +168,8 @@ textarea.t{min-height:110px;line-height:1.6}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg>div{background:var(--soft);border-radius:12px;padding:10px}.mg b{color:var(--navy);font-size:14px}.mg p{margin:3px 0 0;font-size:12px;line-height:1.5}
 .road{display:flex;gap:4px;overflow-x:auto}.rs{flex:1;min-width:50px;text-align:center;border-radius:10px;background:var(--soft);padding:8px 2px}.rs small{display:block;font-size:10.5px;color:var(--sub)}.rs b{font-size:13px;color:var(--navy)}.rs.on{background:var(--or)}.rs.on b,.rs.on small{color:#fff}
 .two p.kc{font-size:12.5px;color:var(--deep)}
+.xcs{display:flex;flex-wrap:wrap;gap:8px}.xc{flex:1 1 200px;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px 10px;position:relative;break-inside:avoid}.xc.on{border-color:var(--or);background:var(--orp)}.xc b{display:block;font-size:14px;color:var(--navy)}.xc small{font-size:11.5px;color:var(--sub)}.xc span{position:absolute;top:-9px;right:8px;background:var(--or);color:#fff;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 8px}
+.xus{display:flex;flex-wrap:wrap;gap:10px}.xu{flex:1 1 260px;background:var(--soft);border-radius:14px;padding:10px 12px;break-inside:avoid}.xu h3{margin:0 0 6px;font-size:14px;color:var(--navy)}.xu h3 em{font-style:normal;color:var(--or);margin-left:4px}.xq{margin-top:6px;display:flex;flex-wrap:wrap;gap:3px}.xq .q{transform:none!important}
 @page{size:A4 landscape;margin:10mm 12mm}
 @media print{
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:none!important;animation:none!important}
@@ -343,8 +345,51 @@ function reportHTML(r,admin){
 
 /* ---------- 화면 ---------- */
 function bar(h){$("#barBtns").innerHTML=h||""}
+
+/* ---------- 통합 분석지 (같은 학생이 시험 2개 이상) ---------- */
+function gkey(r){return (r.name||"").trim()+"|"+(r.school||"").replace(/\s+/g,"")}
+function groups(){var g={};S.list.forEach(function(r,i){var k=gkey(r);(g[k]=g[k]||[]).push(i)});return g}
+function comboHTML(rs){
+  rs=rs.slice().sort(function(a,b){return TESTS.map(function(t){return t.id}).indexOf(a.exam)-TESTS.map(function(t){return t.id}).indexOf(b.exam)});
+  var As=rs.map(analyze),r0=rs[0];
+  var best=0;As.forEach(function(A,i){if(A.ci>As[best].ci||(A.ci==As[best].ci&&i>best))best=i});
+  var B=As[best],tot=As.reduce(function(s,A){return s+A.okN},0),avg=Math.round(As.reduce(function(s,A){return s+A.score},0)/As.length);
+  var head=function(pg,h){return '<div class="kick">SEOKANG MATH · INTEGRATED DIAGNOSTIC REPORT</div><h1>'+h+'</h1><span class="pg">'+pg+'</span>'};
+  var dates=rs.map(function(r){return (r.date||"").replace(/-/g,". ")}).filter(function(v,i,a){return v&&a.indexOf(v)==i}).join(" · ");
+  var info='<div class="info"><span><b>학생</b>'+esc(r0.name)+(r0.school?' · '+esc(r0.school):'')+'</span><span><b>응시일</b>'+esc(dates)+'</span><span><b>시험</b>'+rs.length+'개 통합</span></div>';
+  var cards=As.map(function(A,i){var C=2*Math.PI*30;return '<div class="xc'+(i==best?' on':'')+'"><svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="30" fill="none" stroke="#E2E4EB" stroke-width="8"/><circle cx="37" cy="37" r="30" fill="none" stroke="'+(i==best?'#FF7A00':'#2D3B66')+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(C*A.score/100).toFixed(1)+' 200" transform="rotate(-90 37 37)"/><text x="37" y="43" text-anchor="middle" font-size="19" font-weight="900" fill="#2D3B66">'+A.score+'</text></svg><div><b>'+esc(tname(A.t))+'</b><small>정답 '+A.okN+'/20 · '+COURSES[A.ci][0].split(" · ")[0]+' 기준</small>'+(i==best?'<span>배치 근거</span>':'')+'</div></div>'}).join("");
+  var units=[];As.forEach(function(A){A.units.forEach(function(u){if(u.n)units.push({name:u.name,ex:A.t.code+" "+A.t.name,c:u.c,n:u.n,p:u.p})})});
+  var strong=units.filter(function(u){return u.n>=2&&u.p>=80}).sort(function(a,b){return b.p-a.p}),weak=units.filter(function(u){return u.p<60}).sort(function(a,b){return a.p-b.p});
+  var why={};As.forEach(function(A){Object.keys(A.wc).forEach(function(k){why[k]=(why[k]||0)+A.wc[k]})});var topW=Object.keys(why).sort(function(a,b){return why[b]-why[a]})[0];
+  var opin=r0.comboComment||(function(){var s=[];s.push(rs.length+"개 시험을 함께 분석했습니다. 평균 "+avg+"점이며, 가장 높은 과정의 결과("+tname(B.t)+" "+B.score+"점)를 기준으로 <b>"+COURSES[B.ci][0].split(" · ")[0]+"</b>을 추천합니다.");
+    if(strong.length)s.push(strong.slice(0,3).map(function(u){return u.name}).join(" · ")+" 단원은 시험이 달라도 안정적으로 맞혔습니다.");
+    if(weak.length)s.push(weak.slice(0,3).map(function(u){return u.name+"("+u.ex+")"}).join(" · ")+"은 공통으로 보충이 필요한 단원입니다.");
+    if(topW)s.push("오답 원인은 ‘"+WHY[topW][0]+"’이 가장 많았습니다.");
+    return s.join(" ")})();
+  var p1='<section class="page">'+head("1 · 한눈에 보기","수학 통합 진단 분석지")+info+
+   '<div class="band">시험별 결과</div><div class="xcs">'+cards+'</div>'+
+   '<div class="kpis"><div class="kpi"><small>응시 시험</small><b>'+rs.length+'<em> 개</em></b></div><div class="kpi"><small>평균 점수</small><b>'+avg+'<em> 점</em></b></div><div class="kpi"><small>전체 정답</small><b>'+tot+'<em> / '+(rs.length*20)+'</em></b></div><div class="kpi o"><small>최종 추천 반</small><b><em style="font-size:15px;color:var(--or)">'+COURSES[B.ci][0].split(" · ")[0]+'</em></b></div></div>'+
+   '<div class="band">강점 · 보충 한눈에</div><div class="two"><div><h3 style="color:var(--navy)">강점</h3>'+(strong.length?strong.slice(0,4).map(function(u){return '<div class="chip"><b class="g">강점</b>'+esc(u.name)+' <small style="color:var(--sub)">'+esc(u.ex)+'</small> '+u.c+'/'+u.n+'</div>'}).join(""):'<div class="chip"><b class="g">강점</b>정답률 80% 이상 단원 없음</div>')+'</div><div><h3 style="color:var(--ord)">보충</h3>'+(weak.length?weak.slice(0,4).map(function(u){return '<div class="chip"><b class="w">보충</b>'+esc(u.name)+' <small style="color:var(--sub)">'+esc(u.ex)+'</small> '+u.c+'/'+u.n+'</div>'}).join(""):'<div class="chip"><b class="w">보충</b>60% 미만 단원 없음</div>')+'</div></div>'+
+   '<div class="opinion"><h3>선생님 종합 의견</h3>'+opin+'</div></section>';
+  var blocks=As.map(function(A){return '<div class="xu"><h3>'+esc(tname(A.t))+' <em>'+A.score+'점</em></h3>'+A.units.filter(function(u){return u.n}).map(function(u){var col=u.p>=80?"var(--navy)":u.p>=60?"#FFB067":"var(--or)";return '<div class="ub"><div class="h">'+esc(u.name)+'<em><b>'+u.p+'%</b> · '+u.c+'/'+u.n+'</em></div><div class="t"><div style="width:'+u.p+'%;background:'+col+'"></div></div></div>'}).join("")+'<div class="xq">'+A.t.q.map(function(q){return '<span class="q'+(A.W.indexOf(q.n)>=0?' x':'')+'">'+q.n+'</span>'}).join("")+'</div></div>'}).join("");
+  var p2='<section class="page">'+head("2 · 시험별 단원 성취도","시험마다 어디가 강하고 약할까?")+'<div class="band">시험별 단원 성취도 · 문항 결과</div><div class="xus">'+blocks+'</div><div class="legend"><i style="background:var(--navy)"></i>정답<i style="background:#fff;border:2px solid var(--or)"></i>오답</div></section>';
+  var cardsW=[];As.forEach(function(A){A.W.forEach(function(n){var q=A.t.q[n-1],w=A.why[n];cardsW.push('<div class="wc"><div class="hd"><span class="no">'+n+'</span><div class="ti"><b>'+esc(A.t.units[q.u])+'</b><small>'+esc(tname(A.t))+' · '+q.t+'</small></div>'+(w?'<span class="cause">'+WHY[w][0]+'</span>':'')+'</div><div class="ans"><span>정답 <b>'+esc(q.a)+'</b></span></div><p>풀이 핵심 · '+esc(q.k)+'</p></div>')})});
+  var p3='<section class="page">'+head("3 · 틀린 문항 다시 보기","시험별 오답 "+cardsW.length+"문항")+(cardsW.length?'<div class="band">틀린 문항 · 풀이 핵심</div><div class="wrong">'+cardsW.join("")+'</div>':'<div class="lead"><b>모든 문항을 맞혔습니다!</b></div>')+'</section>';
+  var full=reportHTML(rs[best]),i=full.lastIndexOf('<section class="page lastp">');var pS=full.slice(i).replace("5 · 서강 학습 시스템 맞춤 계획","4 · 서강 학습 시스템 맞춤 계획");
+  return (p1+p2+p3).replace(/<section class="page([^"]*)">/g,'<section class="page$1"><div class="pin">').replace(/<\/section>/g,'</div></section>')+pS;
+}
+function showCombo(k){var ids=groups()[k];if(!ids)return;var rs=ids.map(function(i){return S.list[i]});
+  bar('<button class="btn s w" onclick="viewList()">목록</button> <button class="btn s w" onclick="copy(comboLink(\''+k.replace(/'/g,"")+'\'))">통합 링크 복사</button> <button class="btn s o" onclick="print()">인쇄 · PDF</button>');
+  $("#app").innerHTML=comboHTML(rs);scrollTo(0,0);setTimeout(fitPrint,300)}
+function comboLink(k){var ids=groups()[k]||[];return location.origin+"/pt?r="+ids.map(function(i){return S.list[i].token}).join(",")}
+
 function viewParent(tok){
   $("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">분석지를 불러오는 중…</p>';
+  var toks=tok.split(",").filter(Boolean).slice(0,8);
+  if(toks.length>1){Promise.all(toks.map(function(t){return fetch("/api/pt?r="+encodeURIComponent(t)).then(function(r){return r.json()})})).then(function(js){var rs=js.filter(function(j){return j.ok}).map(function(j){return j.result});
+    if(!rs.length){$("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">분석지를 찾을 수 없습니다.</p>';return}
+    document.title=rs[0].name+" 수학 통합 진단 분석지";bar('<button class="btn s o" onclick="print()">인쇄 · PDF</button>');
+    $("#app").innerHTML=(rs.length>1?comboHTML(rs):reportHTML(rs[0]))+'<div class="cta noprint" style="position:static;border-radius:14px;margin-top:4px"><a class="a" href="tel:024063900">전화 상담</a><a class="b" href="/?from=ptreport">상담 신청</a></div>';setTimeout(fitPrint,300)});return}
   fetch("/api/pt?r="+encodeURIComponent(tok)).then(function(r){return r.json()}).then(function(j){
     if(!j.ok){$("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">'+esc(j.message||"분석지를 찾을 수 없습니다.")+'</p>';return}
     document.title=j.result.name+" 수학 진단 분석지 | 서강수학원 본관";
@@ -362,7 +407,7 @@ function link(r){return location.origin+"/pt?r="+r.token}
 function copy(s){try{navigator.clipboard.writeText(s);toast("링크를 복사했습니다")}catch(e){prompt("링크",s)}}
 function viewList(){
   bar('<button class="btn s o" onclick="edit()">+ 새 분석지</button>');
-  var rows=S.list.map(function(r,i){var A=analyze(r);return '<div class="row"><div><div class="nm">'+esc(r.name)+' <span class="meta">'+esc(r.school||"")+'</span></div><div class="meta">'+esc(tname(A.t))+' · '+esc(r.date)+' · '+COURSES[A.ci][0].split(" · ")[0]+' 추천</div></div><span class="sc">'+A.score+'</span><div style="width:100%;display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" onclick="show('+i+')">분석지 보기</button><button class="btn s w" onclick="copy(link(S.list['+i+']))">학부모 링크 복사</button><button class="btn s w" onclick="edit('+i+')">수정</button><button class="btn s r" onclick="del('+i+')">삭제</button></div></div>'}).join("");
+  var G=groups(),shown={};var rows=S.list.map(function(r,i){var A=analyze(r);var k=gkey(r),g=G[k];var cb=(g.length>1&&!shown[k])?(shown[k]=1,'<button class="btn s o" onclick="showCombo(\''+k.replace(/'/g,"")+'\')">통합 분석지 ('+g.length+'개 시험)</button><button class="btn s w" onclick="copy(comboLink(\''+k.replace(/'/g,"")+'\'))">통합 링크</button>'):'';return '<div class="row"><div><div class="nm">'+esc(r.name)+' <span class="meta">'+esc(r.school||"")+'</span></div><div class="meta">'+esc(tname(A.t))+' · '+esc(r.date)+' · '+COURSES[A.ci][0].split(" · ")[0]+' 추천</div></div><span class="sc">'+A.score+'</span><div style="width:100%;display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" onclick="show('+i+')">분석지 보기</button><button class="btn s w" onclick="copy(link(S.list['+i+']))">학부모 링크 복사</button><button class="btn s w" onclick="edit('+i+')">수정</button><button class="btn s r" onclick="del('+i+')">삭제</button>'+cb+'</div></div>'}).join("");
   $("#app").innerHTML='<section class="page"><h2>진단 분석지 목록</h2><p class="muted">반배치고사 시험지(종이)로 본 진단평가를 채점하면 보고서 샘플과 같은 3쪽 분석지가 만들어집니다.</p>'+(rows||'<p class="muted" style="margin-top:20px">아직 만든 분석지가 없습니다. 오른쪽 위 <b>+ 새 분석지</b>를 누르세요.</p>')+'</section>';
 }
 function show(i){var r=S.list[i];bar('<button class="btn s w" onclick="viewList()">목록</button> <button class="btn s w" onclick="copy(link(S.list['+i+']))">링크 복사</button> <button class="btn s o" onclick="print()">인쇄 · PDF</button>');$("#app").innerHTML=reportHTML(r,true);scrollTo(0,0);setTimeout(fitPrint,300)}
