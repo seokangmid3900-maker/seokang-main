@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>송파캠퍼스 수학 몰입수업</title>
+<meta name="claude:search" content="서강수학원 송파캠퍼스의 2027 겨울방학 수학 몰입수업 안내 사이트입니다. 예비중1·2·3 반별 진도를 학년·요일·수준으로 골라 자세히 보고, 수업 달력과 학교별 보충 일정, 수강료를 확인합니다. 흰 바탕에 보라와 라임 포인트, 스크롤 애니메이션이 있는 학원 안내 페이지입니다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE 학부모가 우리 아이 반을 바로 찾는 친절한 안내 · IDEA 반별 진도 수첩 · PICTURE 회전하는 10회 배지와 반별 진도 카드 · COLOUR 흰 바탕, 짙은 보라 글자, 보라·라임 포인트 · TYPE Noto Sans KR + Montserrat 숫자 · LAYOUT 히어로 → 한눈에 → 달력 → 반별 진도 → 보충 → 수강료 → 문의 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110d1e);--ink:light-dark(#22183f,#efeaff);--sub:light-dark(#5f5a74,#b8b2cf);--line:light-dark(#e9e5f4,#2c2545);--soft:light-dark(#f7f5fd,#1a1430);--v:#6a4bd8;--vd:light-dark(#2a1758,#c3b4ff);--vt:light-dark(#efeafd,#251d42);--lime:#d7f35a;--amb:#e7a019}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance}
+.num{font-family:Montserrat,sans-serif;font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(40px,5.5vw,80px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--v);font-size:14px}.eyebrow i{width:10px;height:10px;border-radius:3px;background:var(--v)}
+.sec-t{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-1.2px;margin-top:6px}
+.sec-s{color:var(--sub);margin:10px 0 24px;max-width:46em}
+button{font:inherit}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+.grow{transform-origin:left center;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.in .grow,.grow.in{transform:scaleX(1)}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.in .popc{animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float{animation:floaty 6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 40s linear infinite}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,.grow,.cc{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="skNav" aria-label="서강수학원 메뉴" style="position:relative;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid #E6E8EF"><style>#skNav .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}#skNav .in::-webkit-scrollbar{display:none}#skNav img{height:24px;width:auto;margin-right:8px;flex-shrink:0}#skNav a{flex-shrink:0;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:#2D3B66;text-decoration:none;background:#F2F3F7;white-space:nowrap;font-family:'Noto Sans KR',system-ui,sans-serif}#skNav a[aria-current]{background:#2D3B66;color:#fff}#skNav a.skWin:not([aria-current]){background:#E3F0FE;color:#1E5FC2}#skNav a[href="/test"]{background:#FFF1E3;color:#C24E00}</style><div class="in"><a href="/" style="background:none;padding:0;min-height:0" aria-label="서강학원 홈"><img src="/winter/logo-navy.png" alt="서강학원"></a><a href="/">상담 신청</a><a href="/winter" class="skWin">겨울특강 안내</a><a href="/winter/math" aria-current="page" class="skWin">수학 몰입수업</a><a href="/winter/english" class="skWin">영어 겨울특강</a><a href="/winter/gamil" class="skWin">감일관 도형 특강</a><a href="/test">무료 진단평가</a></div><script>(function(){try{var c=document.querySelector('#skNav a[aria-current]');if(c&&c.parentNode.scrollWidth>c.parentNode.clientWidth)c.parentNode.scrollLeft=c.offsetLeft-60;}catch(e){}})();</script></nav>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{font-weight:900;font-size:17px;white-space:nowrap}.brand b{color:var(--v)}
+.nav{display:flex;gap:4px;overflow-x:auto}.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:9px 13px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+.nav a:hover{background:var(--vt)}
+@media(max-width:640px){.brand{display:none}}
+</style>
+<header class="top"><div class="wrap"><div class="brand">서강수학원 <b>송파캠퍼스</b></div><nav class="nav"><a href="#glance">한눈에</a><a href="#cal">달력</a><a href="#classes">반별 진도</a><a href="#makeup">보충</a><a href="#fee">수강료</a><a href="#contact">문의</a></nav></div></header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(30px,4vw,56px)}
+.pill{display:inline-block;background:var(--vd);color:var(--bg);font-weight:800;font-size:14px;border-radius:999px;padding:7px 16px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:900;letter-spacing:-2.5px;margin:20px 0 16px;line-height:1.08}
+.hero h1 em{font-style:normal;color:var(--v);position:relative;white-space:nowrap}
+.hero h1 em:after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.28em;background:var(--lime);z-index:-1;border-radius:4px;transform-origin:left;animation:hl 1s .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hl{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero p{font-size:18px;color:var(--sub);margin:0;max-width:30em}
+.open{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.open span{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:700;font-size:15px}.open b{color:var(--v)}
+.art{position:relative;aspect-ratio:1/1;max-width:440px;justify-self:center;width:100%}
+.ring{position:absolute;inset:6%;border-radius:50%;border:3px dashed color-mix(in srgb,var(--v) 45%,transparent)}
+.disc{position:absolute;inset:18%;border-radius:50%;background:var(--vd);color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 30px 60px -20px color-mix(in srgb,var(--v) 55%,transparent)}
+.disc .big{font-size:clamp(70px,10vw,110px);line-height:.9;letter-spacing:-4px;color:var(--lime)}
+.disc small{font-size:16px;font-weight:800;opacity:.85}
+.shp{position:absolute}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-width:300px}}
+</style>
+<section class="hero"><div class="wrap">
+<div class="rv"><span class="pill">2027 겨울방학 수학 몰입수업 · 송파캠퍼스</span>
+<h1>하루 4시간,<br><em>다음 학년</em>을 먼저</h1>
+<p>예비중1·2·3 반별로 다음 과정을 집중해서 완성하는 겨울방학 몰입수업입니다. 우리 아이 반의 진도를 아래에서 바로 확인하세요.</p>
+<div class="open"><span>화목토반 개강 <b class="num">1/7(목)</b></span><span>월수금반 개강 <b class="num">1/13(수)</b></span></div></div>
+<div class="art rv d2" aria-hidden="true">
+<div class="ring spin"></div>
+<div class="disc"><small>반별</small><span class="big num">10</span><small>회 · 하루 4시간</small></div>
+<svg class="shp float" style="left:2%;top:8%" width="70" height="70" viewBox="0 0 70 70"><path d="M35 6 64 58H6Z" fill="#d7f35a"/></svg>
+<svg class="shp float" style="right:0;bottom:12%;animation-delay:-2s" width="58" height="58" viewBox="0 0 58 58"><rect x="6" y="6" width="46" height="46" rx="10" fill="#6a4bd8"/></svg>
+<svg class="shp float" style="right:8%;top:4%;animation-delay:-4s" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#6a4bd8" stroke-width="5"/></svg>
+</div></div></section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{border:1.5px solid var(--line);border-radius:20px;padding:20px;background:var(--bg)}
+.kpi .l{font-size:13px;font-weight:800;color:var(--v)}.kpi .n{font-size:clamp(28px,3.4vw,38px);letter-spacing:-1px;line-height:1.2}.kpi .n small{font-size:16px;font-family:'Noto Sans KR';font-weight:900}.kpi .s{font-size:13px;color:var(--sub)}
+.tbox{margin-top:16px;border:1.5px solid var(--line);border-radius:20px;padding:22px}
+.tb{position:relative;height:86px;margin-top:10px}
+.tb .rail{position:absolute;inset:0 0 auto;height:48px;border-radius:12px;background:var(--soft)}
+.tb .blk{position:absolute;top:0;height:48px;border-radius:12px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;white-space:nowrap;overflow:hidden}
+.tb .tk{position:absolute;top:56px;font-size:12px;color:var(--sub);transform:translateX(-50%);white-space:nowrap}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tb .blk span:first-child{display:none}}
+</style>
+<section id="glance" class="band" style="padding-top:10px"><div class="wrap">
+<div class="kpis">
+<div class="kpi rv"><div class="l">기간</div><div class="n num">1/7~2/26</div><div class="s">설 연휴 2/6~2/9 휴강</div></div>
+<div class="kpi rv d1"><div class="l">반별 횟수</div><div class="n num"><span class="count" data-to="10">0</span><small>회</small></div><div class="s">월수금반 · 화목토반 각각</div></div>
+<div class="kpi rv d2"><div class="l">정규+몰입 수업</div><div class="n num"><span class="count" data-to="40">0</span><small>시간</small></div><div class="s">하루 4시간 × 10회</div></div>
+<div class="kpi rv d3"><div class="l">몰입수업료</div><div class="n num"><span class="count" data-to="110000">0</span><small>원</small></div><div class="s">몰입 10시간 기준</div></div>
+</div>
+<div class="tbox rv watch"><b>하루 수업 시간</b> <span style="color:var(--sub);font-size:14px">· 1부·2부 배정은 반별 개별 안내 · 1부 학생의 2부 이동 불가</span><div class="tb" id="tbm"></div></div>
+</div></section>
+
+<style>
+.calbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s}
+.chip i{width:12px;height:12px;border-radius:4px}
+.chip[aria-pressed=true]{background:var(--vd);color:var(--bg);border-color:var(--vd)}
+.cals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cal h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{font-size:12px;font-weight:700;color:var(--sub);text-align:center}
+.cd{aspect-ratio:1/.82;border-radius:10px;padding:5px 6px;display:flex;flex-direction:column;justify-content:space-between;background:var(--soft);transition:opacity .25s,transform .25s}
+.cd .d{font-family:Montserrat;font-weight:700;font-size:13px}.cd .t{font-weight:800;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd.e{background:transparent}.cd.we{opacity:.4}
+.cd.mwf{background:var(--v);color:#fff}.cd.tt{background:var(--vd);color:var(--bg)}.cd.sup{background:var(--amb);color:#fff}.cd.hol{background:light-dark(#fbe3de,#3a1e18);color:light-dark(#a3402e,#ffb4a3)}
+.cd.dim{opacity:.15;transform:scale(.94)}
+.cd.ev:hover{transform:translateY(-2px)}
+@media(max-width:780px){.cals{grid-template-columns:1fr}}
+</style>
+<section id="cal" class="band" style="background:var(--soft)"><div class="wrap">
+<div class="rv"><span class="eyebrow"><i></i>수업 달력</span><h2 class="sec-t">1월 집중, 2월 완성</h2>
+<p class="sec-s">전 학년이 같은 날짜로 수업합니다. 반을 고르면 그 반의 날짜만 진하게 보입니다. 토요일 수업은 없고, 1월 말~2월 초는 학교 개학·설 연휴로 보충만 진행합니다.</p></div>
+<div class="calbar rv" id="calbar"></div>
+<div class="cals rv watch" id="cals" style="background:var(--bg);border-radius:22px;padding:22px"></div>
+</div></section>
+
+<style>
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.lvc{border-radius:18px;padding:16px 18px;border:1.5px solid var(--line)}
+.lvc b{font-size:17px}.lvc p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.lvc .tg{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:6px;color:#fff}
+.gt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.gbtn{border:1.5px solid var(--line);background:var(--bg);border-radius:18px;padding:12px 18px;cursor:pointer;text-align:left;color:var(--ink);min-width:150px;transition:all .25s}
+.gbtn b{display:block;font-size:18px}.gbtn span{font-size:13px;color:var(--sub)}
+.gbtn[aria-selected=true]{background:var(--vd);color:var(--bg);border-color:var(--vd)}.gbtn[aria-selected=true] span{color:inherit;opacity:.8}
+.fl{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.fl .grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.fl .grp>b{font-size:14px;color:var(--sub);margin-right:2px}
+.sumbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:18px}
+.track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.track div{height:32px;border-radius:8px;background:var(--soft);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--sub);text-align:center;line-height:1.1;padding:0 2px;transition:background .4s,color .4s}
+.track div.on{background:var(--v);color:#fff}
+.cnt{display:flex;gap:18px}.cnt div{text-align:center}.cnt .num{font-size:30px;display:block;line-height:1;color:var(--v)}.cnt small{font-size:12px;color:var(--sub)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cc{border:1.5px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg);animation:cin .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cc:hover{border-color:var(--v);box-shadow:0 18px 40px -24px color-mix(in srgb,var(--v) 60%,transparent)}
+.cc .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cc h4{font-size:24px;font-weight:900;letter-spacing:-.5px}
+.bd{display:flex;gap:5px;flex-wrap:wrap}.bd span{font-size:12px;font-weight:800;border-radius:6px;padding:3px 8px}
+.flow{display:flex;flex-direction:column;gap:0}
+.stp{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;position:relative;padding-bottom:12px}
+.stp:not(:last-child):before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
+.stp .no{width:30px;height:30px;border-radius:50%;background:var(--vt);color:var(--v);display:grid;place-items:center;font-family:Montserrat;font-weight:800;font-size:13px}
+.stp:last-child .no{background:var(--v);color:#fff}
+.stp b{display:block;font-size:16px;line-height:1.35;padding-top:4px}.stp small{font-size:12.5px;color:var(--sub)}
+.mtrack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.mtrack i{height:8px;border-radius:4px;background:var(--soft)}.mtrack i.on{background:var(--v)}
+.mlab{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:3px}
+.foot{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px}
+.empty{padding:30px;text-align:center;color:var(--sub);border:1.5px dashed var(--line);border-radius:20px;grid-column:1/-1}
+@media(max-width:760px){.lv{grid-template-columns:1fr}.sumbar{grid-template-columns:1fr}.gbtn{min-width:0;flex:1}}
+</style>
+<section id="classes" class="band"><div class="wrap">
+<div class="rv"><span class="eyebrow"><i></i>반별 진도 상세</span><h2 class="sec-t">우리 아이 반을 찾아보세요</h2>
+<p class="sec-s">학년을 고르고 요일·수준으로 좁히면 몰입수업 기간 동안 반별로 어떤 과정을 어떤 순서로 나가는지 단계별로 보입니다.</p></div>
+<div class="lv">
+<div class="lvc rv"><span class="tg" style="background:#2a1758">상</span><b>선풀반 · HC · AA</b><p>먼저 풀고 점검받기. 스스로 풀이를 세운 뒤 선생님이 점검합니다.</p></div>
+<div class="lvc rv d1"><span class="tg" style="background:#6a4bd8">중</span><b>힌풀반 · AB · BA</b><p>힌트로 시작하기. 힌트를 줄여 가며 혼자 푸는 힘을 키웁니다.</p></div>
+<div class="lvc rv d2"><span class="tg" style="background:#9c86f0">하</span><b>함풀반 · BB</b><p>단계별로 함께 시작하기. 선생님과 한 단계씩 풀며 기본을 다집니다.</p></div>
+</div>
+<div class="gt" role="tablist" id="gt"></div>
+<div class="fl"><div class="grp" id="flane"><b>요일</b></div><div class="grp" id="flev"><b>수준</b></div></div>
+<div class="sumbar rv watch" id="sum"></div>
+<div class="cards" id="cards"></div>
+<p style="font-size:13px;color:var(--sub);margin:16px 0 0">반 배정과 1부·2부 시간은 상담 후 개별 안내합니다. 표시된 단계는 몰입수업 기간 동안 나가는 순서입니다.</p>
+</div></section>
+
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:start}
+.sb{display:flex;flex-wrap:wrap;gap:8px}
+.mres{border:1.5px solid var(--line);border-radius:22px;padding:22px;min-height:200px}
+.pr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;animation:cin .45s both}
+.bx{border-radius:16px;padding:14px 18px;min-width:150px}.bx small{display:block;font-size:12px;font-weight:700;opacity:.85}.bx .num{font-size:22px}
+.bx.a{background:var(--soft)}.bx.a .num{text-decoration:line-through;color:var(--sub)}.bx.b{background:var(--amb);color:#fff}
+.ar{font-size:30px;color:var(--amb);font-weight:800}
+@media(max-width:760px){.mk{grid-template-columns:1fr}}
+</style>
+<section id="makeup" class="band" style="background:var(--soft)"><div class="wrap">
+<div class="rv"><span class="eyebrow"><i></i>학교별 보충</span><h2 class="sec-t">빠지는 수업은 화·목 1부에 보충</h2>
+<p class="sec-s">방학이 늦거나 1월에 개학하는 학교는 몰입수업 날짜와 겹칩니다. 학교를 고르면 보충일이 나옵니다. 보충 시간은 따로 공지합니다.</p></div>
+<div class="mk"><div class="sb rv" id="sb"></div><div class="mres rv" style="background:var(--bg)" id="mres" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+.fee{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.fbig{background:var(--vd);color:var(--bg);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.fbig .n{font-size:clamp(44px,6vw,68px);letter-spacing:-2px;color:var(--lime);line-height:1}
+.fbig:after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}
+.fl2{border:1.5px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.fl2 div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}.fl2 div:last-child{border:0;padding:0}
+@media(max-width:760px){.fee{grid-template-columns:1fr}}
+</style>
+<section id="fee" class="band"><div class="wrap">
+<div class="rv"><span class="eyebrow"><i></i>수강료</span><h2 class="sec-t">몰입수업료</h2></div>
+<div class="fee" style="margin-top:22px">
+<div class="fbig rv watch"><div style="font-weight:800;opacity:.85">반별 몰입수업료</div><div class="n num"><span class="count" data-to="110000">0</span><span style="font-size:.45em;font-family:'Noto Sans KR'">원</span></div><div style="margin-top:10px;opacity:.85">몰입 10시간 기준</div></div>
+<div class="fl2 rv d1"><div><span>수업 횟수</span><b>반별 10회</b></div><div><span>하루 수업</span><b>4시간 (정규+몰입)</b></div><div><span>총 수업</span><b>40시간</b></div><div><span>영어 겨울특강</span><b>함께 수강 시 할인</b></div></div>
+</div></div></section>
+
+<style>
+.ct{border:1.5px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ct h3{font-size:24px;font-weight:900}.ct p{margin:6px 0 0;color:var(--sub)}
+.ct a{color:var(--v);text-decoration:none;font-size:clamp(30px,3.6vw,42px)}
+footer{padding:24px 0 34px;color:var(--sub);font-size:13px}
+</style>
+<section id="contact" class="band" style="padding-top:0"><div class="wrap">
+<div class="ct rv"><div><h3>서강수학원 송파캠퍼스 (중등관)</h3><p>서울시 송파구 거마로 51, 2층 · 4층</p><p>상담 월~금 오후 2시~7시 · 토 오전 10시~오후 4시</p></div><div style="text-align:right"><div style="color:var(--sub);font-size:14px">상담 · 접수</div><a class="num" href="tel:024063900">02.406.3900</a></div></div>
+</div></section>
+<footer><div class="wrap">SEOKANG MATH · 송파캠퍼스 — 2027 겨울방학 수학 몰입수업</div></footer>
+
+<script>
+const CLASSES={"예비중1": {"월수금반": [["예1AA", ["중2-1 개념유형/응용"], ""], ["예1BA", ["중1-1 개념/유형/응용"], ""], ["예1BB", ["중1-1 개념/유형"], ""]], "화목토반": [["예1HCA①", ["공통수학1개념/응용"], ""], ["예1HCA②", ["중2-2심화", "중3-1 개념"], ""], ["예1AA", ["중2-1 개념/응용/심화"], ""], ["예1BA", ["중1-1 개념/유형/응용"], ""]]}, "예비중2": {"월수금반": [["예2AA", ["중3-1 개념/유형/심화"], ""], ["예2BA+", ["중2-2 유형/응용", "중3-1 개념"], ""], ["예2BB+", ["중2-1 유형/응용", "중2-2 개념"], ""], ["예2BB", ["중2-1 개념/유형"], ""]], "화목토반": [["예2HCA", ["공통수학2 개념+유형"], ""], ["예2BA", ["중2-1 유형/응용", "중2-2개념"], ""], ["예2BB", ["중2-1 개념/유형"], ""]]}, "예비중3": {"월수금반": [["예3HCA", ["미적분Ⅰ 개념"], ""], ["예3AA", ["공통수학1 심화"], ""], ["예3AB", ["공통수학1 개념", "공통수학1 유형"], ""], ["예3BA", ["중3-1 심화", "공통수학1"], ""], ["예3BA-1", ["중3-1 유형", "중3-1 심화"], ""], ["예3BB-1", ["중3-1 개념", "중3-1 유형"], ""], ["예3BB", ["중3-1 개념", "중3-1 유형"], ""]], "화목토반": [["예3HCB", ["공통수학2 개념/유형", "대수 개념 (2월)"], ""], ["예3AB", ["공통수학1 개념/유형"], ""], ["예3BA", ["중3-1유형/응용", "공통수학1개념"], ""], ["예3BB", ["중3-1 개념/유형"], ""]]}};
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.count').forEach(countUp);if(e.target.classList.contains('count'))countUp(e.target);io.unobserve(e.target)}}),{threshold:.15});
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to,dur=1100,t0=performance.now(),fmt=v=>Math.round(v).toLocaleString('ko-KR');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){el.textContent=fmt(to);return}const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const watch=()=>document.querySelectorAll('.rv:not(.in),.watch:not(.in)').forEach(x=>io.observe(x));
+watch();
+setTimeout(()=>document.querySelectorAll('.rv:not(.in),.watch:not(.in)').forEach(x=>{x.classList.add('in');x.querySelectorAll('.count').forEach(countUp)}),2600);
+
+// time bar
+const lo=12,hi=22,pos=h=>(h-lo)/(hi-lo)*100;
+$('#tbm').innerHTML='<div class="rail"></div>'+[[13.5,17.5,'#6a4bd8','1부','13:30–17:30'],[17.5,21.5,'#2a1758','2부','17:30–21:30']].map((b,i)=>`<div class="blk grow" style="left:${pos(b[0])}%;width:${pos(b[1])-pos(b[0])}%;background:${b[2]};transition-delay:${i*.25}s"><span>${b[3]}</span><span class="num">${b[4]}</span></div>`).join('')+[12,14,16,18,20,22].map(h=>`<div class="tk" style="left:${pos(h)}%;${h==12?'transform:none':h==22?'transform:translateX(-100%)':''}">${h}시</div>`).join('');
+// calendar
+const MWF=['1/13','1/15','1/18','1/20','2/15','2/17','2/19','2/22','2/24','2/26'],TT=['1/7','1/12','1/14','1/19','1/21','1/26','2/16','2/18','2/23','2/25'],SUP=['1/28','2/2','2/4','2/11'],HOL=['2/6','2/7','2/8','2/9'];
+const M={};MWF.forEach((d,i)=>M[d]={c:'mwf',t:`월수금 ${i+1}회`});TT.forEach((d,i)=>M[d]={c:'tt',t:`화목 ${i+1}회`});SUP.forEach(d=>M[d]={c:'sup',t:'보충'});HOL.forEach(d=>M[d]={c:'hol',t:'설 연휴'});
+let cf='all';
+function cal(){$('#cals').innerHTML=[[0,'2027년 1월'],[1,'2027년 2월']].map(([m,t])=>{const first=new Date(2027,m,1).getDay(),n=new Date(2027,m+1,0).getDate();let c='',k2=0;for(let i=0;i<first;i++)c+='<div class="cd e"></div>';for(let d=1;d<=n;d++){const k=`${m+1}/${d}`,w=new Date(2027,m,d).getDay(),e=M[k];let cl='cd popc'+(w==0||w==6?' we':'');if(e){cl+=' ev '+e.c;if(cf!=='all'&&e.c!==cf&&e.c!=='hol')cl+=' dim'}c+=`<div class="${cl}" style="animation-delay:${(k2++)*12}ms"><span class="d">${d}</span><span class="t">${e?e.t:''}</span></div>`}return `<div class="cal"><h3>${t}</h3><div class="cg">${'일월화수목금토'.split('').map(x=>`<div class="wd">${x}</div>`).join('')}${c}</div></div>`}).join('')}
+$('#calbar').innerHTML=[['all','전체',''],['mwf','월수금반','#6a4bd8'],['tt','화목토반','#2a1758'],['sup','보충일','#e7a019']].map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${f[0]==='all'}">${f[2]?`<i style="background:${f[2]}"></i>`:''}${f[1]}</button>`).join('');
+$('#calbar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cf=b.dataset.f;document.querySelectorAll('#calbar .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));cal()});
+cal();
+// classes
+const ST=['중1-1','중2-1','중2-2','중3-1','공통수학1','공통수학2','대수·미적Ⅰ'];
+const KEY=[['공통수학1',4],['공통수학2',5],['미적분',6],['대수',6],['중1-1',0],['중2-1',1],['중2-2',2],['2-2',2],['중3-1',3]];
+const RNG={'예비중1':[0,4,'중1-1 ~ 공통수학1'],'예비중2':[1,5,'중2-1 ~ 공통수학2'],'예비중3':[3,6,'중3-1 ~ 대수·미적분Ⅰ']};
+const LEV=n=>{const c=n.replace(/^예\d/,'');if(/^HC|^AA/.test(c))return['상','선풀반','#2a1758'];if(/^AB|^BA/.test(c))return['중','힌풀반','#6a4bd8'];return['하','함풀반','#9c86f0']};
+const stagesOf=steps=>{const s=new Set();let last=null;steps.forEach(t=>{let hit=false;KEY.forEach(([k,i])=>{if(t.includes(k)){s.add(i);last=i;hit=true}});if(!hit&&last!==null)s.add(last)});return s};
+let G='예비중1',FL='all',FV='all';
+function render(){
+  const r=RNG[G],c=CLASSES[G];let list=[];
+  ['월수금반','화목토반'].forEach(l=>c[l].forEach(x=>list.push({n:x[0],steps:x[1],lane:l})));
+  const all=list.length,mw=c['월수금반'].length,tt=c['화목토반'].length;
+  list=list.filter(x=>(FL==='all'||x.lane===FL)&&(FV==='all'||LEV(x.n)[0]===FV));
+  $('#sum').innerHTML=`<div><b style="font-size:18px">${G} 진도 범위</b> <span style="color:var(--sub);font-size:14px">${r[2]}</span><div class="track">${ST.map((s,i)=>`<div class="${i>=r[0]&&i<=r[1]?'on':''}" style="transition-delay:${i*60}ms">${s}</div>`).join('')}</div></div><div class="cnt"><div><span class="num">${all}</span><small>전체 반</small></div><div><span class="num">${mw}</span><small>월수금반</small></div><div><span class="num">${tt}</span><small>화목토반</small></div></div>`;
+  $('#cards').innerHTML=list.length?list.map((x,i)=>{const L=LEV(x.n),S=stagesOf(x.steps),laneBg=x.lane==='월수금반'?'#6a4bd8':'#2a1758';
+    return `<article class="cc" style="animation-delay:${i*55}ms"><div class="hd"><h4>${esc(x.n)}</h4><div class="bd"><span style="background:${laneBg};color:#fff">${x.lane}</span><span style="background:${L[2]};color:#fff">${L[1]} · ${L[0]}</span></div></div>
+    <div class="flow">${x.steps.map((s,j)=>`<div class="stp"><span class="no">${j+1}</span><div><b>${esc(s)}</b><small>${x.steps.length===1?'몰입수업 기간 집중 과정':j===0?'먼저 완성하는 과정':'이어서 나가는 과정'}</small></div></div>`).join('')}</div>
+    <div><div class="mtrack">${ST.map((s,k)=>`<i class="${S.has(k)?'on':''}" title="${s}"></i>`).join('')}</div><div class="mlab"><span>중1-1</span><span>공통수학</span><span>미적Ⅰ</span></div></div>
+    <div class="foot"><span>${x.lane==='월수금반'?'월·수·금':'화·목'} · 10회</span><span>${x.lane==='월수금반'?'1/13 개강':'1/7 개강'}</span></div></article>`}).join(''):'<div class="empty">조건에 맞는 반이 없습니다. 다른 요일이나 수준을 골라 보세요.</div>';
+  io.observe($('#sum'));
+}
+$('#gt').innerHTML=Object.keys(RNG).map(k=>`<button class="gbtn" role="tab" data-g="${k}" aria-selected="${k===G}"><b>${k}</b><span>${RNG[k][2]}</span></button>`).join('');
+$('#gt').addEventListener('click',e=>{const b=e.target.closest('.gbtn');if(!b)return;G=b.dataset.g;document.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
+const mkGrp=(id,opts,set)=>{const el=$(id);el.insertAdjacentHTML('beforeend',opts.map((o,i)=>`<button class="chip" data-v="${o[0]}" aria-pressed="${!i}">${o[1]}</button>`).join(''));el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v);render()})};
+mkGrp('#flane',[['all','전체'],['월수금반','월수금반'],['화목토반','화목토반']],v=>FL=v);
+mkGrp('#flev',[['all','전체'],['상','선풀 · 상'],['중','힌풀 · 중'],['하','함풀 · 하']],v=>FV=v);
+render();
+// makeup
+const SM={'남천초':[['1/7(목)','1/28(목)'],['1/12(화)','2/2(화)']],'문정중':[['1/7(목)','1/28(목)']],'세륜중':[['1/7(목)','1/28(목)']],'위례솔초':[['1/21(목)','2/4(목)'],['1/26(화)','2/11(목)']],'거여초':[['1/26(화)','2/11(목)']],'그 외 학교':[]};
+const mres=k=>{const v=SM[k];$('#mres').innerHTML=`<b style="font-size:20px">${k}</b>${v.length?v.map((p,i)=>`<div class="pr" style="animation-delay:${i*120}ms"><div class="bx a"><small>등교로 빠지는 수업</small><span class="num">${p[0]}</span></div><span class="ar" aria-hidden="true">→</span><div class="bx b"><small>보충 수업 · 1부</small><span class="num">${p[1]}</span></div></div>`).join(''):'<p style="color:var(--sub);margin:12px 0 0">보충 없이 정규 일정 그대로 수업합니다.</p>'}`};
+$('#sb').innerHTML=Object.keys(SM).map((k,i)=>`<button class="chip" data-s="${k}" aria-pressed="${!i}">${k}</button>`).join('');
+$('#sb').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('#sb').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));mres(b.dataset.s)});
+mres('남천초');
+watch();
+}
+</script>
+<footer style="background:#1E2240;color:#fff;padding:22px 20px;font-family:'Noto Sans KR',system-ui,sans-serif"><div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><img src="/winter/logo-white.png" alt="서강학원" style="height:30px;width:auto"><span style="display:flex;gap:6px"><span style="border:2px solid #FF7A00;background:#FF7A00;border-radius:999px;font-size:13px;font-weight:800;padding:2px 12px">송파관</span><span style="border:2px solid #FF7A00;color:#FFB066;border-radius:999px;font-size:13px;font-weight:800;padding:2px 12px">감일관</span></span><span style="margin-left:auto;font-size:14px;font-weight:700;opacity:.9">같은 수업 방식 · 같은 교재 · 같은 평가</span><a href="tel:024063900" style="color:#fff;font-weight:900;font-size:18px;text-decoration:none">☎ 02.406.3900</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>감일캠퍼스 토요 도형 특강</title>
+<meta name="claude:search" content="서강수학원 감일캠퍼스의 예비중1 겨울방학 토요 도형 특강 안내 사이트입니다. 중1-2 도형 4단원과 7회 회차별 세부 진도, 수업 시간, 할인 수강료 계산기를 담았습니다. 흰 바탕에 주황 포인트와 도형 애니메이션이 있는 학원 안내 페이지입니다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE 짧고 힘 있는 학부모 안내 · IDEA 도형 노트 · PICTURE 그려지는 삼각형·원·정육면체 · COLOUR 흰 바탕, 남색 글자, 주황 포인트 · TYPE Noto Sans KR + Montserrat · LAYOUT 히어로 → 한눈에 → 4단원 → 회차별 세부 진도 → 수강료 계산 → 문의 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100c);--ink:light-dark(#1f2a44,#f3ede6);--sub:light-dark(#5a6070,#bdb3a8);--line:light-dark(#f0e6dc,#3a2e24);--soft:light-dark(#fff8f1,#1e1813);--o:#ee7a1e;--od:light-dark(#b85508,#ffb273);--ot:light-dark(#fff0e2,#2c1d10);--n:light-dark(#1f2a44,#c9d3ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance}
+.num{font-family:Montserrat,sans-serif;font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(40px,5.5vw,80px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--od);font-size:14px}.eyebrow i{width:10px;height:10px;border-radius:3px;background:var(--o)}
+.sec-t{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-1.2px;margin-top:6px}
+.sec-s{color:var(--sub);margin:10px 0 24px;max-width:46em}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+.grow{transform-origin:left center;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.in .grow,.grow.in{transform:scaleX(1)}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.in .popc{animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float{animation:floaty 6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 40s linear infinite}
+
+@keyframes draw{to{stroke-dashoffset:0}}
+.dr{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s .3s ease forwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,.grow{opacity:1;transform:none}.dr{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<nav id="skNav" aria-label="서강수학원 메뉴" style="position:relative;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid #E6E8EF"><style>#skNav .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}#skNav .in::-webkit-scrollbar{display:none}#skNav img{height:24px;width:auto;margin-right:8px;flex-shrink:0}#skNav a{flex-shrink:0;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:#2D3B66;text-decoration:none;background:#F2F3F7;white-space:nowrap;font-family:'Noto Sans KR',system-ui,sans-serif}#skNav a[aria-current]{background:#2D3B66;color:#fff}#skNav a.skWin:not([aria-current]){background:#E3F0FE;color:#1E5FC2}#skNav a[href="/test"]{background:#FFF1E3;color:#C24E00}</style><div class="in"><a href="/" style="background:none;padding:0;min-height:0" aria-label="서강학원 홈"><img src="/winter/logo-navy.png" alt="서강학원"></a><a href="/">상담 신청</a><a href="/winter" class="skWin">겨울특강 안내</a><a href="/winter/math" class="skWin">수학 몰입수업</a><a href="/winter/english" class="skWin">영어 겨울특강</a><a href="/winter/gamil" aria-current="page" class="skWin">감일관 도형 특강</a><a href="/test">무료 진단평가</a></div><script>(function(){try{var c=document.querySelector('#skNav a[aria-current]');if(c&&c.parentNode.scrollWidth>c.parentNode.clientWidth)c.parentNode.scrollLeft=c.offsetLeft-60;}catch(e){}})();</script></nav>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{font-weight:900;font-size:17px;white-space:nowrap}.brand b{color:var(--o)}
+.nav{display:flex;gap:4px;overflow-x:auto}.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:9px 13px;border-radius:999px;min-height:40px;display:flex;align-items:center}.nav a:hover{background:var(--ot)}
+@media(max-width:640px){.brand{display:none}}
+</style>
+<header class="top"><div class="wrap"><div class="brand">서강수학원 <b>감일캠퍼스</b></div><nav class="nav"><a href="#glance">한눈에</a><a href="#units">4단원</a><a href="#plan">회차별 진도</a><a href="#fee">수강료</a><a href="#contact">문의</a></nav></div></header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(24px,3vw,44px)}
+.pill{display:inline-block;background:var(--n);color:var(--bg);font-weight:800;font-size:14px;border-radius:999px;padding:7px 16px}
+.hero h1{font-size:clamp(40px,6.4vw,70px);font-weight:900;letter-spacing:-2.5px;margin:20px 0 16px;line-height:1.06}
+.hero h1 span{color:var(--o)}
+.hero p{font-size:18px;color:var(--sub);margin:0;max-width:30em}
+.art{max-width:420px;width:100%;justify-self:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-width:280px}}
+</style>
+<section class="hero"><div class="wrap">
+<div class="rv"><span class="pill">예비중1 · 겨울방학 토요 특강</span>
+<h1>토요일 7번,<br><span>중1 도형 끝!</span></h1>
+<p>중1-2 도형 4단원을 3월 전에 개념부터 TEST까지 완성합니다. 매주 토요일 오후, 한 번에 2시간 30분.</p></div>
+<svg class="art rv d2" viewBox="0 0 400 360" fill="none" aria-hidden="true">
+<circle cx="250" cy="150" r="110" fill="var(--ot)"/>
+<path class="dr" d="M70 300 200 70 330 300Z" stroke="#ee7a1e" stroke-width="7" stroke-linejoin="round"/>
+<circle class="dr" cx="200" cy="222" r="64" stroke="var(--n)" stroke-width="5" style="animation-delay:1s"/>
+<path class="dr" d="M200 70v230" stroke="#ee7a1e" stroke-width="3" stroke-dasharray="8 8" style="animation-delay:1.6s"/>
+<g class="float"><rect x="300" y="40" width="54" height="54" rx="8" fill="#ee7a1e"/></g>
+<g class="float" style="animation-delay:-3s"><path d="M28 70l24-14 24 14v28l-24 14-24-14Z" fill="var(--n)"/></g>
+</svg>
+</div></section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{border:1.5px solid var(--line);border-radius:20px;padding:20px}
+.kpi .l{font-size:13px;font-weight:800;color:var(--od)}.kpi .n{font-size:clamp(28px,3.4vw,38px);letter-spacing:-1px;line-height:1.2}.kpi .n small{font-size:16px;font-family:'Noto Sans KR';font-weight:900}.kpi .s{font-size:13px;color:var(--sub)}
+.sat{margin-top:16px;border:1.5px solid var(--line);border-radius:20px;padding:22px}
+.tb{position:relative;height:86px;margin-top:10px}
+.tb .rail{position:absolute;inset:0 0 auto;height:50px;border-radius:12px;background:var(--soft)}
+.tb .blk{position:absolute;top:0;height:50px;border-radius:12px;background:var(--o);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.tb .tk{position:absolute;top:58px;font-size:12px;color:var(--sub);transform:translateX(-50%);white-space:nowrap}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="glance" class="band" style="padding-top:10px"><div class="wrap">
+<div class="kpis">
+<div class="kpi rv"><div class="l">기간</div><div class="n num">1/16~3/6</div><div class="s">매주 토요일 · 2/6 설 연휴 휴강</div></div>
+<div class="kpi rv d1"><div class="l">횟수</div><div class="n num"><span class="count" data-to="7">0</span><small>회</small></div><div class="s">총 17.5시간</div></div>
+<div class="kpi rv d2"><div class="l">1회 수업</div><div class="n num"><span class="count" data-to="150">0</span><small>분</small></div><div class="s">13:00 ~ 15:30</div></div>
+<div class="kpi rv d3"><div class="l">정원</div><div class="n num"><span class="count" data-to="10">0</span><small>명</small></div><div class="s">상담 후 반 배정</div></div>
+</div>
+<div class="sat rv watch"><b>토요일 수업 시간</b> <span style="color:var(--sub);font-size:14px">· 매주 같은 시간</span>
+<div class="tb"><div class="rail"></div><div class="blk grow" style="left:20%;width:50%">중1 도형완성반 <span class="num">13:00–15:30</span></div>
+<div class="tk" style="left:0;transform:none">12시</div><div class="tk" style="left:20%">13시</div><div class="tk" style="left:40%">14시</div><div class="tk" style="left:60%">15시</div><div class="tk" style="left:80%">16시</div><div class="tk" style="left:100%;transform:translateX(-100%)">17시</div></div></div>
+</div></section>
+
+<style>
+.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.unit{border:1.5px solid var(--line);border-radius:22px;padding:20px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.unit:hover{transform:translateY(-4px);border-color:var(--o)}
+.unit .no{position:absolute;right:16px;top:12px;font-family:Montserrat;font-weight:800;font-size:34px;color:var(--ot)}
+.unit h3{font-size:20px;font-weight:900;margin:14px 0 10px}
+.unit ul{margin:0;padding-left:18px;color:var(--sub);font-size:15px}.unit li{margin:4px 0}
+.unit .sess{margin-top:12px;font-size:13px;font-weight:800;color:var(--od)}
+@media(max-width:900px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.units{grid-template-columns:1fr}}
+</style>
+<section id="units" class="band" style="background:var(--soft)"><div class="wrap">
+<div class="rv"><span class="eyebrow"><i></i>중1-2 도형</span><h2 class="sec-t">4단원 로드맵</h2><p class="sec-s">중학교 도형의 첫 단원부터 입체도형까지, 7회 안에 한 바퀴를 완성합니다.</p></div>
+<div class="units" id="ul"></div>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:start}
+.ses{display:flex;flex-direction:column;gap:6px;position:relative}
+.sb{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:10px 14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:all .25s;min-height:56px}
+.sb .k{width:44px;height:44px;border-radius:12px;background:var(--ot);color:var(--od);display:grid;place-items:center;font-family:Montserrat;font-weight:800;font-size:14px}
+.sb b{font-size:16px}.sb small{display:block;color:var(--sub);font-size:13px}
+.sb .dt{font-family:Montserrat;font-weight:800;font-size:15px}
+.sb[aria-selected=true]{background:var(--o);color:#fff;border-color:var(--o)}.sb[aria-selected=true] .k{background:rgba(255,255,255,.22);color:#fff}.sb[aria-selected=true] small{color:inherit;opacity:.85}
+.sb.off{opacity:.55;cursor:default}
+.det{border:1.5px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);min-height:420px;position:sticky;top:84px}
+.det .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.det h3{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-1px}
+.det .unitn{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--n);border-radius:6px;padding:3px 9px;margin-bottom:10px}
+.det .bigd{font-size:clamp(30px,4vw,44px);color:var(--o);line-height:1}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.it{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;animation:cin .45s both}
+@keyframes cin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.it span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-size:12px;font-family:Montserrat;font-weight:800}
+.it b{font-size:15px;line-height:1.4}
+.goal{margin-top:18px;border-left:0;background:var(--ot);border-radius:14px;padding:14px 16px;font-size:15px}
+.prog{margin-top:20px}.prog .bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--o);border-radius:5px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.prog div:first-child{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:6px}
+@media(max-width:860px){.plan{grid-template-columns:1fr}.det{position:static}.items{grid-template-columns:1fr}}
+</style>
+<section id="plan" class="band"><div class="wrap">
+<div class="rv"><span class="eyebrow"><i></i>회차별 세부 진도</span><h2 class="sec-t">매주 무엇을 배우나요?</h2><p class="sec-s">회차를 누르면 그날 다루는 개념과 목표가 자세히 나옵니다.</p></div>
+<div class="plan"><div class="ses rv" id="ses" role="tablist"></div><div class="det rv d1" id="det" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.opt{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;min-height:60px;transition:border-color .2s,background .2s}
+.opt:has(input:checked){border-color:var(--o);background:var(--ot)}
+.opt input{width:22px;height:22px;accent-color:var(--o)}
+.price{background:var(--n);color:var(--bg);border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.price .now{font-size:clamp(40px,5vw,60px);letter-spacing:-2px;color:#ffb273;line-height:1.05}
+.price .was{text-decoration:line-through;opacity:.6}
+.badge{position:absolute;right:20px;top:20px;width:84px;height:84px;border-radius:50%;background:var(--o);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:scale(0);transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.badge.on{transform:scale(1)}.badge b{font-family:Montserrat;font-size:24px;line-height:1}.badge small{font-size:11px;font-weight:800}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+</style>
+<section id="fee" class="band" style="background:var(--soft)"><div class="wrap">
+<div class="rv"><span class="eyebrow"><i></i>수강료</span><h2 class="sec-t">최대 30% 할인</h2><p class="sec-s">시간당 10,000원 × 17.5시간 기준입니다. 해당되는 할인을 골라 보세요.</p></div>
+<div class="calc"><div style="display:flex;flex-direction:column;gap:10px" class="rv">
+<div class="opt" style="cursor:default"><b style="flex:1">기본 수강료 (7회)</b><span class="num">175,000원</span></div>
+<label class="opt"><input type="checkbox" id="eb"><b style="flex:1">얼리버드 등록</b><span class="num" style="color:var(--od)">-10%</span></label>
+<label class="opt"><input type="checkbox" id="mb"><b style="flex:1">서강수학원 수학 재원생</b><span class="num" style="color:var(--od)">-20%</span></label></div>
+<div class="price rv d1" aria-live="polite"><div class="badge" id="badge"><b id="bp">0%</b><small>할인</small></div><div style="font-size:14px;opacity:.85">예상 수강료</div><div class="was num" id="was">&nbsp;</div><div class="now num" id="now">175,000원</div><div style="font-size:14px;opacity:.85;margin-top:6px" id="pct">할인 항목을 선택해 보세요</div></div></div>
+</div></section>
+
+<style>
+.ct{border:1.5px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ct h3{font-size:24px;font-weight:900}.ct p{margin:6px 0 0;color:var(--sub)}.ct a{color:var(--o);text-decoration:none;font-size:clamp(30px,3.6vw,42px)}
+footer{padding:24px 0 34px;color:var(--sub);font-size:13px}
+</style>
+<section id="contact" class="band"><div class="wrap">
+<div class="ct rv"><div><h3>서강수학원 감일캠퍼스</h3><p>경기도 하남시 감일백제로 169, 601호 (현대타워) · 건물 지하 주차 가능</p><p>상담 월~금 오후 2시~7시 · 토 오전 10시~오후 4시</p></div><div style="text-align:right"><div style="color:var(--sub);font-size:14px">상담 · 접수</div><a class="num" href="tel:024063900">02.406.3900</a></div></div>
+</div></section>
+<footer><div class="wrap">SEOKANG MATH · 감일캠퍼스 — 2027 겨울방학 토요 도형 특강</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.count').forEach(countUp);if(e.target.classList.contains('count'))countUp(e.target);io.unobserve(e.target)}}),{threshold:.15});
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to,dur=1100,t0=performance.now(),fmt=v=>Math.round(v).toLocaleString('ko-KR');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){el.textContent=fmt(to);return}const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const watch=()=>document.querySelectorAll('.rv:not(.in),.watch:not(.in)').forEach(x=>io.observe(x));
+watch();
+setTimeout(()=>document.querySelectorAll('.rv:not(.in),.watch:not(.in)').forEach(x=>{x.classList.add('in');x.querySelectorAll('.count').forEach(countUp)}),2600);
+
+const U=[['01','기본도형','<path d="M6 36h32M6 36 30 10"/><path d="M16 36a10 10 0 0 0-3-8"/>',['점·선·면과 각','위치 관계','평행선의 성질'],'1~2회'],['02','작도와 합동','<path d="M5 34 17 12l8 22Z"/><path d="M21 34 33 12l8 22Z" stroke-dasharray="3 3"/>',['기본 작도','삼각형의 작도','삼각형의 합동 조건'],'3회'],['03','평면도형의 성질','<path d="M22 5l15 9v16l-15 9-15-9V14Z"/><path d="M22 22V12a10 10 0 0 1 9 14Z"/>',['다각형의 내각·외각','원과 부채꼴'],'4~5회'],['04','입체도형의 성질','<path d="M8 15 22 8l14 7v16l-14 7-14-7Z"/><path d="M8 15l14 7 14-7M22 22v16"/>',['다면체와 회전체','겉넓이와 부피'],'6회']];
+$('#ul').innerHTML=U.map((u,i)=>`<div class="unit rv d${i}"><span class="no">${u[0]}</span><svg aria-hidden="true" width="46" height="46" viewBox="0 0 44 44" fill="none" stroke="#ee7a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${u[2]}</svg><h3>${u[1]}</h3><ul>${u[3].map(x=>`<li>${x}</li>`).join('')}</ul><div class="sess">${u[4]}</div></div>`).join('');
+const S=[
+{k:'1회',d:'1/16',u:'01 기본도형',t:'점·선·면, 각',it:['점·선·면과 교점·교선','직선·반직선·선분 구별','두 점 사이의 거리와 중점','각의 분류 (예각·직각·둔각·평각)','맞꼭지각의 성질','수직과 수선, 점과 직선 사이의 거리'],g:'도형을 이루는 기본 요소의 뜻과 기호를 정확히 쓴다.'},
+{k:'2회',d:'1/23',u:'01 기본도형',t:'위치 관계, 평행선의 성질',it:['점과 직선, 점과 평면의 위치 관계','두 직선의 위치 관계와 꼬인 위치','직선과 평면, 두 평면의 위치 관계','동위각과 엇각','평행선의 성질','두 직선이 평행할 조건'],g:'공간에서의 위치 관계를 그림으로 판단하고, 평행선에서 각의 크기를 구한다.'},
+{k:'3회',d:'1/30',u:'02 작도와 합동',t:'작도와 삼각형의 합동',it:['눈금 없는 자와 컴퍼스의 쓰임','길이와 크기가 같은 각의 작도','삼각형의 세 변 사이의 관계','삼각형의 작도 세 가지','삼각형이 하나로 정해지는 조건','합동 조건 SSS · SAS · ASA'],g:'작도 순서를 설명하고, 합동 조건으로 두 삼각형의 합동을 보인다.'},
+{k:'휴강',d:'2/6',u:'',t:'설 연휴 휴강',off:1},
+{k:'4회',d:'2/13',u:'03 평면도형의 성질',t:'다각형',it:['다각형의 뜻과 내각·외각','다각형의 대각선 개수','삼각형의 내각의 합과 외각의 성질','다각형의 내각의 크기의 합','다각형의 외각의 크기의 합','정다각형의 한 내각·외각'],g:'공식을 외우지 않고 삼각형으로 나누어 내각의 합을 설명한다.'},
+{k:'5회',d:'2/20',u:'03 평면도형의 성질',t:'원과 부채꼴',it:['원과 호·현·할선·부채꼴·활꼴','중심각과 호의 길이의 관계','중심각과 부채꼴 넓이의 관계','원의 둘레와 넓이','부채꼴의 호의 길이와 넓이','색칠한 부분의 넓이 구하기'],g:'중심각에 비례하는 관계로 호의 길이와 넓이를 구한다.'},
+{k:'6회',d:'2/27',u:'04 입체도형의 성질',t:'입체도형, 겉넓이·부피',it:['다면체의 뜻과 종류','정다면체 다섯 가지','회전체와 회전축, 단면의 모양','기둥의 겉넓이와 부피','뿔의 겉넓이와 부피','구의 겉넓이와 부피'],g:'전개도를 떠올려 겉넓이를, 밑넓이와 높이로 부피를 구한다.'},
+{k:'7회',d:'3/6',u:'총정리',t:'총정리 TEST + 오답 완성',it:['4단원 총정리 TEST','단원별 정답률 분석','틀린 문제 개별 오답','쌍둥이 문제로 오답 완성','다음 학기 수업 연결 안내','학부모 결과 안내'],g:'7회 동안 배운 도형 개념을 혼자 풀어서 확인하고 남은 오답을 완성한다.'}];
+let cur=0;
+$('#ses').innerHTML=S.map((s,i)=>`<button class="sb ${s.off?'off':''}" role="tab" data-i="${i}" aria-selected="${i===0}" ${s.off?'disabled':''}><span class="k">${s.off?'휴':s.k.replace('회','')}</span><span><b>${s.t}</b><small>${s.u||'설 연휴 (2/6~2/9)'}</small></span><span class="dt">${s.d}</span></button>`).join('');
+function det(i){const s=S[i],n=S.filter(x=>!x.off).indexOf(s)+1;
+$('#det').innerHTML=`<div class="top2"><div><span class="unitn">${s.u}</span><h3>${s.k} · ${s.t}</h3></div><div style="text-align:right"><div class="bigd num">${s.d}</div><small style="color:var(--sub)">토 13:00~15:30</small></div></div>
+<div class="items">${s.it.map((x,j)=>`<div class="it" style="animation-delay:${j*60}ms"><span>${j+1}</span><b>${x}</b></div>`).join('')}</div>
+<div class="goal"><b style="color:var(--od)">이번 회차 목표</b> · ${s.g}</div>
+<div class="prog"><div><span>진행률</span><span class="num">${n} / 7회</span></div><div class="bar"><i style="width:0"></i></div></div>`;
+requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#det .bar i').style.width=(n/7*100)+'%'}))}
+$('#ses').addEventListener('click',e=>{const b=e.target.closest('.sb');if(!b||b.disabled)return;cur=+b.dataset.i;document.querySelectorAll('.sb').forEach(x=>x.setAttribute('aria-selected',x===b));det(cur)});
+det(0);
+const base=175000,fmt=n=>n.toLocaleString('ko-KR')+'원';let shown=base;
+function anim(to){const from=shown,t0=performance.now();shown=to;const st=t=>{const k=Math.min(1,(t-t0)/500),v=from+(to-from)*(1-Math.pow(1-k,3));$('#now').textContent=fmt(Math.round(v/10)*10);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function calc(){const p=($('#eb').checked?10:0)+($('#mb').checked?20:0),v=base*(100-p)/100;anim(v);$('#was').innerHTML=p?fmt(base):'&nbsp;';$('#pct').textContent=p?`${p}% 할인 적용`:'할인 항목을 선택해 보세요';$('#bp').textContent=p+'%';$('#badge').classList.toggle('on',p>0)}
+$('#eb').addEventListener('change',calc);$('#mb').addEventListener('change',calc);
+watch();
+}
+</script>
+<footer style="background:#1E2240;color:#fff;padding:22px 20px;font-family:'Noto Sans KR',system-ui,sans-serif"><div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px"><img src="/winter/logo-white.png" alt="서강학원" style="height:30px;width:auto"><span style="display:flex;gap:6px"><span style="border:2px solid #FF7A00;background:#FF7A00;border-radius:999px;font-size:13px;font-weight:800;padding:2px 12px">송파관</span><span style="border:2px solid #FF7A00;color:#FFB066;border-radius:999px;font-size:13px;font-weight:800;padding:2px 12px">감일관</span></span><span style="margin-left:auto;font-size:14px;font-weight:700;opacity:.9">같은 수업 방식 · 같은 교재 · 같은 평가</span><a href="tel:024063900" style="color:#fff;font-weight:900;font-size:18px;text-decoration:none">☎ 02.406.3900</a></div></footer>
+</body>
+</html>
