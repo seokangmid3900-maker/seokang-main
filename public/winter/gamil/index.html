@@ -88,11 +88,11 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 <div class="kpis">
 <div class="kpi rv"><div class="l">기간</div><div class="n num">1/16~3/6</div><div class="s">매주 토요일 · 2/6 설 연휴 휴강</div></div>
 <div class="kpi rv d1"><div class="l">횟수</div><div class="n num"><span class="count" data-to="7">0</span><small>회</small></div><div class="s">총 17.5시간</div></div>
-<div class="kpi rv d2"><div class="l">1회 수업</div><div class="n num"><span class="count" data-to="150">0</span><small>분</small></div><div class="s">13:00 ~ 15:30</div></div>
+<div class="kpi rv d2"><div class="l">1회 수업</div><div class="n num"><span class="count" data-to="150">0</span><small>분</small></div><div class="s">13:30 ~ 16:00</div></div>
 <div class="kpi rv d3"><div class="l">정원</div><div class="n num"><span class="count" data-to="10">0</span><small>명</small></div><div class="s">상담 후 반 배정</div></div>
 </div>
 <div class="sat rv watch"><b>토요일 수업 시간</b> <span style="color:var(--sub);font-size:14px">· 매주 같은 시간</span>
-<div class="tb"><div class="rail"></div><div class="blk grow" style="left:20%;width:50%">중1 도형완성반 <span class="num">13:00–15:30</span></div>
+<div class="tb"><div class="rail"></div><div class="blk grow" style="left:20%;width:50%">중1 도형완성반 <span class="num">13:30–16:00</span></div>
 <div class="tk" style="left:0;transform:none">12시</div><div class="tk" style="left:20%">13시</div><div class="tk" style="left:40%">14시</div><div class="tk" style="left:60%">15시</div><div class="tk" style="left:80%">16시</div><div class="tk" style="left:100%;transform:translateX(-100%)">17시</div></div></div>
 </div></section>
 
@@ -196,7 +196,7 @@ const S=[
 let cur=0;
 $('#ses').innerHTML=S.map((s,i)=>`<button class="sb ${s.off?'off':''}" role="tab" data-i="${i}" aria-selected="${i===0}" ${s.off?'disabled':''}><span class="k">${s.off?'휴':s.k.replace('회','')}</span><span><b>${s.t}</b><small>${s.u||'설 연휴 (2/6~2/9)'}</small></span><span class="dt">${s.d}</span></button>`).join('');
 function det(i){const s=S[i],n=S.filter(x=>!x.off).indexOf(s)+1;
-$('#det').innerHTML=`<div class="top2"><div><span class="unitn">${s.u}</span><h3>${s.k} · ${s.t}</h3></div><div style="text-align:right"><div class="bigd num">${s.d}</div><small style="color:var(--sub)">토 13:00~15:30</small></div></div>
+$('#det').innerHTML=`<div class="top2"><div><span class="unitn">${s.u}</span><h3>${s.k} · ${s.t}</h3></div><div style="text-align:right"><div class="bigd num">${s.d}</div><small style="color:var(--sub)">토 13:30~16:00</small></div></div>
 <div class="items">${s.it.map((x,j)=>`<div class="it" style="animation-delay:${j*60}ms"><span>${j+1}</span><b>${x}</b></div>`).join('')}</div>
 <div class="goal"><b style="color:var(--od)">이번 회차 목표</b> · ${s.g}</div>
 <div class="prog"><div><span>진행률</span><span class="num">${n} / 7회</span></div><div class="bar"><i style="width:0"></i></div></div>`;
