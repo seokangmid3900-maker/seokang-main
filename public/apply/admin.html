@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>관리자 · 송파캠퍼스 초·중등 진단평가 · 상담 신청</title>
+<style>
+:root{--b:#0B41A5;--n:#0A2463;--o:#F47B20;--l:#EEF2FA;--g:#5A6178;--bd:#DCE3F2}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F4F6FB;color:#14204A}
+header{background:var(--n);color:#fff;padding:16px 20px;border-bottom:5px solid var(--o)}
+header h1{margin:0;font-size:19px}header small{opacity:.75}
+main{max-width:1100px;margin:0 auto;padding:18px}
+.login{max-width:360px;margin:60px auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(10,36,99,.08)}
+input,select,textarea,button{font:inherit}
+input[type=password],textarea,select{width:100%;border:1.5px solid var(--bd);border-radius:10px;padding:10px}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+.pri{background:var(--b);color:#fff}.ghost{background:var(--l);color:var(--n)}.danger{background:#FDE8E6;color:#C0392B}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:14px;padding:14px}.stat b{display:block;font-size:26px;color:var(--b)}.stat span{font-size:13px;color:var(--g);font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar select{width:auto}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;border-left:6px solid var(--b)}
+.card.lv-초등{border-left-color:var(--o)}
+.card .h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.card .name{font-size:18px;font-weight:900}
+.tag{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:800;background:var(--l);color:var(--n);margin-right:4px}
+.tag.o{background:#FFF0E3;color:#B4520C}
+.meta{font-size:14px;color:var(--g);margin:8px 0;line-height:1.6}
+.meta b{color:#14204A}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.acts select{width:auto}
+.memo{margin-top:8px;display:flex;gap:6px}.memo button{white-space:nowrap}.memo textarea{min-height:42px}
+.empty{text-align:center;color:var(--g);padding:40px}
+.err{color:#C0392B;font-weight:800;margin-top:8px}
+</style>
+</head>
+<body>
+<header><h1>송파캠퍼스 초·중등 진단평가 · 상담 신청 관리</h1><small>신청 페이지: /apply</small></header>
+<main>
+ <div class="login" id="login">
+  <h2 style="margin-top:0">관리자 로그인</h2>
+  <input type="password" id="pw" placeholder="관리자 비밀번호" autocomplete="current-password">
+  <div class="err" id="lerr"></div>
+  <button class="pri" style="width:100%;margin-top:10px" id="lgo">확인</button>
+ </div>
+ <div id="app" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+   <select id="fLevel"><option value="">전체 과정</option><option>초등</option><option>중등</option></select>
+   <select id="fKind"><option value="">전체 종류</option><option>진단평가</option><option>상담 문의</option></select>
+   <select id="fStatus"><option value="">전체 상태</option></select>
+   <button class="ghost" id="reload">새로고침</button>
+   <button class="ghost" id="csv">엑셀(CSV) 받기</button>
+  </div>
+  <div id="list"></div>
+ </div>
+</main>
+<script>
+(function(){
+var pw=sessionStorage.getItem("apply2pw")||"",apps=[],statuses=[];
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+async function api(body){body.password=pw;var r=await fetch("/api/apply2-admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});return r.json();}
+async function load(body){var j=await api(body||{action:"list"});if(!j.ok){if(body)alert(j.message||"실패");else{sessionStorage.removeItem("apply2pw");show(false,j.message);}return false;}
+ apps=j.apps;statuses=j.statuses;var fs=document.getElementById("fStatus");if(fs.options.length<2)fs.innerHTML+=statuses.map(function(s){return "<option>"+s+"</option>"}).join("");render();return true;}
+function show(on,msg){document.getElementById("login").hidden=on;document.getElementById("app").hidden=!on;document.getElementById("lerr").textContent=msg||"";}
+document.getElementById("lgo").onclick=async function(){pw=document.getElementById("pw").value;if(await load()){sessionStorage.setItem("apply2pw",pw);show(true);}};
+document.getElementById("pw").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("lgo").click()});
+["fLevel","fKind","fStatus"].forEach(function(id){document.getElementById(id).onchange=render});
+document.getElementById("reload").onclick=function(){load()};
+function fmt(t){var d=new Date(t);return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function render(){
+ var L=document.getElementById("fLevel").value,K=document.getElementById("fKind").value,S=document.getElementById("fStatus").value;
+ var c=function(f){return apps.filter(f).length};
+ document.getElementById("stats").innerHTML=[["전체",c(function(){return true})],["초등",c(function(a){return a.level==="초등"})],["중등",c(function(a){return a.level==="중등"})],["진단평가",c(function(a){return a.kind==="진단평가"})],["새 접수",c(function(a){return a.status==="접수"})]].map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join("");
+ var rows=apps.filter(function(a){return (!L||a.level===L)&&(!K||a.kind===K)&&(!S||a.status===S)});
+ var list=document.getElementById("list");
+ if(!rows.length){list.innerHTML='<div class="empty">신청 내역이 없습니다.</div>';return}
+ list.innerHTML=rows.map(function(a){
+  var opts=statuses.map(function(s){return "<option"+(s===a.status?" selected":"")+">"+esc(s)+"</option>"}).join("");
+  return '<div class="card lv-'+esc(a.level)+'" data-id="'+esc(a.id)+'"><div class="h"><div><span class="name">'+esc(a.studentName)+'</span> <span class="tag'+(a.level==="초등"?" o":"")+'">'+esc(a.level)+' · '+esc(a.grade)+'</span><span class="tag">'+esc(a.kind)+'</span></div><small style="color:var(--g)">'+fmt(a.createdAt)+' 접수</small></div>'+
+  '<div class="meta"><b>학교</b> '+esc(a.school||"-")+' · <b>학부모</b> '+esc(a.parentName||"-")+' <a href="tel:'+esc(a.parentPhone)+'">'+esc(a.parentPhone)+'</a><br><b>희망</b> '+esc(a.method||"-")+' · '+esc((a.days||[]).join(", ")||"-")+' · '+esc(a.time||"-")+(a.study?'<br><b>현재 공부</b> '+esc(a.study):'')+(a.memo?'<br><b>궁금한 점</b> '+esc(a.memo):'')+'<br><b>경로</b> '+esc(a.source||"-")+(a.adConsent?' · 소식 문자 동의':'')+((a.sms||[]).length?'<br><b>보낸 문자</b> '+a.sms.length+'건 (마지막 '+fmt(a.sms[a.sms.length-1].at)+')':'')+'</div>'+
+  '<div class="acts"><select class="st">'+opts+'</select><a class="ghost" style="text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:800;background:var(--l);color:var(--n)" href="tel:'+esc(a.parentPhone)+'">전화</a><button class="ghost sms">문자 보내기</button><button class="danger del">삭제</button></div>'+
+  '<div class="memo"><textarea class="mm" placeholder="관리 메모">'+esc(a.adminMemo||"")+'</textarea><button class="pri sv">저장</button></div></div>';
+ }).join("");
+}
+document.getElementById("list").addEventListener("click",async function(e){
+ var card=e.target.closest(".card");if(!card)return;var id=card.dataset.id,a=apps.find(function(x){return x.id===id});
+ if(e.target.classList.contains("sv"))await load({action:"update",id:id,adminMemo:card.querySelector(".mm").value});
+ if(e.target.classList.contains("del")&&confirm(a.studentName+" 학생 신청을 삭제할까요? 되돌릴 수 없습니다."))await load({action:"delete",id:id});
+ if(e.target.classList.contains("sms")){
+  var text="[서강수학원 송파캠퍼스] 안녕하세요. "+a.studentName+" 학생 "+a.kind+" 신청 감사드립니다. 일정 안내드립니다: ";
+  text=prompt("보낼 문자 내용 (휴대폰 문자 앱이 열립니다)",text);if(!text)return;
+  location.href="sms:"+a.parentPhone.replace(/\D/g,"")+"?body="+encodeURIComponent(text);
+  load({action:"smslog",id:id,text:text});
+ }
+});
+document.getElementById("list").addEventListener("change",function(e){if(e.target.classList.contains("st")){var id=e.target.closest(".card").dataset.id;load({action:"update",id:id,status:e.target.value});}});
+document.getElementById("csv").onclick=function(){
+ var head=["접수일시","과정","학년","종류","학생","학교","학부모","연락처","상담방법","요일","시간","현재공부","궁금한점","경로","소식동의","상태","메모"];
+ var rows=apps.map(function(a){return [a.createdAt,a.level,a.grade,a.kind,a.studentName,a.school,a.parentName,a.parentPhone,a.method,(a.days||[]).join(" "),a.time,a.study,a.memo,a.source,a.adConsent?"Y":"",a.status,a.adminMemo]});
+ var csv="﻿"+[head].concat(rows).map(function(r){return r.map(function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ var b=new Blob([csv],{type:"text/csv"});var l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="송파캠퍼스_초중등_신청.csv";l.click();
+};
+if(pw)load().then(function(ok){if(ok)show(true)});
+})();
+</script>
+</body>
+</html>
