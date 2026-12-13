@@ -133,7 +133,7 @@ textarea{min-height:84px;resize:vertical}
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="row">
    <div class="f"><label class="t" for="studentName">학생 이름 <i>*</i></label><input type="text" id="studentName" autocomplete="off"></div>
-   <div class="f"><label class="t" for="grade">학년 <i>*</i></label><select id="grade"><option value="">과정을 먼저 골라 주세요</option></select></div>
+   <div class="f"><label class="t" for="grade">학년 <i>*</i></label><select id="grade"><option value="">학년 선택</option></select></div>
   </div>
   <div class="f"><label class="t" for="school">학교</label><input type="text" id="school" placeholder="예: ○○초, ○○중"></div>
   <div class="row">
@@ -190,10 +190,14 @@ function pick(id,key){
   box.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
     state[key]=b.dataset.v;box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
     if(key==="level"){document.querySelectorAll(".sys").forEach(function(s){s.classList.toggle("on",s.id==="sys-"+b.dataset.v)});
-      var g=document.getElementById("grade");g.innerHTML="<option value=''>학년 선택</option>"+grades[b.dataset.v].map(function(x){return "<option>"+x+"</option>"}).join("");}
+      var g=document.getElementById("grade");if(g.value&&grades[b.dataset.v].indexOf(g.value)<0)g.value="";}
   });
 }
 pick("levelPick","level");pick("kindPick","kind");
+(function(){var g=document.getElementById("grade");
+  g.innerHTML="<option value=''>학년 선택</option>"+["초등","중등"].map(function(l){return "<optgroup label='"+l+"'>"+grades[l].map(function(x){return "<option>"+x+"</option>"}).join("")+"</optgroup>"}).join("");
+  g.addEventListener("change",function(){var lv=grades["초등"].indexOf(g.value)>=0?"초등":grades["중등"].indexOf(g.value)>=0?"중등":"";
+    if(lv&&state.level!==lv){var keep=g.value;document.querySelector('#levelPick [data-v="'+lv+'"]').click();g.value=keep;}});})();
 var pre=q.get("level");if(pre==="e"||pre==="초등")document.querySelector('#levelPick [data-v="초등"]').click();if(pre==="m"||pre==="중등")document.querySelector('#levelPick [data-v="중등"]').click();
 var pk=q.get("kind");if(pk==="test")document.querySelector('#kindPick [data-v="진단평가"]').click();if(pk==="consult")document.querySelector('#kindPick [data-v="상담 문의"]').click();
 var ph=document.getElementById("parentPhone");
