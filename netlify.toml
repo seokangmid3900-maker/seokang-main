@@ -13,8 +13,15 @@
 
 [[redirects]]
   from = "/test"
-  to = "/test.html"
-  status = 200
+  to = "/apply/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/test.html"
+  to = "/apply/"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/fold"
