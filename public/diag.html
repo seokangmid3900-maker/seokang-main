@@ -612,6 +612,7 @@ function route(){
   if(tok&&!h)return viewParent(tok);
   if(h==="admin")return viewAdmin();
   if(h.startsWith("paper-")&&ex)return viewPaper(ex);
+  if(h.startsWith("paperN-")&&ex)return viewPaper(ex,true);
   if(h.startsWith("key-")&&ex)return viewKey(ex);
   if(h==="sample")return viewReport(sampleResult(),{sample:true});
   if(h==="sample-p62")return viewReport(sample62(),{sample:true});
@@ -934,8 +935,8 @@ function viewAdmin(){
   $("#app").innerHTML=`<div class="wrap"><div class="frame"><div class="panel">
    <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="eb">TEACHER</div><div class="ttl J">진단평가 관리</div><div class="ul"></div></div>${SRV.on?`<div class="row"><a class="btn sm w" href="/admin.html" style="text-decoration:none">신청 관리</a><a class="btn sm w" href="/grade.html" style="text-decoration:none">진단평가 분석실</a><button class="btn sm" onclick="welcome()">신입 안내 문자</button><button class="btn sm n" onclick="refresh()">새로고침</button></div>`:`<button class="btn sm" onclick="welcome()">신입 안내 문자</button>`}</div>
    <div class="g2">
-    <div class="card"><b class="J" style="color:#2D3B66;font-size:16px">종이 시험지</b><p class="muted" style="margin:4px 0 10px">A4 문제지(힌트 카드 포함)와 정답·풀이</p>
-     <div class="row">${ORDER.map(id=>`<button class="btn sm n" onclick="go('paper-${id}')">${E[id].short||E[id].grade} 문제지</button><button class="btn sm w" onclick="go('key-${id}')">정답</button>`).join("")}</div></div>
+    <div class="card"><b class="J" style="color:#2D3B66;font-size:16px">종이 시험지</b><p class="muted" style="margin:4px 0 10px">A4 문제지 2종(힌트형: 힌트 카드 포함 · 실전형: 힌트 없음)과 정답·풀이</p>
+     <div class="row">${ORDER.map(id=>`<button class="btn sm n" onclick="go('paper-${id}')">${E[id].short||E[id].grade} 힌트형</button><button class="btn sm w" onclick="go('paperN-${id}')">실전형</button><button class="btn sm w" onclick="go('key-${id}')">정답</button>`).join("")}</div></div>
     <div class="card"><b class="J" style="color:#2D3B66;font-size:16px">종이 시험 채점 입력</b><p class="muted" style="margin:4px 0 10px">틀린 문항 · 힌트 사용 · 오답 원인만 체크</p>
      <div class="row">${ORDER.map(id=>`<button class="btn sm" onclick="paperEntry('${id}')">${E[id].short||E[id].grade} 입력</button>`).join("")}<button class="btn sm w" onclick="go('sample-p62')">6-2 샘플</button><button class="btn sm w" onclick="go('sample')">1-1 샘플</button></div></div>
    </div>
@@ -977,16 +978,16 @@ async function savePaper(){const nm=$("#pnm").value.trim();if(!nm){toast("이름
   try{await upsert(r);viewReport(r,{admin:true});toast("저장했습니다")}catch(e){toast(e.message)}}
 
 /* ---------- paper (A4) ---------- */
-function viewPaper(ex){
+function viewPaper(ex,nh){
   const x=E[ex];document.body.classList.add("printmode");
-  const head=()=>`<div class="sh-top"><div><div class="s">SEOKANG MATH · ${x.grade} DIAGNOSTIC TEST</div><div class="t J">${x.title}</div></div><div class="s" style="text-align:right">${x.book} · ${NQ(x)}문항 · ${x.time||50}분<br>${BRAND}</div></div>`;
+  const head=()=>`<div class="sh-top"><div><div class="s">SEOKANG MATH · ${x.grade} DIAGNOSTIC TEST</div><div class="t J">${x.title}${nh?" · 실전형":""}</div></div><div class="s" style="text-align:right">${x.book} · ${NQ(x)}문항 · ${x.time||50}분<br>${BRAND}</div></div>`;
   const foot=(p,t)=>`<div class="sh-foot"><span>${BRAND} · ${x.title}</span><span>${p} / ${t}</span></div>`;
-  const qh=q=>`<div class="pq"><div class="pn J">${q.n}</div><div style="flex:1"><div class="meta">${x.ordered?"":q.sub+" "}${x.subs[q.sub][0]} · 난이도 ${"●".repeat(q.lv)}${"○".repeat(5-q.lv)}${q.hints?` · 힌트 ${q.hints.length}개(마지막 장)`:" · 혼자 풀기"}</div>${q.img?`<img src="${QIMG(q)}" style="width:100%;display:block;margin:2px 0">`:`<div class="pt">${m(q.text)}</div><div class="space"></div>`}<div class="pa">답 <span></span> ${q.unit_ans||""}</div></div></div>`;
-  const pages=x.pages||(x.ordered?[[1,2,3,4],[5,6,7,8,9],[10,11,12,13,14,15],[16,17,18,19,20]]:[[1,2,3,4,5,6,7,8],[9,10,11,12,13,14,15,16],[17,18,19,20,21],[22,23,24,25]]);
-  const label=n=>x.ordered?"":n==1?TIER[2].name:n==9?TIER[1].name:n==17?TIER[0].name:"",T=pages.length+1;
+  const qh=q=>`<div class="pq"><div class="pn J">${q.n}</div><div style="flex:1"><div class="meta">${x.ordered?"":q.sub+" "}${x.subs[q.sub][0]} · 난이도 ${"●".repeat(q.lv)}${"○".repeat(5-q.lv)}${nh?"":q.hints?` · 힌트 ${q.hints.length}개(마지막 장)`:" · 혼자 풀기"}</div>${q.img?`<img src="${QIMG(q)}" style="width:100%;display:block;margin:2px 0">`:`<div class="pt">${m(q.text)}</div><div class="space"></div>`}<div class="pa">답 <span></span> ${q.unit_ans||""}</div></div></div>`;
+  const pages=x.pages||(x.ordered?[[1,2,3,4],[5,6,7,8,9],[10,11,12,13,14,15],[16,17,18,19,20]]:[[1,2,3,4,5,6,7,8],[9,10,11,12,13,14,15,16],[17,18,19,20,21],[22,23,24,25]]).map(pg=>pg.filter(n=>n<=NQ(x))).filter(pg=>pg.length);
+  const label=n=>nh||x.ordered?"":n==1?TIER[2].name:n==9?TIER[1].name:n==17?TIER[0].name:"",T=pages.length+(nh?0:1);
   let h=`<div class="noprint wrap" style="padding:14px 16px"><div class="row"><button class="btn w sm" onclick="go('admin')">← 선생님 화면</button><button class="btn sm" onclick="doPrint()">인쇄</button><span class="muted">A4 · 여백 없음</span></div></div>`;
-  pages.forEach((p,i)=>{h+=`<div class="sheet">${head()}${i==0?`<div class="sh-info">이름 <span></span> 학교·학년 <span></span> 날짜 <span></span></div><div class="sh-guide">${x.ordered?`문항 위에 힌트 수가 적혀 있습니다. 힌트는 마지막 장 <b>힌트 카드</b>에 있으니 혼자 먼저 풀고 막힐 때만 보세요. <b>본 힌트에는 반드시 ✓ 표시</b>합니다. 혼자 풀기 문항은 힌트가 없습니다.`:`STEP 1(1~8번)은 힌트 2개, STEP 2(9~16번)는 힌트 1개를 마지막 장 <b>힌트 카드</b>에서 볼 수 있습니다. 혼자 먼저 풀고 막힐 때만 보세요. <b>본 힌트에는 반드시 ✓ 표시</b>합니다. STEP 3(17~25번)은 혼자 풉니다.`}</div>`:""}${label(p[0])?`<div class="sh-sec J">${label(p[0])}</div>`:""}<div class="cols2">${p.map(n=>qh(x.q[n-1])).join("")}</div>${foot(i+1,T)}</div>`});
-  h+=`<div class="sheet">${head()}<div class="sh-sec J">힌트 카드 — 막힐 때만 보고 ✓ 표시</div><div class="cols2">${x.q.filter(q=>q.hints).map(q=>`<div class="hcard"><b class="J">${q.n}번</b>${q.hints.map((t,i)=>`<div>☐ <b>힌트 ${i+1}</b> ${m(t)}</div>`).join("")}</div>`).join("")}</div>${foot(T,T)}</div>`;
+  pages.forEach((p,i)=>{h+=`<div class="sheet">${head()}${i==0?`<div class="sh-info">이름 <span></span> 학교·학년 <span></span> 날짜 <span></span></div><div class="sh-guide">${nh?`힌트 없는 실전형 시험지입니다. 모든 문항을 혼자 힘으로 풀고, 풀이 과정을 문항 옆 빈칸에 남겨 주세요.`:x.ordered?`문항 위에 힌트 수가 적혀 있습니다. 힌트는 마지막 장 <b>힌트 카드</b>에 있으니 혼자 먼저 풀고 막힐 때만 보세요. <b>본 힌트에는 반드시 ✓ 표시</b>합니다. 혼자 풀기 문항은 힌트가 없습니다.`:`STEP 1(1~8번)은 힌트 2개, STEP 2(9~16번)는 힌트 1개를 마지막 장 <b>힌트 카드</b>에서 볼 수 있습니다. 혼자 먼저 풀고 막힐 때만 보세요. <b>본 힌트에는 반드시 ✓ 표시</b>합니다. STEP 3(17~25번)은 혼자 풉니다.`}</div>`:""}${label(p[0])?`<div class="sh-sec J">${label(p[0])}</div>`:""}<div class="cols2">${p.map(n=>qh(x.q[n-1])).join("")}</div>${foot(i+1,T)}</div>`});
+  if(!nh)h+=`<div class="sheet">${head()}<div class="sh-sec J">힌트 카드 — 막힐 때만 보고 ✓ 표시</div><div class="cols2">${x.q.filter(q=>q.hints).map(q=>`<div class="hcard"><b class="J">${q.n}번</b>${q.hints.map((t,i)=>`<div>☐ <b>힌트 ${i+1}</b> ${m(t)}</div>`).join("")}</div>`).join("")}</div>${foot(T,T)}</div>`;
   $("#app").innerHTML=h}
 function viewKey(ex){
   const x=E[ex];document.body.classList.add("printmode");
