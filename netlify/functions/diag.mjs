@@ -23,7 +23,7 @@ function sanitize(r, admin) {
   const out = { exam, name: clean(r.name, 20), school: clean(r.school, 30), mode: clean(r.mode, 12) || "온라인 응시",
     date: clean(r.date, 30) || new Date().toISOString(), sec: Math.min(6 * 3600, Math.max(0, Number(r.sec) || 0)), items };
   if (admin) Object.assign(out, { comment: clean(r.comment, 800), memo: clean(r.memo, 400), appId: clean(r.appId, 40),
-    parentPhone: clean(r.parentPhone, 20) });
+    parentPhone: clean(r.parentPhone, 20), cls: clean(r.cls, 40), clsStart: clean(r.clsStart, 40), welcomeAt: clean(r.welcomeAt, 30) });
   return out.name ? out : null;
 }
 const pub = r => { const { parentPhone, appId, ...rest } = r; return rest; };
@@ -74,6 +74,11 @@ export default async (req) => {
   const apps = (await Promise.all(ab.map(b => st.get(b.key, { type: "json" })))).filter(a => a && a.type === "진단평가")
     .map(a => ({ id: a.id, studentName: a.studentName, school: a.school, slot: a.slot, parentPhone: a.parentPhone }))
     .sort((x, y) => (x.slot || "").localeCompare(y.slot || "") || String(x.studentName).localeCompare(String(y.studentName), "ko"));
+  try {
+    const { blobs: nb } = await st.list({ prefix: "apply2/" });
+    (await Promise.all(nb.map(b => st.get(b.key, { type: "json" })))).filter(a => a && a.parentPhone)
+      .forEach(a => apps.push({ id: "n-" + a.id, studentName: a.studentName, school: [a.school, a.grade].filter(Boolean).join(" "), slot: a.createdAt || "", parentPhone: a.parentPhone }));
+  } catch { }
   return json({ ok: true, results, apps });
 };
 

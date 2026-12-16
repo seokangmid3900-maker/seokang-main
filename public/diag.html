@@ -873,12 +873,66 @@ function sample62(){
     comment:"분수의 나눗셈과 비례식의 기본 문항은 모두 맞혔고, 쌓기나무(공간과 입체)는 4/5로 공간 감각이 좋습니다. 틀린 6문항은 대부분 <b>소수의 나눗셈 응용</b>과 <b>문장 속 조건(열차 길이, 반복 규칙)을 놓친 경우</b>입니다. 힌풀반에서 조건에 밑줄 긋는 습관과 소수 나눗셈 활용을 다지면 중1 첫 학기를 안정적으로 시작할 수 있습니다.",memo:""}}
 
 /* ---------- admin ---------- */
+/* ===== 신입 안내 문자: 상담북 · 겨울방학 특강 · 배정 반 (휴대폰과 연결/폰 문자앱으로 바로 발송) ===== */
+const WCFG=window.BRANCH=="main"?{
+  sign:"서강수학원[중등관]",tel:"02.406.3900",
+  books:[["수학 상담북","https://seokang-academy-report.netlify.app/book/bon-math/"],["영어 상담북","https://seokang-academy-report.netlify.app/book/bon-eng/"]],
+  winter:[["겨울방학 특강 안내","https://seokang-main.netlify.app/winter/"]],
+  classes:["1-1 함풀반","1-1 힌풀반","2-1 힌풀반"]
+}:{
+  sign:"서강수학원 감일캠퍼스",tel:"02.406.6708",
+  books:[["수학 상담북","https://seokang-academy-report.netlify.app/book/gamil/"]],
+  winter:[["토요 도형 특강 안내","https://seokang-gamil.netlify.app/winter/"]],
+  classes:["1-1 함풀반 (월수금)","1-1 힌풀반 (월수금)","1-1 힌풀반 (화목)","2-1 현행집중반 (월수금 6:30~9:30)","2-1 현행집중반 (화목 7:00~10:00)"]
+};
+const WC={};
+function welcome(id){
+  const r=id?load().find(z=>z.id==id):null;
+  Object.assign(WC,{id:r?r.id:"",name:r?r.name:"",phone:r?(r.parentPhone||""):"",cls:r?(r.cls||""):"",start:r?(r.clsStart||""):"",
+    book:WCFG.books.map((_,i)=>i==0),winter:WCFG.winter.map(()=>true),rep:!!(r&&SRV.on),edited:false});
+  const apps=(SRV.apps||[]).filter(a=>a.parentPhone);
+  $("#modal").innerHTML=`<div class="modal" onclick="if(event.target==this)$('#modal').innerHTML=''"><div class="panel" style="max-width:560px;width:100%;max-height:92vh;overflow:auto">
+   <div class="ttl J" style="font-size:22px">신입 안내 문자</div><div class="ul"></div>
+   <p class="muted" style="margin:0 0 10px">상담북 · 겨울방학 특강 · 배정 반을 한 번에 보냅니다. 노트북에서는 ‘휴대폰과 연결’ 문자 창이, 휴대폰에서는 문자 앱이 열립니다.</p>
+   ${!r&&apps.length?`<label class="f J">신청자에서 불러오기</label><select class="t" onchange="wcPick(this.value)"><option value="">선택 (또는 아래에 직접 입력)</option>${apps.map(a=>`<option value="${a.id}">${esc(a.studentName)} · ${esc(a.school||"")} · ${esc(a.parentPhone)}</option>`).join("")}</select>`:""}
+   <div class="g2" style="gap:8px"><div><label class="f J">학생 이름</label><input class="t" id="wcn" value="${esc(WC.name)}" oninput="WC.name=this.value;wcDraw()"></div>
+    <div><label class="f J">학부모 휴대폰</label><input class="t" id="wcp" value="${esc(WC.phone)}" placeholder="010-0000-0000" oninput="WC.phone=this.value"></div></div>
+   <label class="f J">배정 반</label>
+   <div class="row" style="gap:6px;flex-wrap:wrap">${WCFG.classes.map(c=>`<button class="btn sm ${WC.cls==c?'n':'w'}" data-wcc onclick="WC.cls='${c}';document.querySelectorAll('[data-wcc]').forEach(b=>b.className='btn sm w');this.className='btn sm n';$('#wcc').value=WC.cls;wcDraw()">${c}</button>`).join("")}</div>
+   <div class="g2" style="gap:8px;margin-top:6px"><input class="t" id="wcc" value="${esc(WC.cls)}" placeholder="반 이름 직접 입력" oninput="WC.cls=this.value;wcDraw()"><input class="t" id="wcs" value="${esc(WC.start)}" placeholder="첫 수업 (예: 12/21(월) 오후 3:30)" oninput="WC.start=this.value;wcDraw()"></div>
+   <label class="f J">넣을 링크</label>
+   <div style="display:grid;gap:4px">${WCFG.books.map((b,i)=>`<label><input type="checkbox" ${WC.book[i]?"checked":""} onchange="WC.book[${i}]=this.checked;wcDraw()"> ${b[0]}</label>`).join("")}
+    ${WCFG.winter.map((b,i)=>`<label><input type="checkbox" ${WC.winter[i]?"checked":""} onchange="WC.winter[${i}]=this.checked;wcDraw()"> ${b[0]}</label>`).join("")}
+    ${r&&SRV.on?`<label><input type="checkbox" ${WC.rep?"checked":""} onchange="WC.rep=this.checked;wcDraw()"> 진단평가 결과 보고서</label>`:""}</div>
+   <label class="f J">보낼 내용 (직접 고쳐도 됩니다)</label><textarea class="t" id="wct" rows="14" oninput="WC.edited=true">${""}</textarea>
+   <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn" onclick="wcSend()">문자 보내기</button><button class="btn w" onclick="wcCopy()">내용 복사</button><button class="btn w" onclick="$('#modal').innerHTML=''">닫기</button></div>
+   ${r?`<p class="muted" style="margin-top:8px">${r.welcomeAt?`마지막 발송: ${r.welcomeAt.slice(5,16).replace("T"," ")} · ${esc(r.cls||"")}`:"보내면 배정 반이 결과에 함께 저장됩니다."}</p>`:""}
+  </div></div>`;
+  wcDraw(true)}
+function wcPick(id){const a=(SRV.apps||[]).find(z=>z.id==id);if(!a)return;WC.name=a.studentName||"";WC.phone=a.parentPhone||"";$("#wcn").value=WC.name;$("#wcp").value=WC.phone;wcDraw()}
+function wcText(){
+  const r=WC.id?load().find(z=>z.id==WC.id):null,L=[];
+  L.push(`[${WCFG.sign}]`,`안녕하세요, ${WC.name?WC.name+" 학생 ":""}학부모님.`,`상담에 귀한 시간 내주셔서 감사합니다.`,``);
+  if(WC.cls){L.push(`■ 배정 반: ${WC.cls}`);if(WC.start)L.push(`■ 첫 수업: ${WC.start}`);L.push(``)}
+  WCFG.books.forEach((b,i)=>{if(WC.book[i])L.push(`▶ ${b[0]} (수업 시스템 다시 보기)`,b[1],``)});
+  WCFG.winter.forEach((b,i)=>{if(WC.winter[i])L.push(`▶ ${b[0]}`,b[1],``)});
+  if(WC.rep&&r&&SRV.on)L.push(`▶ 진단평가 결과 보고서`,parentLink(r),``);
+  L.push(`궁금하신 점은 언제든 편하게 연락 주세요.`,`${WCFG.sign} ${WCFG.tel}`);
+  return L.join("\n")}
+function wcDraw(force){if(WC.edited&&!force)return;const t=$("#wct");if(t)t.value=wcText()}
+async function wcSave(){if(!WC.id)return;const r=load().find(z=>z.id==WC.id);if(!r)return;r.cls=WC.cls;r.clsStart=WC.start;r.welcomeAt=new Date().toISOString();try{await upsert(r)}catch(e){}}
+function wcSend(){const ph=String($("#wcp").value||"").replace(/\D/g,"");if(!/^01\d{8,9}$/.test(ph)){toast("학부모 휴대폰 번호를 확인해 주세요");return}
+  const t=$("#wct").value;wcSave();navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);location.href=`sms:${ph}${ios?'&':'?'}body=${encodeURIComponent(t)}`;
+  toast("문자 창을 열었습니다 · 내용도 복사해 두었어요",4000)}
+function wcCopy(){const t=$("#wct").value;navigator.clipboard.writeText(t).then(()=>{toast("복사했습니다");wcSave()},()=>toast("복사가 막혀 있습니다"))}
+
 function viewAdmin(){
   if(!isAdmin()){$("#app").innerHTML=`<div class="wrap" style="max-width:420px"><div class="frame" style="margin-top:40px"><div class="panel center"><div class="ttl J" style="font-size:22px">선생님 화면</div><div class="ul"></div><p class="sub">관리자 비밀번호를 입력하세요.</p><input class="t" id="pin" type="password" onkeydown="if(event.key=='Enter')chkPin()" style="text-align:center"><div style="margin-top:14px"><button class="btn n" onclick="chkPin()">들어가기</button></div></div></div></div>`;return}
   const list=load(),f=S.filter||"all",rows=list.filter(r=>f=="all"||r.exam==f);
   const cnt=[0,0,0];rows.forEach(r=>cnt[analyze(r).lvl]++);
   $("#app").innerHTML=`<div class="wrap"><div class="frame"><div class="panel">
-   <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="eb">TEACHER</div><div class="ttl J">진단평가 관리</div><div class="ul"></div></div>${SRV.on?`<div class="row"><a class="btn sm w" href="/admin.html" style="text-decoration:none">신청 관리</a><a class="btn sm w" href="/grade.html" style="text-decoration:none">진단평가 분석실</a><button class="btn sm n" onclick="refresh()">새로고침</button></div>`:""}</div>
+   <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="eb">TEACHER</div><div class="ttl J">진단평가 관리</div><div class="ul"></div></div>${SRV.on?`<div class="row"><a class="btn sm w" href="/admin.html" style="text-decoration:none">신청 관리</a><a class="btn sm w" href="/grade.html" style="text-decoration:none">진단평가 분석실</a><button class="btn sm" onclick="welcome()">신입 안내 문자</button><button class="btn sm n" onclick="refresh()">새로고침</button></div>`:`<button class="btn sm" onclick="welcome()">신입 안내 문자</button>`}</div>
    <div class="g2">
     <div class="card"><b class="J" style="color:#2D3B66;font-size:16px">종이 시험지</b><p class="muted" style="margin:4px 0 10px">A4 문제지(힌트 카드 포함)와 정답·풀이</p>
      <div class="row">${ORDER.map(id=>`<button class="btn sm n" onclick="go('paper-${id}')">${E[id].short||E[id].grade} 문제지</button><button class="btn sm w" onclick="go('key-${id}')">정답</button>`).join("")}</div></div>
@@ -889,7 +943,7 @@ function viewAdmin(){
    <div class="row" style="justify-content:space-between;margin-bottom:8px">
     <div class="row">${[["all","전체"],...ORDER.map(k=>[k,E[k].short||E[k].grade])].map(([k,v])=>`<button class="btn sm ${f==k?'n':'w'}" onclick="S.filter='${k}';viewAdmin()">${v}</button>`).join("")}</div>
     <div class="row" style="font-size:12.5px"><span class="pill J">함풀 ${cnt[0]}</span><span class="pill o J">1-1 힌풀 ${cnt[1]}</span><span class="pill J" style="background:#C9D2EA;color:#2D3B66">2-1 힌풀 ${cnt[2]}</span></div></div>
-   <div class="lst">${rows.length?rows.map(r=>{const A=analyze(r);return `<div class="it-row"><div><b class="J" style="color:#2D3B66">${esc(r.name)}</b> <span class="muted">${esc(r.school||"")}</span></div><span class="muted hm">${E[r.exam].short||E[r.exam].grade} · ${esc(r.mode)}</span><b class="J" style="color:#2D3B66">${A.score}점</b><span class="hm"><span class="pill ${A.lvl==1?'o':''} J" style="font-size:11.5px">${LEVELS[A.lvl].k}</span></span><div class="row" style="gap:6px"><button class="btn sm" onclick="openRep('${r.id}')">보고서</button><button class="btn sm w hm" onclick="delRep('${r.id}')">삭제</button></div></div>`}).join(""):`<p class="muted">아직 저장된 결과가 없습니다. 이 기기에서 응시하거나 입력한 결과가 여기에 쌓입니다.</p>`}</div>
+   <div class="lst">${rows.length?rows.map(r=>{const A=analyze(r);return `<div class="it-row"><div><b class="J" style="color:#2D3B66">${esc(r.name)}</b> <span class="muted">${esc(r.school||"")}</span></div><span class="muted hm">${E[r.exam].short||E[r.exam].grade} · ${esc(r.mode)}</span><b class="J" style="color:#2D3B66">${A.score}점</b><span class="hm"><span class="pill ${A.lvl==1?'o':''} J" style="font-size:11.5px">${LEVELS[A.lvl].k}</span></span><div class="row" style="gap:6px">${r.cls?`<span class="pill J hm" style="font-size:11.5px">${esc(r.cls)}${r.welcomeAt?" ✓":""}</span>`:""}<button class="btn sm" onclick="welcome('${r.id}')">안내 문자</button><button class="btn sm" onclick="openRep('${r.id}')">보고서</button><button class="btn sm w hm" onclick="delRep('${r.id}')">삭제</button></div></div>`}).join(""):`<p class="muted">아직 저장된 결과가 없습니다. 이 기기에서 응시하거나 입력한 결과가 여기에 쌓입니다.</p>`}</div>
    <div class="row" style="margin-top:12px"><button class="btn sm w" onclick="copyCSV()">결과 표 복사 (엑셀용)</button><button class="btn sm w" onclick="dlCSV()">CSV 받기</button></div>
    <p class="muted">${SRV.on?`결과는 본관 사이트 서버에 저장되어 어느 기기에서나 함께 봅니다. 「학부모 링크」로 보고서를 보낼 수 있습니다.`:`결과는 이 기기(브라우저)에 저장됩니다. 본관 사이트(/diag)에서 열면 서버에 함께 저장됩니다.`}</p>
   </div></div></div>`}
