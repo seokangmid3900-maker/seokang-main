@@ -18,7 +18,7 @@ function sanitize(r, admin) {
   const items = Array.from({ length: n }, (_, i) => {
     const it = (r.items || []).find(x => Number(x.n) === i + 1) || {};
     return { n: i + 1, a: clean(it.a, 40), ok: it.ok === true, h: Math.min(2, Math.max(0, Number(it.h) || 0)),
-      why: WHY.includes(it.why) ? it.why : "", note: clean(it.note, 120) };
+      p2: it.p2 ? 1 : 0, why: WHY.includes(it.why) ? it.why : "", note: clean(it.note, 120) };
   });
   const out = { exam, name: clean(r.name, 20), school: clean(r.school, 30), mode: clean(r.mode, 12) || "온라인 응시",
     date: clean(r.date, 30) || new Date().toISOString(), sec: Math.min(6 * 3600, Math.max(0, Number(r.sec) || 0)), items };

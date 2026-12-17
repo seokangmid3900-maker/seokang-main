@@ -704,7 +704,7 @@ async function submitTest(){
 
 /* ---------- analysis ---------- */
 function analyze(r){
-  const x=E[r.exam],rows=x.q.map(q=>{const it=r.items.find(i=>i.n==q.n)||{};return{q,a:it.a,ok:!!it.ok,h:it.h||0,why:it.why||"",note:it.note||""}});
+  const x=E[r.exam],rows=x.q.map(q=>{const it=r.items.find(i=>i.n==q.n)||{};return{q,a:it.a,ok:!!it.ok,h:it.h||0,p2:it.p2||0,why:it.why||"",note:it.note||""}});
   const C=f=>rows.filter(f).length;
   const tier=t=>({n:C(z=>z.q.tier==t),ok:C(z=>z.q.tier==t&&z.ok),self:C(z=>z.q.tier==t&&z.ok&&!z.h),hok:C(z=>z.q.tier==t&&z.ok&&z.h),hint:C(z=>z.q.tier==t&&z.h)});
   const T={2:tier(2),1:tier(1),0:tier(0)};
@@ -761,12 +761,61 @@ function radar(units){
 const sbar=(lab,t)=>`<div class="sb"><span class="J" style="color:#2D3B66;font-size:13px">${lab}</span><div class="tr"><i style="width:${pc(t.self,t.n)}%;background:#2D3B66"></i><i style="width:${pc(t.hok,t.n)}%;background:#FFC08A"></i></div><span class="n J">${t.ok}/${t.n}</span></div>`;
 
 /* ---------- report ---------- */
+/* ===== 종이 시험 2단계(실전 → 힌트) 분석 ===== */
+const isTwo=r=>!!(r&&r.mode&&r.mode.includes("실전"));
+const stOf=z=>z.ok?((z.h||z.p2)?"H":"R"):"X";
+function twoStats(A){const R=A.rows,cnt=(f,s)=>R.filter(z=>f(z)&&stOf(z)==s).length;
+  const rN=cnt(()=>1,"R"),hN=cnt(()=>1,"H"),xN=cnt(()=>1,"X"),N=A.N;
+  const realScore=Math.round(rN*A.P),finalScore=A.score,att=hN+xN,recov=att?Math.round(hN/att*100):0;
+  const units=Object.keys(A.x.units).map(u=>{const f=z=>z.q.unit==u,n=R.filter(f).length,r=cnt(f,"R"),h=cnt(f,"H"),x=cnt(f,"X");
+    let k,c,rx;if(!n)return null;
+    if(r/n>=.8){k="완성";c="#2D3B66";rx="심화 · 응용 문제로 확장"}
+    else if((r+h)/n>=.8){k="적용 연습";c="#4F7BD9";rx="같은 유형을 힌트 없이 반복해 실전화"}
+    else if(x/n>=.5){k="개념 결손";c="#F06400";rx="개념 다시 학습 → 기본 유형부터"}
+    else{k="부분 보완";c="#FF9F45";rx="틀린 유형 쌍둥이 풀이 + 힌트 줄이기"}
+    return{u,name:A.x.units[u],n,r,h,x,k,c,rx}}).filter(Boolean);
+  const tiers=(A.x.ordered?[]:[2,1,0]).map(t=>{const f=z=>z.q.tier==t;return{t,n:R.filter(f).length,r:cnt(f,"R"),h:cnt(f,"H"),x:cnt(f,"X")}}).filter(o=>o.n);
+  return{rN,hN,xN,N,realScore,finalScore,gain:finalScore-realScore,att,recov,units,tiers}}
+function twoComment(T){const s=[];
+  s.push(`힌트 없이 푼 <b>실전 점수는 ${T.realScore}점</b>, 못 푼 문제를 힌트로 다시 풀어 <b>최종 ${T.finalScore}점</b>이 되었습니다.`);
+  if(!T.att)s.push(" 1차 실전에서 모든 문항을 해결해, 힌트 없이도 완성된 실력입니다.");
+  else if(T.recov>=60)s.push(` 1차에서 못 푼 ${T.att}문항 중 <b>${T.hN}문항(${T.recov}%)을 힌트로 해결</b>했습니다. 개념은 갖추고 있고, 문제를 처음 시작하는 단서(조건 해석 · 식 세우기)가 약한 유형입니다. 같은 유형을 힌트 없이 반복하면 <b>+${T.gain}점</b>이 실전 점수로 빠르게 옮겨옵니다.`);
+  else if(T.recov<30)s.push(` 1차에서 못 푼 ${T.att}문항 중 힌트로 해결한 문항은 ${T.hN}문항(${T.recov}%)입니다. 힌트를 보고도 막힌 문항이 많아 <b>개념 자체를 다시 다지는 것이 먼저</b>입니다.`);
+  else s.push(` 1차에서 못 푼 ${T.att}문항 중 ${T.hN}문항(${T.recov}%)은 힌트로 해결했고 ${T.xN}문항은 힌트로도 어려웠습니다. 힌트로 푼 유형은 반복 연습, 막힌 유형은 개념 재학습으로 나누어 접근합니다.`);
+  const w=T.units.filter(u=>u.k=="개념 결손").map(u=>u.name),a=T.units.filter(u=>u.k=="적용 연습").map(u=>u.name);
+  if(w.length)s.push(` 개념 결손 단원: <b>${w.join(", ")}</b>.`);if(a.length)s.push(` 적용 연습 단원: <b>${a.join(", ")}</b>.`);
+  return s.join("")}
+function twoPage(r,A,head,foot,PN){const T=twoStats(A),pcN=v=>pc(v,T.N);
+  const seg=(r_,h,x,n)=>`<div style="display:flex;height:22px;border-radius:11px;overflow:hidden;background:#F2F3F7;font-size:11px">${[[r_,"#2D3B66","#fff"],[h,"#FFC08A","#1E2540"],[x,"#FF7A00","#fff"]].map(([v,b,c])=>v?`<div style="width:${pc(v,n)}%;background:${b};color:${c};display:flex;align-items:center;justify-content:center">${v}</div>`:"").join("")}</div>`;
+  const chip=z=>{const s=stOf(z);return `<span class="J" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;margin:2px;font-size:13px;${s=="R"?"background:#2D3B66;color:#fff":s=="H"?"background:#FFC08A;color:#1E2540":"background:#fff;color:#F06400;outline:2px solid #FF7A00;outline-offset:-2px"}">${z.q.n}</span>`};
+  const TL=A.x.ordered?null:{2:"STEP 1 · 힌트 2개",1:"STEP 2 · 힌트 1개",0:"STEP 3 · 혼자 풀기"};
+  return `<div class="page"><div class="panel">${head("2 · 실전 → 힌트","실전 실력과 힌트로 오른 점수","1차 실전형 → 2차 힌트형 · 종이 시험 2단계 분석")}
+   <div style="display:grid;grid-template-columns:1fr 60px 1fr 1fr;gap:10px;align-items:stretch;margin-top:6px">
+    <div class="kpi" style="padding:14px"><div class="l">1차 · 실전 점수 (힌트 없이)</div><div class="v J" style="font-size:40px">${T.realScore}<small>점</small></div><div class="l">${T.rN} / ${T.N}문항</div></div>
+    <div class="J" style="display:flex;align-items:center;justify-content:center;font-size:30px;color:#FF7A00">→</div>
+    <div class="kpi" style="padding:14px"><div class="l">2차 · 최종 점수 (힌트 후)</div><div class="v J" style="font-size:40px">${T.finalScore}<small>점</small></div><div class="l">${T.rN+T.hN} / ${T.N}문항</div></div>
+    <div class="kpi o" style="padding:14px"><div class="l">힌트로 오른 점수</div><div class="v J" style="font-size:40px">+${T.gain}<small>점</small></div><div class="l">힌트 회복률 ${T.recov}%</div></div>
+   </div>
+   <div class="bar-h J">문항 결과 지도</div>
+   <div class="card" style="padding:10px 12px">${A.rows.map(chip).join("")}
+    <div class="lg" style="margin-top:6px"><span><i style="background:#2D3B66"></i>실전 정답 ${T.rN} · ${pcN(T.rN)}%</span><span><i style="background:#FFC08A"></i>힌트 보고 정답 ${T.hN} · ${pcN(T.hN)}%</span><span><i style="background:#FF7A00"></i>힌트 보고도 오답 ${T.xN} · ${pcN(T.xN)}%</span></div></div>
+   ${T.tiers.length?`<div class="bar-h J">난이도 단계별 — 실전 · 힌트 · 오답</div><div style="padding:0 4px">${T.tiers.map(o=>`<div style="display:grid;grid-template-columns:130px 1fr 70px;gap:10px;align-items:center;margin:6px 0"><b style="color:#2D3B66;font-size:12px">${TL[o.t]}</b>${seg(o.r,o.h,o.x,o.n)}<span class="sub" style="font-size:11px">실전 ${pc(o.r,o.n)}%</span></div>`).join("")}</div>`:""}
+   <div class="bar-h J">단원별 진단과 처방</div>
+   <table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="color:#555B6E;font-size:11px"><th style="text-align:left;padding:4px">단원</th><th style="width:34%">실전 · 힌트 · 오답</th><th>진단</th><th style="text-align:left">처방</th></tr>
+    ${T.units.map(u=>`<tr style="border-top:1px solid #E6E9F2"><td style="padding:6px 4px"><b style="color:#2D3B66">${u.u} ${esc(u.name)}</b></td><td style="padding:6px 4px">${seg(u.r,u.h,u.x,u.n)}</td><td style="text-align:center"><span class="J" style="display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;background:${u.c};font-size:12px">${u.k}</span></td><td style="padding:6px 4px">${u.rx}</td></tr>`).join("")}</table>
+   <div class="g2" style="margin-top:12px">
+    <div class="card" style="font-size:11.5px;line-height:1.7"><div class="J" style="color:#2D3B66;font-size:14px;margin-bottom:4px">이렇게 읽어 주세요</div>
+     <div><b style="color:#2D3B66">실전 정답</b> — 힌트 없이 스스로 완성한 실력</div><div><b style="color:#C26A1F">힌트 보고 정답</b> — 개념은 있으나 시작 단서가 필요한 문항 → 반복 연습으로 실전 점수가 됩니다</div><div><b style="color:#F06400">힌트 보고도 오답</b> — 개념이 비어 있는 문항 → 개념부터 다시</div>
+     <div class="sub" style="margin-top:4px;font-size:10.5px">진단 기준: 실전 80% 이상 완성 · 실전+힌트 80% 이상 적용 연습 · 오답 50% 이상 개념 결손 · 그 외 부분 보완</div></div>
+    <div class="callout" style="margin:0"><div class="J" style="color:#F06400;font-size:14px;margin-bottom:4px">2단계 분석 의견</div><div style="font-size:12px;line-height:1.75">${twoComment(T)}</div></div>
+   </div>
+   ${foot(2)}</div></div>`}
 function reportHTML(r,opt={}){
-  const A=analyze(r),x=A.x,d=new Date(r.date);
+  const A=analyze(r),x=A.x,d=new Date(r.date);const TWO=isTwo(r),TOT=TWO?4:3,PN=n=>TWO&&n>1?n+1:n;
   const ds=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}`;
   const tmin=r.sec?Math.max(1,Math.round(r.sec/60)):0,TL=x.time||50;
   const head=(no,title,sub)=>`${opt.sample?'<div style="position:absolute;top:22px;right:-38px;transform:rotate(38deg);background:#FF7A00;color:#fff;font-size:10px;letter-spacing:.3em;padding:4px 50px;font-weight:700">SAMPLE</div>':""}<div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><div class="eb">SEOKANG MATH · DIAGNOSTIC REPORT</div><div class="ttl J">${title}</div><div class="ul"></div></div><div style="text-align:right;font-size:11.5px;${opt.sample?'padding-right:58px':''}" class="sub"><span class="pill J">${no}</span><div style="margin-top:6px">${sub}</div></div></div>`;
-  const foot=p=>`<div class="rfoot"><span><b>${BRAND}</b> · 상담 문의 02. 406. 3900</span><span>${x.title} · ${x.book} 기반 ${A.N}문항</span><span>${p} / 3</span></div>`;
+  const foot=p=>`<div class="rfoot"><span><b>${BRAND}</b> · 상담 문의 02. 406. 3900</span><span>${x.title} · ${x.book} 기반 ${A.N}문항</span><span>${p} / ${TOT}</span></div>`;
   const lv=A.lvl,L=LEVELS;
   const strengths=[],weak=[];
   const us=[...A.units].sort((a,b)=>pc(b.ok,b.n)-pc(a.ok,a.n));
@@ -807,7 +856,7 @@ function reportHTML(r,opt={}){
 
   const unitRow=u=>{const cell=t=>`<div class="c">${A.rows.filter(z=>z.q.unit==u.u&&z.q.tier==t).map(z=>`<span class="qq J ${z.ok?'':'x'} ${z.h?'h':''}">${z.q.n}</span>`).join("")||'<span class="sub" style="font-size:10px">—</span>'}</div>`;return `<div class="rl J">${u.u} ${u.name.replace("좌표평면과 그래프","좌표평면·그래프").replace("유리수와 순환소수","유리수·순환소수").replace("연립일차방정식","연립방정식")}</div>${cell(2)}${cell(1)}${cell(0)}`};
   const lowU=A.units.filter(u=>pc(u.ok,u.n)<70);
-  const p2=`<div class="page"><div class="panel">${head("2 · 단원과 난이도","어디가 강하고 어디가 약할까?","대단원 · 문항 지도 · 오답 원인")}
+  const p2=`<div class="page"><div class="panel">${head(PN(2)+" · 단원과 난이도","어디가 강하고 어디가 약할까?","대단원 · 문항 지도 · 오답 원인")}
    <div class="bar-h J">대단원별 성취도</div>
    <div style="display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center">
     <div>${radar(A.units)}<div class="lg" style="justify-content:center"><span><i style="background:rgba(45,59,102,.35)"></i>${esc(r.name)}</span><span><i style="border:1.5px dashed #FF7A00"></i>목표선 70%</span></div></div>
@@ -830,12 +879,12 @@ function reportHTML(r,opt={}){
    <div class="bar-h J">오답 원인 · HIDDEN5</div>
    <div class="h5">${A.whyC.map(w=>`<div class="it">${ring(w.c,A.wrong.length,!A.tagged)}<div class="nm J">${w.k} · ${WHY[w.k][0]}</div><div class="ds">${WHY[w.k][1]}</div></div>`).join("")}</div>
    ${!A.tagged&&A.wrong.length?`<div class="sub" style="text-align:center;font-size:11px;margin-top:4px">오답 원인은 선생님이 답안을 확인한 뒤 표시됩니다.</div>`:""}
-   ${foot(2)}</div></div>`;
+   ${foot(PN(2))}</div></div>`;
 
   const W=A.wrong,showW=W.slice(0,8);
   const topW=[...A.whyC].sort((a,b)=>b.c-a.c);
   const pl=plan(A);
-  const p3=`<div class="page"><div class="panel">${head("3 · 오답과 처방","왜 틀렸고, 무엇을 하면 될까?","틀린 문항 · 4주 처방")}
+  const p3=`<div class="page"><div class="panel">${head(PN(3)+" · 오답과 처방","왜 틀렸고, 무엇을 하면 될까?","틀린 문항 · 4주 처방")}
    <div class="callout" style="margin-top:12px;padding:9px 14px;font-size:12.5px;line-height:1.65">${!W.length?`<b>모든 문항을 맞혔습니다.</b> 1-1 힌풀반에서 혼풀 완성과 응용 문제로 확장합니다.`:A.tagged?`틀린 ${W.length}문항 중 <b style="color:#F06400">${topW[0].c}문항이 ‘${WHY[topW[0].k][0]}’</b>에서 나왔습니다. ${topW[0].k=="구"||topW[0].k=="조"?"개념을 다시 배우기보다 <b>문제 읽는 습관</b>을 바로잡는 것이 점수를 올리는 가장 빠른 길입니다.":topW[0].k=="계"?"<b>계산 과정을 한 줄씩 적는 습관</b>이 가장 빠른 처방입니다.":"<b>개념과 조건을 연결하는 연습</b>을 개념서로 다시 다집니다."}`:`틀린 ${W.length}문항은 <b style="color:#F06400">${A.weakSubs.slice(0,3).map(s=>s+" "+x.subs[s][0]).join(" · ")}</b>${A.weakSubs.length>3?" 등":""}에 모여 있습니다. 해당 소단원을 먼저 보충합니다.`}</div>
    <div class="bar-h J">틀린 문항 다시 보기</div>
    <div class="wcs">${showW.map(z=>`<div class="wc"><div class="hd"><span class="no J">${z.q.n}</span><div><div class="tp J">${esc(z.q.topic)}</div><div class="sub" style="font-size:10.5px">${z.q.sub} · 난이도 ${LV(z.q.lv)} · ${x.subs[z.q.sub][1]?x.book.replace(" 힌풀판","")+" "+x.subs[z.q.sub][1]+"쪽":esc(x.subs[z.q.sub][0])}</div></div>${z.why?`<span class="pill o J" style="margin-left:auto;font-size:11px">${z.why} · ${WHY[z.why][0]}</span>`:""}</div>
@@ -848,8 +897,8 @@ function reportHTML(r,opt={}){
     <div class="card"><div class="contact"><span class="pill J">상담 문의</span><span class="big J">02. 406. 3900</span><span class="pill J">평일</span><span>월~금 14:00 ~ 19:00</span><span class="pill J">토요일</span><span>토 10:00 ~ 16:00</span></div></div>
     <div class="memo"><span class="l">담당 선생님 한마디</span>${esc(r.memo||"")}</div>
    </div>
-   ${foot(3)}</div></div>`;
-  return p1+p2+p3}
+   ${foot(PN(3))}</div></div>`;
+  return p1+(TWO?twoPage(r,A,head,foot,PN):"")+p2+p3}
 
 /* ===== 두 과목 이상 응시 → 종합 결과 분석 ===== */
 const OIDX=id=>ORDER.indexOf(id);
@@ -1021,7 +1070,7 @@ function viewAdmin(){
      <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #D5DBE8"><b class="J" style="color:#2D3B66">여러 시험 묶어 한 번에</b> <span class="muted">2개 이상 고르면 PART 1·2…로 이어서 나옵니다</span>
       <div class="row" style="gap:6px 12px;flex-wrap:wrap;margin:8px 0">${ORDER.map(id=>`<label style="font-size:13.5px"><input type="checkbox" data-mx value="${id}"> ${E[id].short||E[id].title}</label>`).join("")}</div>
       <div class="row" style="gap:6px"><button class="btn sm n" onclick="multiGo('H')">묶어서 힌트형</button><button class="btn sm w" onclick="multiGo('N')">묶어서 실전형</button><button class="btn sm w" onclick="multiGo('K')">묶어서 정답</button></div></div></div>
-    <div class="card"><b class="J" style="color:#2D3B66;font-size:16px">종이 시험 채점 입력</b><p class="muted" style="margin:4px 0 10px">틀린 문항 · 힌트 사용 · 오답 원인만 체크</p>
+    <div class="card"><b class="J" style="color:#2D3B66;font-size:16px">종이 시험 채점 입력</b><p class="muted" style="margin:4px 0 10px">실전 → 힌트 2단계 채점 · ○실전 △힌트 ✕오답</p>
      <div class="row">${ORDER.map(id=>`<button class="btn sm" onclick="paperEntry('${id}')">${E[id].short||E[id].grade} 입력</button>`).join("")}<button class="btn sm w" onclick="go('sample-p62')">6-2 샘플</button><button class="btn sm w" onclick="go('sample')">1-1 샘플</button></div></div>
    </div>
    <div class="bar-h J">응시 결과 · ${rows.length}명</div>
@@ -1043,23 +1092,40 @@ function csv(){const head=["이름","학교","시험","방식","날짜","점수"
 function copyCSV(){navigator.clipboard.writeText(csv().replace(/","/g,'"\t"')).then(()=>toast("복사했습니다. 엑셀에 붙여 넣으세요"),()=>toast("복사가 막혀 있습니다"))}
 function dlCSV(){try{const b=new Blob(["﻿"+csv()],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="진단평가_결과.csv";a.click()}catch(e){}setTimeout(()=>toast("받기가 막히면 '결과 표 복사'를 쓰세요"),600)}
 function paperEntry(ex){
-  const x=E[ex];S.pe={ex,ok:{},h:{},why:{}};x.q.forEach(q=>S.pe.ok[q.n]=true);
-  $("#app").innerHTML=`<div class="wrap"><div class="frame"><div class="panel">
+  const x=E[ex];S.pe={ex,st:{},hc:{},why:{}};x.q.forEach(q=>{S.pe.st[q.n]="R";S.pe.hc[q.n]=1});
+  const cell=q=>{const nh=q.hints?q.hints.length:0;return `<div class="pcell" id="pc${q.n}"><div class="n J">${q.n}</div><div class="muted" style="font-size:11px;min-height:15px">${x.ordered?x.units[q.unit]:q.sub}${nh?` · 힌트 ${nh}`:""}</div>
+     <div class="seg3">${["R","H","X"].map(s=>`<button class="J s${s}" data-s="${s}" onclick="pst(${q.n},'${s}')">${s=="R"?"○ 실전":s=="H"?(nh?"△ 힌트":"△ 2차"):"✕ 오답"}</button>`).join("")}</div>
+     ${nh>1?`<div class="hcw hide" id="hw${q.n}">본 힌트 <button class="hcb on" onclick="phc(${q.n},1)">1개</button><button class="hcb" onclick="phc(${q.n},2)">2개</button></div>`:""}
+     <select id="pw${q.n}" class="hide" onchange="S.pe.why[${q.n}]=this.value"><option value="">오답 원인</option>${Object.keys(WHY).map(k=>`<option value="${k}">${k} · ${WHY[k][0]}</option>`).join("")}</select></div>`};
+  $("#app").innerHTML=`<style>.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:5px}.seg3 button{border:0;border-radius:8px;padding:6px 0;font-size:12.5px;background:#fff;color:#8A92A8;cursor:pointer}
+   .pcell[data-st=R] .sR{background:#2D3B66;color:#fff}.pcell[data-st=H] .sH{background:#FFC08A;color:#1E2540}.pcell[data-st=X] .sX{background:#FF7A00;color:#fff}
+   .pcell[data-st=H]{background:#FFF3E6}.pcell[data-st=X]{background:#FFE9DA}.hcw{font-size:11px;margin-top:4px;color:#555B6E}.hcb{border:1px solid #C9D2EA;background:#fff;border-radius:6px;padding:1px 7px;margin-left:3px;font-size:11px}.hcb.on{background:#2D3B66;color:#fff;border-color:#2D3B66}
+   .pcell select{margin-top:4px;width:100%;font-size:11px;padding:3px;border-radius:6px;border:1px solid #C9D2EA}
+   .pesum{position:sticky;top:0;z-index:5;background:#fff;border:2px solid #2D3B66;border-radius:14px;padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;margin:12px 0}
+   .pesum b{font-family:Jua,'Noto Sans CJK KR';font-size:18px;color:#2D3B66}</style>
+   <div class="wrap"><div class="frame"><div class="panel">
    <button class="btn w sm" onclick="go('admin');viewAdmin()">← 목록</button>
-   <div class="eb" style="margin-top:14px">${x.grade} · 종이 시험 입력</div><div class="ttl J">틀린 문항만 눌러 주세요</div><div class="ul"></div>
+   <div class="eb" style="margin-top:14px">${x.grade} · 종이 시험 2단계 입력</div><div class="ttl J">실전 → 힌트 순서로 채점 입력</div><div class="ul"></div>
+   <div class="callout" style="font-size:13px;line-height:1.75"><b>1차</b> 실전형(힌트 없음)을 먼저 풀고, <b>2차</b>로 못 푼 문항만 힌트형에서 다시 풉니다.<br>
+    <b style="color:#2D3B66">○ 실전</b> 1차에서 맞힘 · <b style="color:#C26A1F">△ 힌트</b> 1차에서 못 풀고 힌트 보고 맞힘(힌트 없는 문항은 2차 재도전 정답) · <b style="color:#F06400">✕ 오답</b> 힌트를 보고도 틀림<br>
+    처음엔 모두 ○ 실전으로 되어 있으니, △ · ✕ 문항만 눌러 주세요.</div>
    ${SRV.apps.length?`<label class="f J">진단평가 신청자에서 고르기</label><select class="t" id="papp" onchange="pickApp(this.value)"><option value="">직접 입력</option>${SRV.apps.map(a=>`<option value="${a.id}">${esc(a.slot||"")} · ${esc(a.studentName)} · ${esc(a.school||"")}</option>`).join("")}</select>`:""}
    <div class="g2"><div><label class="f J">이름</label><input class="t" id="pnm"></div><div><label class="f J">학교 · 학년</label><input class="t" id="psc"></div></div>
-   ${(x.ordered?[-1]:[2,1,0]).map(t=>`<div class="bar-h J">${t<0?x.title+" · "+NQ(x)+"문항":TIER[t].name}</div><div class="pgrid">${x.q.filter(q=>t<0||q.tier==t).map(q=>`<div class="pcell"><div class="n J">${q.n}</div><div class="muted" style="font-size:11px">${x.ordered?x.units[q.unit]:q.sub}</div><button id="pb${q.n}" class="tg okb" onclick="tg(${q.n})">○ 정답</button>
-     <select id="pw${q.n}" class="hide" onchange="S.pe.why[${q.n}]=this.value"><option value="">원인</option>${Object.keys(WHY).map(k=>`<option value="${k}">${k} · ${WHY[k][0]}</option>`).join("")}</select>
-     ${q.hints?`<label><input type="checkbox" onchange="S.pe.h[${q.n}]=this.checked?1:0"> 힌트 사용</label>`:""}</div>`).join("")}</div>`).join("")}
+   <div class="pesum" id="pesum"></div>
+   ${(x.ordered?[-1]:[2,1,0]).map(t=>`<div class="bar-h J">${t<0?x.title+" · "+NQ(x)+"문항":TIER[t].name}</div><div class="pgrid">${x.q.filter(q=>t<0||q.tier==t).map(cell).join("")}</div>`).join("")}
    <label class="f J" style="margin-top:16px">담당 선생님 한마디 (선택)</label><textarea class="t" id="pmm" rows="2"></textarea>
-   <div style="margin-top:18px"><button class="btn" onclick="savePaper()">저장하고 보고서 보기</button></div></div></div></div>`}
-function pickApp(id){const a=SRV.apps.find(z=>z.id==id);S.pe.appId=a?a.id:"";S.pe.phone=a?a.parentPhone:"";if(a){$("#pnm").value=a.studentName||"";$("#psc").value=a.school||""}}
-function tg(n){S.pe.ok[n]=!S.pe.ok[n];const b=$("#pb"+n);b.className="tg "+(S.pe.ok[n]?"okb":"nob");b.textContent=S.pe.ok[n]?"○ 정답":"× 오답";$("#pw"+n).classList.toggle("hide",S.pe.ok[n])}
+   <div style="margin-top:18px"><button class="btn" onclick="savePaper()">저장하고 보고서 보기</button></div></div></div></div>`;
+  x.q.forEach(q=>pst(q.n,"R",1));peSum()}
+function pst(n,s,quiet){S.pe.st[n]=s;const c=$("#pc"+n);c.dataset.st=s;$("#pw"+n).classList.toggle("hide",s!="X");const w=$("#hw"+n);if(w)w.classList.toggle("hide",s=="R");if(!quiet)peSum()}
+function phc(n,v){S.pe.hc[n]=v;document.querySelectorAll(`#hw${n} .hcb`).forEach((b,i)=>b.classList.toggle("on",i+1==v))}
+function peSum(){const x=E[S.pe.ex],P=100/x.q.length,v=Object.values(S.pe.st),c=k=>v.filter(z=>z==k).length;
+  $("#pesum").innerHTML=`<span>○ 실전 <b>${c("R")}</b></span><span>△ 힌트 <b style="color:#C26A1F">${c("H")}</b></span><span>✕ 오답 <b style="color:#F06400">${c("X")}</b></span><span style="margin-left:auto">실전 점수 <b>${Math.round(c("R")*P)}</b> → 최종 <b>${Math.round((c("R")+c("H"))*P)}</b>점</span>`}
+function tg(n){}
 async function savePaper(){const nm=$("#pnm").value.trim();if(!nm){toast("이름을 입력해 주세요");return}const x=E[S.pe.ex];
-  const r={id:Date.now().toString(36),exam:S.pe.ex,name:nm,school:$("#psc").value.trim(),mode:"종이 시험",date:new Date().toISOString(),sec:0,memo:$("#pmm").value.trim(),appId:S.pe.appId||"",parentPhone:S.pe.phone||"",
-    items:x.q.map(q=>({n:q.n,a:"",ok:!!S.pe.ok[q.n],h:S.pe.h[q.n]||0,why:S.pe.ok[q.n]?"":(S.pe.why[q.n]||"")}))};
+  const r={id:Date.now().toString(36),exam:S.pe.ex,name:nm,school:$("#psc").value.trim(),mode:"종이 · 실전→힌트",date:new Date().toISOString(),sec:0,memo:$("#pmm").value.trim(),appId:S.pe.appId||"",parentPhone:S.pe.phone||"",
+    items:x.q.map(q=>{const s=S.pe.st[q.n],nh=q.hints?q.hints.length:0;return{n:q.n,a:"",ok:s!="X",h:s=="R"?0:(nh?Math.min(nh,S.pe.hc[q.n]||1):0),p2:s=="R"?0:1,why:s=="X"?(S.pe.why[q.n]||""):""}})};
   try{await upsert(r);viewReport(r,{admin:true});toast("저장했습니다")}catch(e){toast(e.message)}}
+function pickApp(id){const a=SRV.apps.find(z=>z.id==id);S.pe.appId=a?a.id:"";S.pe.phone=a?a.parentPhone:"";if(a){$("#pnm").value=a.studentName||"";$("#psc").value=a.school||""}}
 
 /* ---------- paper (A4) ---------- */
 function viewPaper(ex,nh,o){
