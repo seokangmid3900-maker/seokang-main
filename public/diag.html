@@ -629,6 +629,7 @@ function route(){
   if(h==="admin")return viewAdmin();
   if(h.startsWith("paper-")&&ex)return viewPaper(ex);
   if(h.startsWith("paperN-")&&ex)return viewPaper(ex,true);
+  if(/^multi[HNK]-/.test(h))return viewMulti(h.split("-").slice(1).join("-").split("."),h[5]);
   if(h.startsWith("key-")&&ex)return viewKey(ex);
   if(h==="sample")return viewReport(sampleResult(),{sample:true});
   if(h==="sample-p62")return viewReport(sample62(),{sample:true});
@@ -952,7 +953,10 @@ function viewAdmin(){
    <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="eb">TEACHER</div><div class="ttl J">진단평가 관리</div><div class="ul"></div></div>${SRV.on?`<div class="row"><a class="btn sm w" href="/admin.html" style="text-decoration:none">신청 관리</a><a class="btn sm w" href="/grade.html" style="text-decoration:none">진단평가 분석실</a><button class="btn sm" onclick="welcome()">신입 안내 문자</button><button class="btn sm n" onclick="refresh()">새로고침</button></div>`:`<button class="btn sm" onclick="welcome()">신입 안내 문자</button>`}</div>
    <div class="g2">
     <div class="card"><b class="J" style="color:#2D3B66;font-size:16px">종이 시험지</b><p class="muted" style="margin:4px 0 10px">A4 문제지 2종(힌트형: 힌트 카드 포함 · 실전형: 힌트 없음)과 정답·풀이</p>
-     <div class="row">${ORDER.map(id=>`<button class="btn sm n" onclick="go('paper-${id}')">${E[id].short||E[id].grade} 힌트형</button><button class="btn sm w" onclick="go('paperN-${id}')">실전형</button><button class="btn sm w" onclick="go('key-${id}')">정답</button>`).join("")}</div></div>
+     <div class="row">${ORDER.map(id=>`<button class="btn sm n" onclick="go('paper-${id}')">${E[id].short||E[id].grade} 힌트형</button><button class="btn sm w" onclick="go('paperN-${id}')">실전형</button><button class="btn sm w" onclick="go('key-${id}')">정답</button>`).join("")}</div>
+     <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #D5DBE8"><b class="J" style="color:#2D3B66">여러 시험 묶어 한 번에</b> <span class="muted">2개 이상 고르면 PART 1·2…로 이어서 나옵니다</span>
+      <div class="row" style="gap:6px 12px;flex-wrap:wrap;margin:8px 0">${ORDER.map(id=>`<label style="font-size:13.5px"><input type="checkbox" data-mx value="${id}"> ${E[id].short||E[id].title}</label>`).join("")}</div>
+      <div class="row" style="gap:6px"><button class="btn sm n" onclick="multiGo('H')">묶어서 힌트형</button><button class="btn sm w" onclick="multiGo('N')">묶어서 실전형</button><button class="btn sm w" onclick="multiGo('K')">묶어서 정답</button></div></div></div>
     <div class="card"><b class="J" style="color:#2D3B66;font-size:16px">종이 시험 채점 입력</b><p class="muted" style="margin:4px 0 10px">틀린 문항 · 힌트 사용 · 오답 원인만 체크</p>
      <div class="row">${ORDER.map(id=>`<button class="btn sm" onclick="paperEntry('${id}')">${E[id].short||E[id].grade} 입력</button>`).join("")}<button class="btn sm w" onclick="go('sample-p62')">6-2 샘플</button><button class="btn sm w" onclick="go('sample')">1-1 샘플</button></div></div>
    </div>
@@ -994,24 +998,33 @@ async function savePaper(){const nm=$("#pnm").value.trim();if(!nm){toast("이름
   try{await upsert(r);viewReport(r,{admin:true});toast("저장했습니다")}catch(e){toast(e.message)}}
 
 /* ---------- paper (A4) ---------- */
-function viewPaper(ex,nh){
-  const x=E[ex];document.body.classList.add("printmode");
-  const head=()=>`<div class="sh-top"><div><div class="s">SEOKANG MATH · ${x.grade} DIAGNOSTIC TEST</div><div class="t J">${x.title}${nh?" · 실전형":""}</div></div><div class="s" style="text-align:right">${x.book} · ${NQ(x)}문항 · ${x.time||50}분<br>${BRAND}</div></div>`;
+function viewPaper(ex,nh,o){
+  o=o||{};const x=E[ex];document.body.classList.add("printmode");
+  const head=()=>`<div class="sh-top"><div><div class="s">SEOKANG MATH · ${x.grade} DIAGNOSTIC TEST</div><div class="t J">${o.part?`<span style="color:var(--o)">PART ${o.part}</span> · `:""}${x.title}${nh?" · 실전형":""}</div></div><div class="s" style="text-align:right">${x.book} · ${NQ(x)}문항 · ${x.time||50}분<br>${BRAND}</div></div>`;
   const foot=(p,t)=>`<div class="sh-foot"><span>${BRAND} · ${x.title}</span><span>${p} / ${t}</span></div>`;
   const numIn=q=>q.img&&ex!="p62";const qh=q=>`<div class="pq">${numIn(q)?"":`<div class="pn J">${q.n}</div>`}<div style="flex:1"><div class="meta">${nh?"":q.hints?`<span class="hb">힌트 ${q.hints.length}개</span>`:`<span class="hb s">혼자 풀기</span>`}<span>${x.subs[q.sub][0]}</span><span class="lv">${"●".repeat(q.lv)}${"○".repeat(5-q.lv)}</span></div>${q.img?`<img src="${QIMG(q)}" style="width:100%;display:block;margin:2px 0">`:`<div class="pt">${m(q.text)}</div><div class="space"></div>`}${!nh&&q.hints?`<div class="ih">${q.hints.map((t,i)=>`<div><b>힌트 ${i+1}</b> ${mh(t)}</div>`).join("")}</div>`:""}<div class="pa">답 <span></span> ${q.unit_ans||""}</div></div></div>`;
   const pages=x.pages||(x.ordered?[[1,2,3,4],[5,6,7,8,9],[10,11,12,13,14,15],[16,17,18,19,20]]:[[1,2,3,4,5,6,7,8],[9,10,11,12,13,14,15,16],[17,18,19,20,21],[22,23,24,25]]).map(pg=>pg.filter(n=>n<=NQ(x))).filter(pg=>pg.length);
   const pages2=nh?pages:(()=>{const a=pages.flat(),o=[];for(let k=0;k<a.length;k+=4)o.push(a.slice(k,k+4));return o})(),label=n=>nh||x.ordered?"":n==1?TIER[2].name:n==9?TIER[1].name:n==17?TIER[0].name:"",T=pages2.length;
   let h=`<div class="noprint wrap" style="padding:14px 16px"><div class="row"><button class="btn w sm" onclick="go('admin')">← 선생님 화면</button><button class="btn sm" onclick="doPrint()">인쇄</button><span class="muted">A4 · 여백 없음</span></div></div>`;
-  pages2.forEach((p,i)=>{h+=`<div class="sheet fill">${head()}${i==0?`<div class="sh-info">이름 <span></span> 학교·학년 <span></span> 날짜 <span></span></div><div class="sh-guide">${nh?`힌트 없는 실전형 시험지입니다. 모든 문항을 혼자 힘으로 풀고, 풀이 과정을 문항 옆 빈칸에 남겨 주세요.`:`힌트는 <b>각 문제 아래</b>에 있습니다. 먼저 혼자 풀어 보고, 막힐 때 <b>힌트 1부터 차례로</b> 보세요.`}</div>`:""}${(()=>{const L=p.map(label).find(Boolean);return L?`<div class="sh-sec J">${L}</div>`:""})()}<div class="cols2" style="grid-template-rows:repeat(${Math.ceil(p.length/2)},minmax(min-content,1fr))">${p.map(n=>qh(x.q[n-1])).join("")}</div>${foot(i+1,T)}</div>`});
-  $("#app").innerHTML=h}
-function viewKey(ex){
+  if(o.ret)h="";
+  pages2.forEach((p,i)=>{h+=`<div class="sheet fill">${head()}${i==0&&o.intro?o.intro:""}${i==0&&!o.noinfo?`<div class="sh-info">이름 <span></span> 학교·학년 <span></span> 날짜 <span></span></div><div class="sh-guide">${nh?`힌트 없는 실전형 시험지입니다. 모든 문항을 혼자 힘으로 풀고, 풀이 과정을 문항 옆 빈칸에 남겨 주세요.`:`힌트는 <b>각 문제 아래</b>에 있습니다. 먼저 혼자 풀어 보고, 막힐 때 <b>힌트 1부터 차례로</b> 보세요.`}</div>`:""}${(()=>{const L=p.map(label).find(Boolean);return L?`<div class="sh-sec J">${L}</div>`:""})()}<div class="cols2" style="grid-template-rows:repeat(${Math.ceil(p.length/2)},minmax(min-content,1fr))">${p.map(n=>qh(x.q[n-1])).join("")}</div>${foot(i+1,T)}</div>`});
+  if(o.ret)return h;$("#app").innerHTML=h}
+function viewKey(ex,o){o=o||{};
   const x=E[ex];document.body.classList.add("printmode");
   const tb=(a,b)=>`<table class="ktable"><tr><th>번호</th><th>소단원 · 유형</th><th>난이도</th><th>단계</th><th>정답</th><th>풀이</th></tr>${x.q.slice(a,b).map(q=>`<tr><td><b>${q.n}</b></td><td>${x.ordered?esc(x.subs[q.sub][0]):q.sub}<br>${esc(q.topic)}</td><td>${LV(q.lv)}</td><td>${TIER[q.tier].short}</td><td style="white-space:nowrap"><b>${ansText(q)}</b></td><td>${m(q.sol)}</td></tr>`).join("")}</table>`;
   const top=`<div class="sh-top"><div><div class="s">SEOKANG MATH · ${x.grade} DIAGNOSTIC TEST · 교사용</div><div class="t J">${x.title} 정답과 풀이</div></div><div class="s" style="text-align:right">문항당 ${PTS(x)}점 · 100점 만점<br>${BRAND}</div></div>`;
   const g=`<div class="sh-guide" style="margin-top:8px"><b>반 추천 기준</b> — 2-1 힌풀반: 중1-2·중2 범위 시험 70점 이상(힌풀 기준 충족) · 1-1 힌풀반: 56점 이상 + 힌트 1개 문항 ${Math.ceil(TN(x,1)*.6)}/${TN(x,1)} 이상 · 그 외 1-1 함풀반<br><b>단원 구성</b> — ${Object.entries(x.units).map(([k,v])=>`${k} ${v} ${x.q.filter(q=>q.unit==k).length}문항`).join(" · ")} · <b>난이도</b> 하 ${x.q.filter(q=>q.lv<=2).length} · 중 ${x.q.filter(q=>q.lv==3).length} · 상 ${x.q.filter(q=>q.lv>=4).length}</div>`;
-  $("#app").innerHTML=`<div class="noprint wrap" style="padding:14px 16px"><div class="row"><button class="btn w sm" onclick="go('admin')">← 선생님 화면</button><button class="btn sm" onclick="doPrint()">인쇄</button></div></div>
-  <div class="sheet">${top}${g}${tb(0,Math.ceil(NQ(x)/2)+1)}<div class="sh-foot"><span>${BRAND} · 교사용</span><span>1 / 2</span></div></div>
-  <div class="sheet">${top}${tb(Math.ceil(NQ(x)/2)+1,NQ(x))}<div class="sh-foot"><span>${BRAND} · 교사용</span><span>2 / 2</span></div></div>`}
+  const kh=`<div class="sheet">${top}${g}${tb(0,Math.ceil(NQ(x)/2)+1)}<div class="sh-foot"><span>${BRAND} · 교사용</span><span>1 / 2</span></div></div>
+  <div class="sheet">${top}${tb(Math.ceil(NQ(x)/2)+1,NQ(x))}<div class="sh-foot"><span>${BRAND} · 교사용</span><span>2 / 2</span></div></div>`;if(o.ret)return kh;$("#app").innerHTML=`<div class="noprint wrap" style="padding:14px 16px"><div class="row"><button class="btn w sm" onclick="go('admin')">← 선생님 화면</button><button class="btn sm" onclick="doPrint()">인쇄</button></div></div>`+kh}
+/* 여러 진단지 묶어 한 번에 */
+function viewMulti(ids,mode){
+  ids=ids.filter(i=>E[i]);if(!ids.length)return go("admin");document.body.classList.add("printmode");
+  const nh=mode=="N",tq=ids.reduce((a,i)=>a+NQ(E[i]),0),tt=ids.reduce((a,i)=>a+(E[i].time||50),0);
+  const intro=`<div class="sh-guide" style="background:#EEF2FA"><b>종합 진단평가 구성</b> — ${ids.map((i,k)=>`PART ${k+1} ${E[i].short||E[i].title} (${NQ(E[i])}문항)`).join(" · ")} · <b>총 ${tq}문항 · 권장 ${tt}분</b></div>`;
+  let h=`<div class="noprint wrap" style="padding:14px 16px"><div class="row"><button class="btn w sm" onclick="go('admin')">← 선생님 화면</button><button class="btn sm" onclick="doPrint()">인쇄</button><span class="muted">${mode=="K"?"정답·풀이":nh?"실전형":"힌트형"} · ${ids.length}종 · 총 ${tq}문항</span></div></div>`;
+  ids.forEach((id,k)=>{h+=mode=="K"?viewKey(id,{ret:true}):viewPaper(id,nh,{ret:true,part:k+1,intro:k==0?intro:"",noinfo:k>0})});
+  $("#app").innerHTML=h}
+function multiGo(mode){const ids=[...document.querySelectorAll("[data-mx]:checked")].map(c=>c.value);if(ids.length<2){toast("시험을 2개 이상 고르세요");return}go("multi"+mode+"-"+ids.join("."))}
 route();
 </script>
 </body>
