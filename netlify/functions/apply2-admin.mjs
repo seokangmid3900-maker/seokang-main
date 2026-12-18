@@ -16,7 +16,7 @@ export default async (req) => {
     if (!app) return json({ ok: false, message: "신청 내역을 찾을 수 없습니다." }, 404);
     if (d.action === "delete") {
       await st.delete(key);
-      await st.delete(`apply2-dup/${String(app.parentPhone).replace(/\D/g, "")}-${app.studentName}-${app.kind}`);
+      await st.delete(`apply2-dup/${String(app.parentPhone).replace(/\D/g, "")}-${app.studentName}-${app.kind}${app.want ? "-" + app.want : ""}`);
     } else {
       if (d.action === "smslog") { app.sms = [...(app.sms || []), { at: new Date().toISOString(), text: clean(d.text, 1000), via: "phone" }]; if (app.status === "접수") app.status = "연락 완료"; }
       if (STATUSES2.includes(d.status)) app.status = d.status;

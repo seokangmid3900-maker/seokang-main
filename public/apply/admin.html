@@ -36,7 +36,7 @@ button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:poin
 </style>
 </head>
 <body>
-<header><h1>송파캠퍼스 초·중등 진단평가 · 상담 신청 관리</h1><small>신청 페이지: /apply</small></header>
+<header><h1>송파캠퍼스 초·중등 진단평가 · 상담 신청 관리</h1><small>신청 페이지: /apply · 과제 올클리어: /allclear</small></header>
 <main>
  <div class="login" id="login">
   <h2 style="margin-top:0">관리자 로그인</h2>
@@ -48,7 +48,7 @@ button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:poin
   <div class="stats" id="stats"></div>
   <div class="bar">
    <select id="fLevel"><option value="">전체 과정</option><option>초등</option><option>중등</option></select>
-   <select id="fKind"><option value="">전체 종류</option><option>진단평가</option><option>상담 문의</option></select>
+   <select id="fKind"><option value="">전체 종류</option><option>진단평가</option><option>상담 문의</option><option>과제 올클리어</option></select>
    <select id="fStatus"><option value="">전체 상태</option></select>
    <button class="ghost" id="reload">새로고침</button>
    <button class="ghost" id="csv">엑셀(CSV) 받기</button>
@@ -72,14 +72,14 @@ function fmt(t){var d=new Date(t);return (d.getMonth()+1)+"/"+d.getDate()+" "+St
 function render(){
  var L=document.getElementById("fLevel").value,K=document.getElementById("fKind").value,S=document.getElementById("fStatus").value;
  var c=function(f){return apps.filter(f).length};
- document.getElementById("stats").innerHTML=[["전체",c(function(){return true})],["초등",c(function(a){return a.level==="초등"})],["중등",c(function(a){return a.level==="중등"})],["진단평가",c(function(a){return a.kind==="진단평가"})],["새 접수",c(function(a){return a.status==="접수"})]].map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join("");
+ document.getElementById("stats").innerHTML=[["전체",c(function(){return true})],["초등",c(function(a){return a.level==="초등"})],["중등",c(function(a){return a.level==="중등"})],["진단평가",c(function(a){return a.kind==="진단평가"})],["올클리어",c(function(a){return a.kind==="과제 올클리어"})],["새 접수",c(function(a){return a.status==="접수"})]].map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join("");
  var rows=apps.filter(function(a){return (!L||a.level===L)&&(!K||a.kind===K)&&(!S||a.status===S)});
  var list=document.getElementById("list");
  if(!rows.length){list.innerHTML='<div class="empty">신청 내역이 없습니다.</div>';return}
  list.innerHTML=rows.map(function(a){
   var opts=statuses.map(function(s){return "<option"+(s===a.status?" selected":"")+">"+esc(s)+"</option>"}).join("");
-  return '<div class="card lv-'+esc(a.level)+'" data-id="'+esc(a.id)+'"><div class="h"><div><span class="name">'+esc(a.studentName)+'</span> <span class="tag'+(a.level==="초등"?" o":"")+'">'+esc(a.level)+' · '+esc(a.grade)+'</span><span class="tag">'+esc(a.kind)+'</span></div><small style="color:var(--g)">'+fmt(a.createdAt)+' 접수</small></div>'+
-  '<div class="meta"><b>학교</b> '+esc(a.school||"-")+' · <b>학부모</b> '+esc(a.parentName||"-")+' <a href="tel:'+esc(a.parentPhone)+'">'+esc(a.parentPhone)+'</a><br><b>희망</b> '+esc(a.method||"-")+' · '+esc((a.days||[]).join(", ")||"-")+' · '+esc(a.time||"-")+(a.study?'<br><b>현재 공부</b> '+esc(a.study):'')+(a.memo?'<br><b>궁금한 점</b> '+esc(a.memo):'')+'<br><b>경로</b> '+esc(a.source||"-")+(a.adConsent?' · 소식 문자 동의':'')+((a.sms||[]).length?'<br><b>보낸 문자</b> '+a.sms.length+'건 (마지막 '+fmt(a.sms[a.sms.length-1].at)+')':'')+'</div>'+
+  return '<div class="card lv-'+esc(a.level)+'" data-id="'+esc(a.id)+'"><div class="h"><div><span class="name">'+esc(a.studentName)+'</span> <span class="tag'+(a.level==="초등"?" o":"")+'">'+esc(a.level)+' · '+esc(a.grade)+'</span><span class="tag">'+esc(a.kind)+(a.want?' · '+esc(a.want):'')+'</span></div><small style="color:var(--g)">'+fmt(a.createdAt)+' 접수</small></div>'+
+  '<div class="meta"><b>학교</b> '+esc(a.school||"-")+' · <b>학부모</b> '+esc(a.parentName||"-")+' <a href="tel:'+esc(a.parentPhone)+'">'+esc(a.parentPhone)+'</a><br>'+(a.want?'<b>올클리어</b> '+esc([a.member,a.klass,a.part,a.slot].filter(Boolean).join(" · ")):'<b>희망</b> '+esc(a.method||"-")+' · '+esc((a.days||[]).join(", ")||"-")+' · '+esc(a.time||"-"))+(a.study?'<br><b>현재 공부</b> '+esc(a.study):'')+(a.memo?'<br><b>궁금한 점</b> '+esc(a.memo):'')+'<br><b>경로</b> '+esc(a.source||"-")+(a.adConsent?' · 소식 문자 동의':'')+((a.sms||[]).length?'<br><b>보낸 문자</b> '+a.sms.length+'건 (마지막 '+fmt(a.sms[a.sms.length-1].at)+')':'')+'</div>'+
   '<div class="acts"><select class="st">'+opts+'</select><a class="ghost" style="text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:800;background:var(--l);color:var(--n)" href="tel:'+esc(a.parentPhone)+'">전화</a><button class="ghost sms">문자 보내기</button><button class="danger del">삭제</button></div>'+
   '<div class="memo"><textarea class="mm" placeholder="관리 메모">'+esc(a.adminMemo||"")+'</textarea><button class="pri sv">저장</button></div></div>';
  }).join("");
@@ -97,8 +97,8 @@ document.getElementById("list").addEventListener("click",async function(e){
 });
 document.getElementById("list").addEventListener("change",function(e){if(e.target.classList.contains("st")){var id=e.target.closest(".card").dataset.id;load({action:"update",id:id,status:e.target.value});}});
 document.getElementById("csv").onclick=function(){
- var head=["접수일시","과정","학년","종류","학생","학교","학부모","연락처","상담방법","요일","시간","현재공부","궁금한점","경로","소식동의","상태","메모"];
- var rows=apps.map(function(a){return [a.createdAt,a.level,a.grade,a.kind,a.studentName,a.school,a.parentName,a.parentPhone,a.method,(a.days||[]).join(" "),a.time,a.study,a.memo,a.source,a.adConsent?"Y":"",a.status,a.adminMemo]});
+ var head=["접수일시","과정","학년","종류","학생","학교","학부모","연락처","상담방법","요일","시간","현재공부","궁금한점","경로","소식동의","상태","메모","올클 신청","재원","반","부","올클 시간"];
+ var rows=apps.map(function(a){return [a.createdAt,a.level,a.grade,a.kind,a.studentName,a.school,a.parentName,a.parentPhone,a.method,(a.days||[]).join(" "),a.time,a.study,a.memo,a.source,a.adConsent?"Y":"",a.status,a.adminMemo,a.want,a.member,a.klass,a.part,a.slot]});
  var csv="﻿"+[head].concat(rows).map(function(r){return r.map(function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
  var b=new Blob([csv],{type:"text/csv"});var l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="송파캠퍼스_초중등_신청.csv";l.click();
 };
