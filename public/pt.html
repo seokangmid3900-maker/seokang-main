@@ -247,7 +247,7 @@ var SYS={
    cls:"학생이 먼저 풀고, 선생님은 순회하며 막힌 곳만 힌트로 이끕니다.",
    tip:"중1 범위가 안정적이라 2-1을 바로 시작합니다. 힌트를 줄여 가며 혼풀로 완성합니다."}],
  road:{BB:["중1-1","중1-2","중2-1","중2-2","중3-1","중3-2","공수1"],BA:["중1-2","중2-1","중2-2","중3-1","중3-2","공수1","공수1+공수2"],AA:["중2-1","중2-2","중3-1","중3-2","공수1","공수1+공수2","공수2"]},
- start:{"e62-a":["중1-1","초6-2 범위 응시 → 중1-1 개념부터 차근차근"],"m11-pre":["중1-1","중1-1 앞부분 응시 → 중1-1 전 과정 완성"],"m11-all":["중1-1","중1-1 전범위 응시 → 중1-1 완성"],"m1-all":["중1-1","중1 전범위 응시 → 중1-1을 다시 다져 완성"],"m12-geo":["중1-1","중1-2 응시 → 중1-1을 다시 다져 완성"],"m21-ineq":["중1-1","중2-1 응시 → 중1-1 기초부터 다시 완성"],"m21-all":["중1-1","중2-1 응시 → 중1-1 기초부터 다시 완성"],"m22-all":["중1-1","중2-2 응시 → 중1-1 기초부터 다시 완성"],"dm11":["중1-1","중1-1 온라인 진단평가 → 중1-1 완성"],"dm21":["중1-1","중2-1 온라인 진단평가 → 중1-1 기초부터 다시 완성"],"dm22":["중1-1","중2 전과정 진단평가 → 중1-1 기초부터 다시 완성"]}
+ start:{"e62-a":["중1-1","초6-2 범위 응시 → 중1-1 개념부터 차근차근"],"m11-pre":["중1-1","중1-1 앞부분 응시 → 중1-1 전 과정 완성"],"m11-all":["중1-1","중1-1 전범위 응시 → 중1-1 완성"],"m1-all":["중1-1","중1 전범위 응시 → 중1-1을 다시 다져 완성"],"m12-geo":["중1-1","중1-2 응시 → 중1-1을 다시 다져 완성"],"m21-ineq":["중1-1","중2-1 응시 → 중1-1 기초부터 다시 완성"],"m21-all":["중1-1","중2-1 응시 → 중1-1 기초부터 다시 완성"],"m22-all":["중1-1","중2-2 응시 → 중1-1 기초부터 다시 완성"],"dm11":["중1-1","중1-1 온라인 진단평가 → 중1-1 완성"],"dm21":["중1-1","중2-1 온라인 진단평가 → 중1-1 기초부터 다시 완성"],"dm22":["중3-1","중2 전과정 진단평가 → 중3-1 시즌 출발"]}
 };
 function stOf(id,ci){return ci==2?["중2-1","중1 과정 응시 결과가 안정적 → 중2-1부터 시작"]:(SYS.start[id]||["",""])}
 var $=function(s){return document.querySelector(s)};
@@ -304,7 +304,10 @@ function plan(A){
 }
 
 /* ---------- 분석지 ---------- */
-function reportHTML(r,admin,ov){
+var Y3=["dm22"];
+function gshift(exam,h){return Y3.indexOf(exam)>=0?h.replace(/(^|[^중0-9])[12]-1 (함풀|힌풀)/g,"$13-1 $2").replace(/[12]B(B|A)\b/g,"3B$1").replace(/2A(A)\b/g,"3A$1"):h}
+function reportHTML(r,admin,ov){return gshift(r.exam,reportHTML0(r,admin,ov))}
+function reportHTML0(r,admin,ov){
   var A=analyze(r);if(ov!=null&&COURSES[ov]){A.ci=+ov;A.next=0}var t=A.t,C=2*Math.PI*62;
   var ds=(r.date||"").replace(/-/g,". ");
   var head=function(pg,h){return '<div class="kick">SEOKANG MATH · DIAGNOSTIC REPORT</div><h1>'+h+'</h1><span class="pg">'+pg+'</span>'};
@@ -495,7 +498,7 @@ function a4HTML(r){
     '<div>'+band(9,hasH?"힌트 분석 의견":"분석 의견")+'<div style="background:#FFF4EA;border:1.5px solid #FFC08A;border-radius:12px;padding:9px 11px;font-size:11.5px;line-height:1.7">'+cm+'</div>'+
      '<div style="background:#F3F5FA;border-radius:12px;padding:9px 11px;font-size:11.5px;line-height:1.7;margin-top:8px"><b style="color:#2D3B66">선생님 의견</b><br>'+(r.comment?esc(r.comment):autoComment(r))+'</div></div></div>'+
    foot+'</section>';
-  return p1+p2+a4P3(r,A,st,head,band,foot)}
+  return gshift(r.exam,p1+p2+a4P3(r,A,st,head,band,foot))}
 function a4View(i,ed){var r=ed?S.ed:S.list[i];if(!r)return;bar('<button class="btn s w" onclick="'+(ed?'preview()':'show('+i+')')+'">← 분석지</button> <button class="btn s o" onclick="print()">A4 인쇄 · PDF</button>');document.documentElement.classList.add('a4');$("#app").innerHTML='<div class="a4wrap">'+a4HTML(r)+'</div>';scrollTo(0,0)}
 /* ---------- 화면 ---------- */
 function bar(h){$("#barBtns").innerHTML=h||""}
