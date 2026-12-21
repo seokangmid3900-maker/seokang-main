@@ -8,7 +8,7 @@ import crypto from "node:crypto";
 import { DEFAULT_ADMIN_PASSWORD } from "../lib/config.mjs";
 import { store, json, clean } from "../lib/db.mjs";
 
-const EXAMS = { p62: 20, m11: 25, m21: 25, x11p: 20, x11a: 20, x12g: 20, x21i: 20, x21a: 20, x22a: 20 };
+const EXAMS = { p62: 20, m11: 25, m21: 25, m22: 25, x11p: 20, x11a: 20, x12g: 20, x21i: 20, x21a: 20, x22a: 20 };
 const WHY = ["", "구", "조", "개", "식", "계"];
 
 function sanitize(r, admin) {
