@@ -240,7 +240,7 @@ sup{font-size:.7em;line-height:0}
   .page:last-of-type,.sheet:last-child{page-break-after:auto}
 }
 body.printmode header.top{display:none}
-</style>
+.bogi{position:relative;border:1.4px solid #3A4466;border-radius:6px;padding:14px 14px 8px;margin:10px 4px 4px}.bogi .bt{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font-size:.85em;font-weight:700;color:#3A4466}.bogi .bg{display:grid;gap:6px 18px}</style>
 </head>
 <body>
 <header class="top noprint"><div class="wrap">
@@ -560,6 +560,12 @@ window.IMGS["x22a"]={"1": "/qimg/x22a/1.png", "2": "/qimg/x22a/2.png", "3": "/qi
 const BRAND=window.BRAND||"서강수학원 중등관";
 const E=window.EXAMS, PIN="3900", ORDER=["p62","x11p","x11a","x12g","x21i","x21a","x22a","m11","m21"];
 const NQ=x=>x.q.length, PTS=x=>100/x.q.length, NH=x=>x.q.filter(q=>q.hints).length, TN=(x,t)=>x.q.filter(q=>q.tier==t).length;
+/* 보기 ㄱ,ㄴ,ㄷ… 를 네모 박스로 */
+function qtx(t){t=String(t||"");const i=t.search(/보기\s*ㄱ[.．]/);if(i<0)return m(t);
+  const head=t.slice(0,i),rest=t.slice(i).replace(/^보기\s*/,"");
+  const parts=rest.split(/(?=[ㄱㄴㄷㄹㅁㅂㅅ][.．]\s)/).map(x=>x.trim()).filter(Boolean);
+  const long=parts.some(x=>x.length>22);
+  return m(head)+`<div class="bogi"><span class="bt">보기</span><div class="bg" style="grid-template-columns:${long?"1fr":"1fr 1fr"}">${parts.map(x=>`<div>${m(x)}</div>`).join("")}</div></div>`}
 const QIMG=q=>(window.IMGS&&window.IMGS[q.ex]&&window.IMGS[q.ex][q.n])||"";
 Object.values(window.EXAMS).forEach(x=>x.q.forEach(q=>q.ex=x.id));
 const TIER={2:{name:"STEP 1 · 힌트 2개",short:"힌트 2개",desc:"힌트를 두 단계로 볼 수 있습니다. 막힐 때만 여세요."},
@@ -673,7 +679,7 @@ function qCard(x,q){
   const tierChip=q.tier==2?"힌트 2개":q.tier==1?"힌트 1개":"혼자 풀기";
   const ch=x.ordered&&q.type=="choice";
   return `<div class="q ${S.ans[q.n]?'done':''}" id="q${q.n}"><div class="head"><span class="num J">${q.n}</span><span class="chip">${q.unit} ${x.units[q.unit]}</span><span class="chip">${x.subs[q.sub][0]}</span>${x.ordered?`<span class="chip" style="background:${q.tier?'#FFF1E3':'#2D3B66'};color:${q.tier?'#F06400':'#fff'}">${tierChip}</span>`:""}<span class="dots">${"●".repeat(q.lv)}${"○".repeat(5-q.lv)}</span></div>
-   ${q.img?`<img src="${QIMG(q)}" alt="${q.n}번 문제" style="width:100%;max-width:560px;display:block;margin:4px auto">`:`<div class="qt">${m(q.text)}</div>`}
+   ${q.img?`<img src="${QIMG(q)}" alt="${q.n}번 문제" style="width:100%;max-width:560px;display:block;margin:4px auto">`:`<div class="qt">${qtx(q.text)}</div>`}
    ${q.hints?`<div class="hintbox" id="hb${q.n}">${hintHtml(q)}</div>`:`<div class="solo">혼자 풀기 문항 — 힌트가 없습니다.</div>`}
    <div class="ans"><input class="t" id="a${q.n}" autocomplete="off" placeholder="${q.type=='choice'?(q.opts?(q.ans.length>1?'예: ①, ③ (정답 '+q.ans.length+'개)':'예: ③'):x.ordered?'예: ㉠':'예: ㄱ, ㄷ'):q.type=='expr'?'예: 3x+2 (지수는 x^2)':'답 입력'}" value="${esc(S.ans[q.n]||'')}" oninput="S.ans[${q.n}]=this.value;prog(${q.n})">${q.unit_ans?`<span class="sub">${q.unit_ans}</span>`:""}</div>
    ${ch?`<div class="row" style="margin-top:8px;gap:6px">${(q.opts||["㉠","㉡","㉢","㉣"]).map(c=>`<button class="btn sm w" style="box-shadow:none;border:1.5px solid #E2E4EB" onclick="pickOpt(${q.n},'${c}',${q.ans.length>1})">${c}</button>`).join("")}</div>`:""}</div>`}
@@ -1224,7 +1230,7 @@ function viewPaper(ex,nh,o){
   o=o||{};const x=E[ex];document.body.classList.add("printmode");
   const head=()=>`<div class="sh-top"><div><div class="s">SEOKANG MATH · ${x.grade} DIAGNOSTIC TEST</div><div class="t J">${o.part?`<span style="color:var(--o)">PART ${o.part}</span> · `:""}${x.title}${nh?" · 실전형":""}</div></div><div class="s" style="text-align:right">${x.book} · ${NQ(x)}문항 · ${x.time||50}분<br>${BRAND}</div></div>`;
   const foot=(p,t)=>`<div class="sh-foot"><span>${BRAND} · ${x.title}</span><span>${p} / ${t}</span></div>`;
-  const numIn=q=>q.img&&ex!="p62";const qh=q=>`<div class="pq">${numIn(q)?"":`<div class="pn J">${q.n}</div>`}<div style="flex:1"><div class="meta">${nh?"":q.hints?`<span class="hb">힌트 ${q.hints.length}개</span>`:`<span class="hb s">혼자 풀기</span>`}<span>${x.subs[q.sub][0]}</span><span class="lv">${"●".repeat(q.lv)}${"○".repeat(5-q.lv)}</span></div>${q.img?`<img src="${QIMG(q)}" style="width:100%;display:block;margin:2px 0">`:`<div class="pt">${m(q.text)}</div><div class="space"></div>`}${!nh&&q.hints?`<div class="ih">${q.hints.map((t,i)=>`<div><b>힌트 ${i+1}</b> ${mh(t)}</div>`).join("")}</div>`:""}<div class="pa">답 <span></span> ${q.unit_ans||""}</div></div></div>`;
+  const numIn=q=>q.img&&ex!="p62";const qh=q=>`<div class="pq">${numIn(q)?"":`<div class="pn J">${q.n}</div>`}<div style="flex:1"><div class="meta">${nh?"":q.hints?`<span class="hb">힌트 ${q.hints.length}개</span>`:`<span class="hb s">혼자 풀기</span>`}<span>${x.subs[q.sub][0]}</span><span class="lv">${"●".repeat(q.lv)}${"○".repeat(5-q.lv)}</span></div>${q.img?`<img src="${QIMG(q)}" style="width:100%;display:block;margin:2px 0">`:`<div class="pt">${qtx(q.text)}</div><div class="space"></div>`}${!nh&&q.hints?`<div class="ih">${q.hints.map((t,i)=>`<div><b>힌트 ${i+1}</b> ${mh(t)}</div>`).join("")}</div>`:""}<div class="pa">답 <span></span> ${q.unit_ans||""}</div></div></div>`;
   const pages=x.pages||(x.ordered?[[1,2,3,4],[5,6,7,8,9],[10,11,12,13,14,15],[16,17,18,19,20]]:[[1,2,3,4,5,6,7,8],[9,10,11,12,13,14,15,16],[17,18,19,20,21],[22,23,24,25]]).map(pg=>pg.filter(n=>n<=NQ(x))).filter(pg=>pg.length);
   const pages2=nh?pages:(()=>{const a=pages.flat(),o=[];for(let k=0;k<a.length;k+=4)o.push(a.slice(k,k+4));return o})(),label=n=>nh||x.ordered?"":n==1?TIER[2].name:n==9?TIER[1].name:n==17?TIER[0].name:"",T=pages2.length;
   let h=`<div class="noprint wrap" style="padding:14px 16px"><div class="row"><button class="btn w sm" onclick="go('admin')">← 선생님 화면</button><button class="btn sm" onclick="doPrint()">인쇄</button><span class="muted">A4 · 여백 없음</span></div></div>`;
