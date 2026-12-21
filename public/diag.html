@@ -738,11 +738,12 @@ function analyze(r){
   let gap=0;
   if(lvl==1&&ADVX.includes(x.id))gap=Math.max(Math.ceil((70-score)/P-1e-9),1);
   if(lvl==0)gap=Math.max(Math.ceil((56-score)/P-1e-9),need1-T[1].ok,1);
+  const lvAuto=lvl;if(r.lvSet!=null&&r.lvSet!==""&&LEVELS[+r.lvSet]){lvl=+r.lvSet;gap=0}
   const whyC=Object.keys(WHY).map(k=>({k,c:wrong.filter(z=>z.why==k).length}));
   const tagged=wrong.filter(z=>z.why).length;
   const subW={};wrong.forEach(z=>{subW[z.q.sub]=(subW[z.q.sub]||0)+1});
   const weakSubs=Object.entries(subW).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(e=>e[0]);
-  return{x,rows,C,T,score,selfN,hokN,hxN,hnN,selfRate:pc(selfN,NHn),N,P,NHn,need0,need1,nOK:C(z=>z.ok),units,lvs,wrong,lvl,gap,whyC,tagged,weakSubs}}
+  return{lvAuto,x,rows,C,T,score,selfN,hokN,hxN,hnN,selfRate:pc(selfN,NHn),N,P,NHn,need0,need1,nOK:C(z=>z.ok),units,lvs,wrong,lvl,gap,whyC,tagged,weakSubs}}
 function autoComment(A){
   const us=[...A.units].sort((a,b)=>pc(b.ok,b.n)-pc(a.ok,a.n)),best=us[0],worst=us[us.length-1];
   const s=[];
@@ -1059,9 +1060,10 @@ function viewReport(r,opt={}){
   const back=opt.admin?"go('admin');viewAdmin()":"go('')";
   const link=opt.admin&&SRV.on?parentLink(r):"";
   $("#app").innerHTML=`<div class="rtools noprint"><div class="wrap">${opt.parent?`<span class="J" style="color:#fff">${esc(BRAND)} · 수학 진단보고서</span>`:`<button class="btn w sm" onclick="${back}">← ${opt.admin?"목록":"처음으로"}</button>`}
-    <div class="row">${opt.admin?`<button class="btn w sm" onclick="editRep('${r.id}')">원인 · 의견 입력</button>`:""}${link?`<button class="btn w sm" onclick="copyLink('${link}')">학부모 링크 복사</button>${r.parentPhone?`<button class="btn w sm" onclick="smsLink('${r.id}')">학부모 문자</button>`:""}`:""}${opt.parent?"":`<span style="display:inline-flex;background:#fff2;border-radius:999px;padding:3px"><button class="btn sm ${opt.view=="parent"?"":"w"}" onclick="S.rv='parent';window.__RV[1].view='parent';viewReport(...window.__RV)">학부모용</button><button class="btn sm ${opt.view=="admin"?"":"w"}" onclick="S.rv='admin';window.__RV[1].view='admin';viewReport(...window.__RV)">관리자용 상세</button></span>`}<button class="btn sm" onclick="doPrint()">인쇄 · PDF 저장</button></div></div></div>
+    <div class="row">${opt.admin?(()=>{const A0=analyze(r);return `<select class="btn w sm" style="padding:6px 8px" title="반 직접 지정" onchange="setLv('${r.id}',this.value)"><option value="">반: 자동 (${LEVELS[A0.lvAuto].k})</option>${LEVELS.map((l,i)=>`<option value="${i}" ${r.lvSet!=null&&r.lvSet!==""&&+r.lvSet==i?"selected":""}>반 지정: ${l.k}</option>`).join("")}</select>`})():""}${opt.admin?`<button class="btn w sm" onclick="editRep('${r.id}')">원인 · 의견 입력</button>`:""}${link?`<button class="btn w sm" onclick="copyLink('${link}')">학부모 링크 복사</button>${r.parentPhone?`<button class="btn w sm" onclick="smsLink('${r.id}')">학부모 문자</button>`:""}`:""}${opt.parent?"":`<span style="display:inline-flex;background:#fff2;border-radius:999px;padding:3px"><button class="btn sm ${opt.view=="parent"?"":"w"}" onclick="S.rv='parent';window.__RV[1].view='parent';viewReport(...window.__RV)">학부모용</button><button class="btn sm ${opt.view=="admin"?"":"w"}" onclick="S.rv='admin';window.__RV[1].view='admin';viewReport(...window.__RV)">관리자용 상세</button></span>`}<button class="btn sm" onclick="doPrint()">인쇄 · PDF 저장</button></div></div></div>
    <div class="rwrap">${reportHTML(r,opt)}</div>${opt.admin?`<div class="edit noprint" id="edit"></div>`:""}`;
   window.scrollTo(0,0)}
+async function setLv(id,v){const L=load(),r=L.find(z=>z.id==id)||(window.__RV&&window.__RV[0]);if(!r)return;r.lvSet=v===""?null:+v;try{await upsert(r);toast(v===""?"자동 추천 반으로 되돌렸습니다":"반을 지정했습니다");window.__RV[0]=r;viewReport(...window.__RV)}catch(e){toast(e.message)}}
 async function viewParent(tok){
   if(tok.includes(".")){$("#app").innerHTML=`<div class="wrap"><div class="frame" style="margin-top:40px"><div class="panel center"><div class="ttl J" style="font-size:22px">보고서를 불러오고 있어요…</div><div class="ul"></div></div></div></div>`;
    try{const rs=await Promise.all(tok.split(".").map(t=>api(null,t).then(j=>j.result)));window.__P={};rs.forEach(r=>window.__P[r.id]=r);document.querySelector("header.top").classList.add("hide");return viewCombo(rs.map(r=>r.id),{parent:true,list:rs})}catch(e){}}

@@ -23,7 +23,7 @@ function sanitize(r, admin) {
   const out = { exam, name: clean(r.name, 20), school: clean(r.school, 30), mode: clean(r.mode, 12) || "온라인 응시",
     date: clean(r.date, 30) || new Date().toISOString(), sec: Math.min(6 * 3600, Math.max(0, Number(r.sec) || 0)), items };
   if (admin) Object.assign(out, { comment: clean(r.comment, 800), memo: clean(r.memo, 400), appId: clean(r.appId, 40),
-    parentPhone: clean(r.parentPhone, 20), cls: clean(r.cls, 40), clsStart: clean(r.clsStart, 40), welcomeAt: clean(r.welcomeAt, 30), grp: clean(r.grp, 30) });
+    parentPhone: clean(r.parentPhone, 20), cls: clean(r.cls, 40), clsStart: clean(r.clsStart, 40), welcomeAt: clean(r.welcomeAt, 30), grp: clean(r.grp, 30), lvSet: [0, 1, 2].includes(r.lvSet) ? r.lvSet : null });
   return out.name ? out : null;
 }
 const pub = r => { const { parentPhone, appId, ...rest } = r; return rest; };
