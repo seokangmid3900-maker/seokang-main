@@ -7,13 +7,13 @@ import crypto from "node:crypto";
 import { DEFAULT_ADMIN_PASSWORD } from "../lib/config.mjs";
 import { store, json, clean } from "../lib/db.mjs";
 
-const EXAMS = ["e62-a", "m11-pre", "m11-all", "m12-geo", "m21-ineq", "m21-all", "m22-all", "m1-all"];
+const EXAMS = ["e62-a", "m11-pre", "m11-all", "m12-geo", "m21-ineq", "m21-all", "m22-all", "m1-all", "dm11", "dm21", "dm22"];
 const WHY = ["", "구", "조", "개", "식", "계"];
 
 function sanitize(r) {
   const exam = clean(r.exam, 12);
   if (!EXAMS.includes(exam)) return null;
-  const wrong = [...new Set((r.wrong || []).map(Number).filter(n => n >= 1 && n <= 20))].sort((a, b) => a - b);
+  const wrong = [...new Set((r.wrong || []).map(Number).filter(n => n >= 1 && n <= 25))].sort((a, b) => a - b);
   const why = {};
   for (const n of wrong) { const w = clean((r.why || {})[n], 2); if (WHY.includes(w) && w) why[n] = w; }
   const out = { exam, wrong, why, name: clean(r.name, 20), school: clean(r.school, 30), date: clean(r.date, 12),
