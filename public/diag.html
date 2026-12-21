@@ -652,6 +652,7 @@ function route(){
   if(h.startsWith("key-")&&ex)return viewKey(ex);
   if(h==="sample")return viewReport(sampleResult(),{sample:true});
   if(h==="sample-p62")return viewReport(sample62(),{sample:true});
+  if(h.startsWith("sample-")&&E[h.slice(7)])return viewReport(sampleFor(h.slice(7)),{sample:true});
   if(h==="test")return S.start?viewTest():viewHome();
   if(h==="result")return S.last?viewReport(S.last):viewHome();
   if(h==="combo-me")return S.grpRes&&S.grpRes.length>1?viewCombo(S.grpRes.map(r=>r.id),{list:S.grpRes}):viewHome();
@@ -680,7 +681,7 @@ function viewHome(){
     <div><label class="f J">학교 · 학년</label><input class="t" id="sc" value="${esc(S.school)}" placeholder="${x.grade=="예비중1"?"○○초 6학년":"○○중 1학년"}"></div></div>
    <div class="callout" style="margin-top:14px;font-size:13.5px">연습장을 준비하세요. 답은 숫자·식·기호로 입력합니다(분수 3/4, 대분수 8 8/9, 음수 -2, 기호 ㉠ 또는 ㄱ).<br>힌트는 열면 기록되지만 <b>점수는 깎이지 않아요.</b> 혼자 해 보고 막힐 때만 여세요.</div>
    <div class="center" style="margin-top:18px"><button class="btn" onclick="startTest()">${S.sel.length>1?`${S.sel.length}개 시험 차례로 시작하기`:`${x.title} 시작하기`}</button>${S.sel.length>1?`<div class="muted" style="margin-top:6px">${S.sel.map((i,k)=>`${k+1}. ${E[i].short||E[i].title}`).join(" → ")}</div>`:""}
-   <div style="margin-top:10px"><a href="#${E[S.exam].ordered?"sample-p62":"sample"}" class="muted">결과 보고서 샘플 보기 →</a></div></div>
+   <div style="margin-top:10px"><a href="#${S.exam=="m11"?"sample":"sample-"+S.exam}" class="muted">결과 보고서 샘플 보기 →</a></div></div>
   </div></div><footer>${BRAND} · 상담 문의 02. 406. 3900 · 월~금 14:00~19:00 · 토 10:00~16:00</footer></div>`}
 function togSel(id){S.sel=S.sel||[];const k=S.sel.indexOf(id);if(k>=0){if(S.sel.length>1)S.sel.splice(k,1)}else S.sel.push(id);S.exam=S.sel[0];S.name=($("#nm")||{}).value||S.name;S.school=($("#sc")||{}).value||S.school;viewHome()}
 function startTest(){const nm=$("#nm").value.trim();if(!nm){toast("이름을 입력해 주세요");$("#nm").focus();return}
@@ -761,7 +762,7 @@ function plan(A){
   const top=[...A.whyC].sort((a,b)=>b.c-a.c)[0];
   const w1=A.tagged&&(top.k=="구"||top.k=="조")?["읽기 습관","모든 문제에 구하는 것 물결 · 조건 밑줄 · 숨은 조건 점선. 오답 쌍둥이 다시 풀기"]:["오답 다시 풀기",`틀린 ${A.wrong.length}문항을 쌍둥이 문제로 다시 풀고 ⑤ 오답관리에 원인 표시`];
   const w2=ws[0]?[sname(ws[0]),(x.subs[ws[0]][1]?`${x.book} ${x.subs[ws[0]][1]}쪽 개념 다시 보기 + 과제 50문항`:`틀린 문항 쌍둥이 풀기 + 같은 유형 과제로 개념 다시 다지기`)]:["유형 확장","조건 바꿔 풀기로 유형 넓히기"];
-  const w3=ws[1]?[sname(ws[1]),(x.subs[ws[1]][1]?`${x.book} ${x.subs[ws[1]][1]}쪽${ws[2]?` · ${ws[2]} ${x.subs[ws[2]][1]}쪽`:""} 핵심 유형 연습`:`${ws[2]?x.subs[ws[2]][0]+"까지 ":""}핵심 유형을 힌트 줄여 가며 연습`)]:["사고력 문제","심화 문항 혼자 풀기"];
+  const w3=ws[1]?[sname(ws[1]),(x.subs[ws[1]][1]?`${x.book} ${x.subs[ws[1]][1]}쪽${ws[2]&&x.subs[ws[2]][1]?` · ${x.subs[ws[2]][0]} ${x.subs[ws[2]][1]}쪽`:""} 핵심 유형 연습`:`${ws[2]?x.subs[ws[2]][0]+"까지 ":""}핵심 유형을 힌트 줄여 가며 연습`)]:["사고력 문제","심화 문항 혼자 풀기"];
   const w4=A.lvl<LEVELS.length-1?["재진단 · "+LEVELS[A.lvl+1].k.replace("반","")+" 도전",`같은 범위 재진단에서 ${A.lvl==1?`80점 + 혼풀 ${A.need0}/${A.T[0].n}`:`56점 + 힌트 1개 문항 ${A.need1}/${A.T[1].n}`} 이상이면 ${LEVELS[A.lvl+1].k}`]:["혼풀 완성 · 레벨 점검","힌트 없이 혼풀 완성 확인 · 시즌 말 레벨 점검"];
   return[w1,w2,w3,w4]}
 
@@ -984,7 +985,7 @@ function reportHTML(r,opt={}){
   const p3=`<div class="page"><div class="panel">${head(PN(3)+" · 오답과 처방","왜 틀렸고, 무엇을 하면 될까?","틀린 문항 · 4주 처방")}
    <div class="callout" style="margin-top:12px;padding:9px 14px;font-size:12.5px;line-height:1.65">${!W.length?`<b>모든 문항을 맞혔습니다.</b> 1-1 힌풀반에서 혼풀 완성과 응용 문제로 확장합니다.`:A.tagged?`틀린 ${W.length}문항 중 <b style="color:#F06400">${topW[0].c}문항이 ‘${WHY[topW[0].k][0]}’</b>에서 나왔습니다. ${topW[0].k=="구"||topW[0].k=="조"?"개념을 다시 배우기보다 <b>문제 읽는 습관</b>을 바로잡는 것이 점수를 올리는 가장 빠른 길입니다.":topW[0].k=="계"?"<b>계산 과정을 한 줄씩 적는 습관</b>이 가장 빠른 처방입니다.":"<b>개념과 조건을 연결하는 연습</b>을 개념서로 다시 다집니다."}`:`틀린 ${W.length}문항은 <b style="color:#F06400">${A.weakSubs.slice(0,3).map(s=>s+" "+x.subs[s][0]).join(" · ")}</b>${A.weakSubs.length>3?" 등":""}에 모여 있습니다. 해당 소단원을 먼저 보충합니다.`}</div>
    <div class="bar-h J">틀린 문항 다시 보기</div>
-   <div class="wcs">${showW.map(z=>`<div class="wc"><div class="hd"><span class="no J">${z.q.n}</span><div><div class="tp J">${esc(z.q.topic)}</div><div class="sub" style="font-size:10.5px">${z.q.sub} · 난이도 ${LV(z.q.lv)} · ${x.subs[z.q.sub][1]?x.book.replace(" 힌풀판","")+" "+x.subs[z.q.sub][1]+"쪽":esc(x.subs[z.q.sub][0])}</div></div>${z.why?`<span class="pill o J" style="margin-left:auto;font-size:11px">${z.why} · ${WHY[z.why][0]}</span>`:""}</div>
+   <div class="wcs">${showW.map(z=>`<div class="wc"><div class="hd"><span class="no J">${z.q.n}</span><div><div class="tp J">${esc(z.q.topic)}</div><div class="sub" style="font-size:10.5px">${/^\d/.test(z.q.sub)?z.q.sub+" · ":""}난이도 ${LV(z.q.lv)} · ${x.subs[z.q.sub][1]?x.book.replace(" 힌풀판","")+" "+x.subs[z.q.sub][1]+"쪽":esc(x.subs[z.q.sub][0])}</div></div>${z.why?`<span class="pill o J" style="margin-left:auto;font-size:11px">${z.why} · ${WHY[z.why][0]}</span>`:""}</div>
      <div class="ab">${r.mode.includes("종이")&&!z.a?"":`<span>학생 답 <span class="bad">${stuText(z.a)}</span></span>`}<span>정답 <span class="ok">${ansText(z.q)}</span></span>${z.h?`<span>힌트 ${z.h}개 봄</span>`:""}</div>
      ${z.note?`<div>${esc(z.note)}</div>`:""}<div class="rx">${m(prescription(z))}</div></div>`).join("")}
     ${W.length>8?`<div class="wc more">그 밖의 오답 ${W.length-8}문항: ${W.slice(8).map(z=>z.q.n+"번").join(", ")}</div>`:""}${!W.length?`<div class="wc more" style="grid-column:1/3">틀린 문항이 없습니다.</div>`:""}</div>
@@ -1085,6 +1086,13 @@ async function saveEdit(id){const r=load().find(z=>z.id==id);
   r.items.forEach(it=>{const s=$("#w"+it.n),n=$("#nt"+it.n);if(s)it.why=s.value;if(n)it.note=n.value.trim()});
   r.comment=$("#cm").value.trim();r.memo=$("#mm").value.trim();upsert(r).then(()=>{viewReport(r,{admin:true});toast("저장했습니다")},e=>toast(e.message))}
 
+/* 시험별 샘플: 종이 2단계(실전→힌트) 응시 예시 */
+function sampleFor(id){const x=E[id];let k=0;const rnd=()=>{k=(k*9301+49297)%233280;return k/233280};k=id.split("").reduce((a,c)=>a+c.charCodeAt(0),7);
+  const items=x.q.map(q=>{const lv=q.lv||3,r=rnd(),pr=lv<=2?.88:lv==3?.62:.38,nh=q.hints?q.hints.length:0;
+    if(r<pr)return{n:q.n,a:"",ok:true,h:0,p2:0,why:""};
+    if(nh&&r<pr+(1-pr)*.6)return{n:q.n,a:"",ok:true,h:Math.min(nh,1+(rnd()<.4?1:0)),p2:1,why:""};
+    return{n:q.n,a:"",ok:false,h:nh?1:0,p2:1,why:["개","식","계","조"][Math.floor(rnd()*4)]}});
+  return{id:"sample-"+id,exam:id,name:"김서강",school:x.grade=="예비중3"?"서강중 2학년":x.grade=="예비중2"?"서강중 1학년":"서강초 6학년",mode:"종이 · 실전→힌트",date:"2026-12-21T10:00:00",sec:0,items,memo:"",comment:""}}
 /* ---------- sample ---------- */
 function sampleResult(){
   const it={1:{ok:1},2:{ok:1},3:{ok:1,h:1},4:{ok:1,h:1},5:{ok:1},6:{ok:1},7:{ok:1},8:{ok:1,h:2},9:{ok:1},10:{ok:0,h:1,a:"108",why:"조",note:"나머지 5를 더하지 않고 36의 배수만 구했어요."},11:{ok:1},12:{ok:0,h:1,a:"-5/2",why:"계",note:"−(−1)을 −1로 계산해 부호가 틀렸어요."},13:{ok:1,h:1},14:{ok:1,h:1},15:{ok:1},16:{ok:1},
