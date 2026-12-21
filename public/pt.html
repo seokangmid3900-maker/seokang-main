@@ -152,6 +152,9 @@ textarea.t{min-height:110px;line-height:1.6}
 .qb{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 2px;text-align:center;cursor:pointer;font-family:inherit}
 .qb b{display:block;font-size:17px;color:var(--navy)}.qb small{display:block;font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qb.x{border-color:var(--or);background:var(--orp)}.qb.x b{color:var(--ord)}
+.qb.h{border-color:#F2B84B;background:#FFF8E6}
+.qb.h b{color:#B7791F}
+.qb i{display:block;font-style:normal;font-size:10.5px;font-weight:700;margin-top:2px}
 .qb select{margin-top:4px;width:100%;min-width:0;font-size:11px;border:1px solid #FFC08A;border-radius:6px;background:#fff;padding:2px 0}
 .live{position:sticky;bottom:0;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-top:14px}
 .live .s{font-family:'Jua';font-size:30px}.live small{color:#C9D2EA}
@@ -269,7 +272,13 @@ function analyze(r){
   if(ADV.indexOf(r.exam)>=0&&score>=60)ci=2; // 본관: 중1-2·중2 범위 응시 60점 이상 → 2-1 힌풀반
   var next=ci<1?Math.ceil((cut-score)/5):0;
   var half=[t.q.slice(0,Math.ceil(t.q.length/2)),t.q.slice(Math.ceil(t.q.length/2))].map(function(a){return a.filter(function(q){return W.indexOf(q.n)<0}).length});
-  return{cut:cut,t:t,W:W,why:why,score:score,okN:ok.length,units:units,strong:strong,weak:weak,types:types,wc:wc,tagged:tagged,topW:topW,ci:ci,next:next,half:half};
+  var HQ=Array.isArray(r.hq)?r.hq.filter(function(n){return W.indexOf(n)<0}):null;
+  var HI=null;if(HQ){var rN=ok.length-HQ.length,att=HQ.length+W.length;
+   var hu=t.units.map(function(u,i){var qs=t.q.filter(function(q){return q.u==i}),n=qs.length,h=qs.filter(function(q){return HQ.indexOf(q.n)>=0}).length,x=qs.filter(function(q){return W.indexOf(q.n)>=0}).length,rr=n-h-x,k,c,rx;
+    if(!n)return null;if(rr/n>=.8){k="완성";c="#2D3B66";rx="심화 · 응용 문제로 확장"}else if((rr+h)/n>=.8){k="적용 연습";c="#4F7BD9";rx="같은 유형을 힌트 없이 반복해 실전화"}else if(x/n>=.5){k="개념 결손";c="#E05A00";rx="개념 다시 학습 → 기본 유형부터"}else{k="부분 보완";c="#F29A3B";rx="틀린 유형 쌍둥이 풀이 + 힌트 줄이기"}
+    return{name:u,n:n,r:rr,h:h,x:x,k:k,c:c,rx:rx}}).filter(Boolean);
+   HI={hq:HQ,rN:rN,real:Math.round(rN*100/NQ),gain:score-Math.round(rN*100/NQ),att:att,recov:att?Math.round(HQ.length*100/att):0,units:hu}}
+  return{HI:HI,cut:cut,t:t,W:W,why:why,score:score,okN:ok.length,units:units,strong:strong,weak:weak,types:types,wc:wc,tagged:tagged,topW:topW,ci:ci,next:next,half:half};
 }
 function autoComment(r){
   var A=analyze(r),s=[];
@@ -348,8 +357,27 @@ function reportHTML(r,admin,ov){
    (road?'<div class="band">3년 로드맵 · '+st[0]+'에서 시작</div><div class="road">'+road+'</div><p class="note">시즌마다 레벨업 · 빌드업 특강과 레벨 점검으로 반을 다시 정합니다. 실력이 오르면 위 단계 로드맵으로 옮겨 갑니다.</p>':'')+
    '<div class="contact"><div><span class="pg" style="margin:0 8px 0 0">상담 문의</span><span class="ph">02. 406. 3900</span><br><b>평일</b> 월~금 14:00 ~ 19:00<br><b>토요일</b> 토 10:00 ~ 16:00</div><div>서강수학원<br><span style="color:#5E6478">본관 (서울시 거마로 51)</span></div></div>'+
    '<div class="foot"><span>서강수학원 · 수학 진단 분석지</span><span>추천 반 · 시작 과정은 상담에서 최종 확정합니다</span></div></section>';
+  var pH='';if(A.HI){var I=A.HI,NQ=t.q.length;
+   var seg=function(a,b,c,n){return '<div style="display:flex;height:16px;border-radius:8px;overflow:hidden;background:#F1F2F6;font-size:10px;font-weight:700">'+[[a,"#2D3B66","#fff"],[b,"#F2B84B","#3B2A00"],[c,"#FF7A00","#fff"]].map(function(v){return v[0]?'<div style="width:'+(v[0]*100/n)+'%;background:'+v[1]+';color:'+v[2]+';display:flex;align-items:center;justify-content:center">'+v[0]+'</div>':''}).join("")+'</div>'};
+   var chip=function(q){var x=A.W.indexOf(q.n)>=0,h=I.hq.indexOf(q.n)>=0;return '<span style="display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;margin:2px;font-weight:800;font-size:12.5px;'+(x?'background:#fff;color:#E05A00;box-shadow:inset 0 0 0 2px #FF7A00':h?'background:#F2B84B;color:#3B2A00':'background:#2D3B66;color:#fff')+'">'+q.n+'</span>'};
+   var cm;if(!I.att)cm='힌트 없이 모든 문항을 해결했습니다. 스스로 끝까지 푸는 실력이 완성되어 있습니다.';
+   else if(I.recov>=60)cm='혼자 못 푼 '+I.att+'문항 중 <b>'+I.hq.length+'문항('+I.recov+'%)을 힌트로 해결</b>했습니다. 개념은 갖추었고 <b>문제를 시작하는 단서(조건 해석 · 식 세우기)</b>가 약한 상태입니다. 같은 유형을 힌트 없이 반복하면 <b>+'+I.gain+'점</b>이 실전 점수로 빠르게 옮겨 옵니다.';
+   else if(I.recov<30)cm='혼자 못 푼 '+I.att+'문항 중 힌트로 해결한 문항은 '+I.hq.length+'문항('+I.recov+'%)입니다. 힌트를 보고도 막힌 문항이 많아 <b>개념을 다시 다지는 것이 먼저</b>입니다.';
+   else cm='혼자 못 푼 '+I.att+'문항 중 '+I.hq.length+'문항('+I.recov+'%)은 힌트로 해결했고 '+A.W.length+'문항은 힌트로도 어려웠습니다. <b>힌트로 푼 유형은 반복 연습</b>, <b>막힌 유형은 개념 재학습</b>으로 나누어 접근합니다.';
+   var wk=I.units.filter(function(u){return u.k=="개념 결손"}).map(function(u){return u.name}),ap=I.units.filter(function(u){return u.k=="적용 연습"}).map(function(u){return u.name});
+   if(wk.length)cm+=' 개념 결손: <b>'+wk.join(", ")+'</b>.';if(ap.length)cm+=' 적용 연습: <b>'+ap.join(", ")+'</b>.';
+   var kp=function(l,v,u,o){return '<div class="kpi"'+(o?' style="background:#FFF4EA"':'')+'><small>'+l+'</small><b style="font-size:26px'+(o?';color:#E05A00':'')+'">'+v+'<em> '+u+'</em></b></div>'};
+   pH='<section class="page">'+head("힌트 분석","힌트를 봤는지로 본 실력")+info+
+    '<div class="band">혼자 푼 점수 → 힌트 보고 푼 뒤</div><div style="display:flex">'+kp("혼자 푼 점수 (힌트 없이)",I.real,"점")+kp("힌트 보고 푼 뒤",A.score,"점")+kp("힌트로 오른 점수","+"+I.gain,"점",1)+kp("힌트 회복률",I.recov,"%")+'</div>'+
+    '<div class="band">문항 결과 지도</div><div style="text-align:center">'+t.q.map(chip).join("")+'</div>'+
+    '<p class="note" style="text-align:center"><b style="color:#2D3B66">■</b> 혼자 맞힘 '+I.rN+' · <b style="color:#F2B84B">■</b> 힌트 보고 맞힘 '+I.hq.length+' · <b style="color:#FF7A00">□</b> 힌트 보고도 오답 '+A.W.length+' (전체 '+NQ+'문항)</p>'+
+    '<div class="band">단원별 진단과 처방</div><table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr style="color:#5E6478;font-size:11px"><th style="text-align:left;padding:3px">단원</th><th style="width:34%">혼자 · 힌트 · 오답</th><th>진단</th><th style="text-align:left">처방</th></tr>'+
+     I.units.map(function(u){return '<tr style="border-top:1px solid #E6E9F2;break-inside:avoid"><td style="padding:6px 3px;font-weight:700;color:#2D3B66">'+esc(u.name)+'</td><td style="padding:6px 3px">'+seg(u.r,u.h,u.x,u.n)+'</td><td style="text-align:center"><span style="display:inline-block;padding:2px 9px;border-radius:999px;color:#fff;background:'+u.c+';font-size:11.5px;font-weight:700;white-space:nowrap">'+u.k+'</span></td><td style="padding:6px 3px">'+u.rx+'</td></tr>'}).join("")+'</table>'+
+    '<div style="display:flex;gap:10px;margin-top:12px;break-inside:avoid"><div style="flex:1;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.7"><b style="color:#2D3B66">이렇게 읽어 주세요</b><br><b style="color:#2D3B66">혼자 맞힘</b> — 힌트 없이 완성한 실력<br><b style="color:#B7791F">힌트 보고 맞힘</b> — 개념은 있으나 시작 단서가 필요 → 반복 연습<br><b style="color:#E05A00">힌트 보고도 오답</b> — 개념이 비어 있음 → 개념부터 다시<div style="font-size:10.5px;color:#7A8099;margin-top:4px">진단 기준: 혼자 80% 이상 완성 · 혼자+힌트 80% 이상 적용 연습 · 오답 50% 이상 개념 결손 · 그 외 부분 보완</div></div>'+
+    '<div style="flex:1.2;background:#FFF4EA;border:1.5px solid #FFC08A;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.75"><b style="color:#E05A00">힌트 분석 의견</b><br>'+cm+'</div></div>'+
+    '<div class="foot"><span>서강수학원 · 수학 진단 분석지</span><span>힌트 분석</span></div></section>'}
   p3=p3.replace('3 · 오답과 처방','4 · 오답과 처방').replace(/<div class="contact">[\s\S]*?<\/section>$/,'</section>');
-  return (p1+p2+pD+p3+pS).replace(/<section class="page([^"]*)">/g,'<section class="page$1"><div class="pin">').replace(/<\/section>/g,'</div></section>');
+  return (p1+pH+p2+pD+p3+pS).replace(/<section class="page([^"]*)">/g,'<section class="page$1"><div class="pin">').replace(/<\/section>/g,'</div></section>');
 }
 
 /* ---------- 화면 ---------- */
@@ -437,7 +465,7 @@ function viewPin(){
 function chkPin(){PW=$("#pin").value;api({action:"list"}).then(function(j){if(!j.ok){toast(j.message||"비밀번호를 확인해 주세요");return}try{sessionStorage.setItem("ptpw",PW)}catch(e){}S.list=j.list;viewList()})}
 var DMAP={m11:"dm11",m21:"dm21",m22:"dm22",p62:"e62-a",x11p:"m11-pre",x11a:"m11-all",x12g:"m12-geo",x21i:"m21-ineq",x21a:"m21-all",x22a:"m22-all"};
 function conv(d){var ex=DMAP[d.exam];if(!ex||!d.items)return null;var why={},hint=0;d.items.forEach(function(it){if(!it.ok&&it.why)why[it.n]=it.why;hint+=it.h||0});
-  return {id:"d_"+d.id,online:1,exam:ex,name:d.name,school:d.school||"",date:String(d.date||"").slice(0,10),wrong:d.items.filter(function(it){return !it.ok}).map(function(it){return it.n}),why:why,hint:hint,comment:d.comment||"",token:"d:"+d.token}}
+  return {id:"d_"+d.id,online:1,exam:ex,name:d.name,school:d.school||"",date:String(d.date||"").slice(0,10),wrong:d.items.filter(function(it){return !it.ok}).map(function(it){return it.n}),hq:d.items.filter(function(it){return it.ok&&(it.h||it.p2)}).map(function(it){return it.n}),why:why,hint:hint,comment:d.comment||"",token:"d:"+d.token}}
 function load(){return api({action:"list"}).then(function(j){if(!j.ok){PW="";viewPin();return false}S.list=j.list;
   return fetch("/api/diag",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:PW,action:"list"})}).then(function(r){return r.json()}).then(function(k){
     if(k&&k.ok&&k.results)k.results.forEach(function(d){var c=conv(d);if(c)S.list.push(c)});return true}).catch(function(){return true})})}
@@ -452,12 +480,12 @@ function viewList(){
 function show(i){var r=S.list[i];bar('<button class="btn s w" onclick="viewList()">목록</button> <button class="btn s w" onclick="copy(link(S.list['+i+']))">링크 복사</button> <button class="btn s o" onclick="print()">인쇄 · PDF</button>');$("#app").innerHTML=reportHTML(r,true);scrollTo(0,0);setTimeout(fitPrint,300)}
 function del(i){var r=S.list[i];if(!confirm(r.name+" 분석지를 삭제할까요?"))return;api({action:"delete",id:r.id}).then(function(){load().then(function(ok){ok&&viewList()})})}
 function edit(i){
-  var r=i==null?{exam:"",name:"",school:"",date:today(),wrong:[],why:{},comment:"",memo:"",parentPhone:""}:JSON.parse(JSON.stringify(S.list[i]));
+  var r=i==null?{exam:"",name:"",school:"",date:today(),wrong:[],hq:[],why:{},comment:"",memo:"",parentPhone:""}:JSON.parse(JSON.stringify(S.list[i]));
   S.ed=r;bar('<button class="btn s w" onclick="viewList()">목록</button>');drawEdit();scrollTo(0,0)}
 function drawEdit(){
   var r=S.ed,t=r.exam&&T(r.exam);
-  var ex=TESTS.map(function(x){return '<button class="'+(r.exam==x.id?'on':'')+'" onclick="S.ed.exam=\''+x.id+'\';S.ed.wrong=[];S.ed.why={};drawEdit()"><b>'+x.code+' '+x.name+'</b><small>'+esc(x.units.join(" · "))+'</small></button>'}).join("");
-  var grid=t?'<label class="lb">틀린 문항만 눌러 주세요 <span class="muted" style="font-weight:400">(오답 원인은 선택)</span></label><div class="qg">'+t.q.map(function(q){var x=r.wrong.indexOf(q.n)>=0;return '<div class="qb'+(x?' x':'')+'" onclick="tg(event,'+q.n+')"><b>'+q.n+'</b><small>'+esc(t.units[q.u])+'</small>'+(x?'<select onclick="event.stopPropagation()" onchange="S.ed.why['+q.n+']=this.value;live()"><option value="">원인</option>'+Object.keys(WHY).map(function(k){return '<option value="'+k+'"'+(r.why[q.n]==k?' selected':'')+'>'+WHY[k][0]+'</option>'}).join("")+'</select>':'')+'</div>'}).join("")+'</div>':'<p class="muted" style="margin-top:10px">먼저 시험지를 고르세요.</p>';
+  var ex=TESTS.map(function(x){return '<button class="'+(r.exam==x.id?'on':'')+'" onclick="S.ed.exam=\''+x.id+'\';S.ed.wrong=[];S.ed.hq=[];S.ed.why={};drawEdit()"><b>'+x.code+' '+x.name+'</b><small>'+esc(x.units.join(" · "))+'</small></button>'}).join("");
+  var grid=t?'<label class="lb">문항을 눌러 표시하세요 <span class="muted" style="font-weight:400">· 한 번 = <b style="color:#B7791F">△ 힌트 보고 맞힘</b> · 두 번 = <b style="color:#E05A00">✕ 오답</b> · 세 번 = 처음(○ 혼자 맞힘)</span></label><div class="qg">'+t.q.map(function(q){var x=r.wrong.indexOf(q.n)>=0,hh=!x&&(r.hq||[]).indexOf(q.n)>=0;return '<div class="qb'+(x?' x':hh?' h':'')+'" onclick="tg(event,'+q.n+')"><b>'+q.n+'</b><small>'+esc(t.units[q.u])+'</small>'+(hh?'<i>△ 힌트</i>':x?'<i>✕ 오답</i>':'')+(x?'<select onclick="event.stopPropagation()" onchange="S.ed.why['+q.n+']=this.value;live()"><option value="">원인</option>'+Object.keys(WHY).map(function(k){return '<option value="'+k+'"'+(r.why[q.n]==k?' selected':'')+'>'+WHY[k][0]+'</option>'}).join("")+'</select>':'')+'</div>'}).join("")+'</div>':'<p class="muted" style="margin-top:10px">먼저 시험지를 고르세요.</p>';
   $("#app").innerHTML='<section class="page"><h2>'+(r.id?'분석지 수정':'새 분석지 만들기')+'</h2>'+
    '<label class="lb">시험지</label><div class="ex">'+ex+'</div>'+
    '<div class="g2"><div><label class="lb">학생 이름</label><input class="t" id="nm" value="'+esc(r.name)+'" oninput="S.ed.name=this.value"></div><div><label class="lb">학교 · 학년</label><input class="t" id="sc" value="'+esc(r.school)+'" placeholder="단샘초 6" oninput="S.ed.school=this.value"></div></div>'+
@@ -469,7 +497,7 @@ function drawEdit(){
    '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn w" onclick="preview()">미리보기</button><button class="btn o" style="flex:1" onclick="save()">저장하고 분석지 만들기</button></div></section>';
   live();
 }
-function tg(e,n){if(e.target.tagName=="SELECT"||e.target.tagName=="OPTION")return;var w=S.ed.wrong,i=w.indexOf(n);if(i>=0){w.splice(i,1);delete S.ed.why[n]}else{w.push(n);w.sort(function(a,b){return a-b})}var y=scrollY;drawEdit();scrollTo(0,y)}
+function tg(e,n){if(e.target.tagName=="SELECT"||e.target.tagName=="OPTION")return;var w=S.ed.wrong,hq=S.ed.hq=S.ed.hq||[],i=w.indexOf(n),j=hq.indexOf(n);if(i>=0){w.splice(i,1);delete S.ed.why[n]}else if(j>=0){hq.splice(j,1);w.push(n);w.sort(function(a,b){return a-b})}else{hq.push(n);hq.sort(function(a,b){return a-b})}var y=scrollY;drawEdit();scrollTo(0,y)}
 function live(){var r=S.ed,el=$("#live");if(!el)return;if(!r.exam){el.innerHTML='<small>시험지를 고르면 점수가 바로 계산됩니다.</small>';return}var A=analyze(r);el.innerHTML='<span class="s">'+A.score+'</span><div><b>'+COURSES[A.ci][0]+'</b><br><small>정답 '+A.okN+' · 오답 '+A.W.length+(A.weak.length?' · 보충 '+A.weak.map(function(u){return u.name}).join(", "):'')+'</small></div>'}
 function autoC(){if(!S.ed.exam){toast("시험지를 먼저 고르세요");return}S.ed.comment=autoComment(S.ed).replace(/<\/?b>/g,"");$("#cm").value=S.ed.comment}
 function preview(){if(!S.ed.exam||!S.ed.name.trim()){toast("시험지와 이름을 확인하세요");return}bar('<button class="btn s w" onclick="bar(\'<button class=&quot;btn s w&quot; onclick=&quot;viewList()&quot;>목록</button>\');drawEdit()">← 입력으로</button> <button class="btn s o" onclick="save()">저장</button>');$("#app").innerHTML=reportHTML(S.ed,true);scrollTo(0,0);setTimeout(fitPrint,300)}

@@ -14,9 +14,10 @@ function sanitize(r) {
   const exam = clean(r.exam, 12);
   if (!EXAMS.includes(exam)) return null;
   const wrong = [...new Set((r.wrong || []).map(Number).filter(n => n >= 1 && n <= 25))].sort((a, b) => a - b);
+  const hq = [...new Set((r.hq || []).map(Number).filter(n => n >= 1 && n <= 25 && !wrong.includes(n)))].sort((a, b) => a - b);
   const why = {};
   for (const n of wrong) { const w = clean((r.why || {})[n], 2); if (WHY.includes(w) && w) why[n] = w; }
-  const out = { exam, wrong, why, name: clean(r.name, 20), school: clean(r.school, 30), date: clean(r.date, 12),
+  const out = { exam, wrong, hq, why, name: clean(r.name, 20), school: clean(r.school, 30), date: clean(r.date, 12),
     comment: clean(r.comment, 900), memo: clean(r.memo, 300), parentPhone: clean(r.parentPhone, 20) };
   return out.name ? out : null;
 }
