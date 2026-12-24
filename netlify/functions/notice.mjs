@@ -101,10 +101,12 @@ async function seed(st, origin) {
     if (jan && txt.includes("감일관")) await st.setJSON(S.dir + "2027-01", JSON.parse(txt.replaceAll("감일관", "감일캠퍼스")));
   } catch (e) { console.error("seed", e); await st.delete(mark); }
 }
-// 이미 게시된 그림을 새 파일로 한 번만 바꿉니다: [달, 바꿀 그림 id, 새 파일]. 그 사이 직접 바꾼 그림은 건드리지 않습니다.
-const SWAP = [["2027-01", "9031cc062ad4944d61b90fdf", "/notice/gamil/2027-01/1.jpg"]];
+// 이미 게시된 그림을 새 파일로 한 번만 바꿉니다: [달, 처음 그림 id, 새 파일, 판]. 그림을 고치면 판 번호만 올립니다. 그 사이 직접 바꾼 그림은 건드리지 않습니다.
+const SWAP = [["2027-01", "570253c48b649d4a177e28a5", "/notice/gamil/2027-01/1.jpg", 1]];
 async function swap(st, origin) {
-  for (const [ym, old, file] of SWAP) {
+  for (const [ym, first, file, v] of SWAP) {
+    const mark = "swap" + file, last = await st.get(mark, { type: "json" }), old = last?.id || first;
+    if (last?.v === v) continue;
     const key = SUB.gamil.dir + ym, n = await st.get(key, { type: "json" }), p = n?.pages.find(p => p.id === old);
     if (!p) continue;
     try {
@@ -114,6 +116,7 @@ async function swap(st, origin) {
       if (r.error) throw new Error(r.error);
       p.id = r.id;
       await st.setJSON(key, { ...n, updatedAt: new Date().toISOString() });
+      await st.setJSON(mark, { id: r.id, v });
       await st.delete(`img/${old}`);
     } catch (e) { console.error("swap", e); }
   }
