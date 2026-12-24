@@ -28,7 +28,9 @@
 |---|---|
 | `/notice/` | 최신 달 안내문 + 지난 안내 |
 | `/n/2026-12` | 특정 달 안내문 (문자·카톡에 보내는 주소, 첫 장이 미리보기로 뜸) |
+| `/cls-notice` · `/e/2026-12` | 영어(CLS) 안내문 — 같은 화면, 다른 색 |
 | `/notice/admin.html` | 이미지 업로드 · 순서 · 제목 · 게시 · 학부모 문자 |
 
 - **비밀번호:** 1회용 설정 링크에서 직접 정합니다(암호화해 Blobs에 저장). 잊었을 때는 `netlify/functions/notice.mjs`의 `SETUP_HASH`·`SETUP_UNTIL`을 새 값으로 바꿔 배포합니다.
 - 저장소: Netlify Blobs `monthly-notice` (한 달에 안내문 1건)
+- `public/notice/presets.json`: 달별 제목·주요 내용 초안 (관리자 화면의 '채우기' 버튼)

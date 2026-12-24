@@ -1,7 +1,7 @@
-// 월간 안내문(/notice) API — Netlify Blobs
+// 월간 안내문 API — 수학(/notice) · 영어(/cls-notice). s=cls 이면 영어 — Netlify Blobs
 //  GET  /api/notice              → 게시된 안내문 전체 (최신 달부터)
 //  GET  /api/notice-img/:id      → 안내문 이미지
-//  GET  /n/2026-12               → 그 달 안내문 화면 (카톡·문자 링크 미리보기에 첫 장이 뜸)
+//  GET  /n/2026-12 · /e/2026-12  → 그 달 안내문 화면 (카톡·문자 링크 미리보기에 첫 장이 뜸)
 //  POST /api/notice-upload       → 이미지 1장 올리기 (관리자, 본문 = 이미지 파일)
 //  POST /api/notice {action}     → login · list · save · delete · import-list · import-img (관리자)
 //
@@ -13,7 +13,11 @@ import { getStore } from "@netlify/blobs";
 import { DEFAULT_ADMIN_PASSWORD } from "../lib/config.mjs";
 import { json, clean } from "../lib/db.mjs";
 
-const OLD = "https://seokang-monthly-notice.seokangmid3900.chatgpt.site";
+const SUB = {
+  math: { name: "서강수학원 중등관", dir: "month/", home: "/notice/", link: "/n/", old: "https://seokang-monthly-notice.seokangmid3900.chatgpt.site" },
+  cls: { name: "CLS어학원 중등관", dir: "cls/month/", home: "/cls-notice", link: "/e/", old: "https://cls-middle-monthly-notice.seokangmid3900.chatgpt.site" },
+};
+const pick = v => v === "cls" ? "cls" : "math";
 const MAX = 5 * 1024 * 1024;
 const YM = /^20\d\d-(0[1-9]|1[0-2])$/;
 const ID = /^[a-f0-9]{24}$/;
@@ -65,15 +69,21 @@ async function putImage(st, buf) {
   await st.set(`img/${id}`, new Blob([buf]), { metadata: { type } });
   return { id };
 }
-async function all(st) {
-  const { blobs } = await st.list({ prefix: "month/" });
+async function all(st, S) {
+  const { blobs } = await st.list({ prefix: S.dir });
   return (await Promise.all(blobs.map(b => st.get(b.key, { type: "json" })))).filter(Boolean)
     .sort((a, b) => b.ym.localeCompare(a.ym));
 }
 const pub = n => ({ ym: n.ym, pages: n.pages, updatedAt: n.updatedAt });
 
-async function oldList() {
-  const r = await fetch(`${OLD}/api/notices`, { signal: AbortSignal.timeout(8000) });
+async function oldList(S) {
+  if (S === SUB.cls) {
+    const r = await fetch(`${S.old}/api/months`, { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error("old site " + r.status);
+    return ((await r.json()).months || []).filter(m => YM.test(m.month) && m.images?.length)
+      .map(m => ({ ym: m.month, pages: m.images.map(p => ({ name: "", url: String(p.src) })) })).sort((a, b) => a.ym.localeCompare(b.ym));
+  }
+  const r = await fetch(`${S.old}/api/notices`, { signal: AbortSignal.timeout(8000) });
   if (!r.ok) throw new Error("old site " + r.status);
   const best = {};
   for (const n of (await r.json()).notices || []) {
@@ -100,21 +110,29 @@ export default async (req) => {
       "Cache-Control": "public, max-age=31536000, immutable" } });
   }
 
-  if (req.method === "GET" && path.startsWith("/n/")) {
-    const ym = path.split("/")[2];
-    const n = YM.test(ym) && await st.get(`month/${ym}`, { type: "json" });
-    if (!n || n.status !== "published") return Response.redirect(`${url.origin}/notice/`, 302);
-    let html = await (await fetch(`${url.origin}/notice/index.html`)).text();
-    const [y, m] = ym.split("-").map(Number), t = `${y}년 ${m}월 서강수학원 중등관 안내`;
-    const d = n.pages.map(p => p.title).join(", ");
+  const page = /^\/(n|e)\/([^/]+)$/.exec(path), clsHome = /^\/cls-notice\/?$/.test(path);
+  if (req.method === "GET" && (page || clsHome)) {
+    const s = clsHome || page[1] === "e" ? "cls" : "math", S = SUB[s], ym = page?.[2];
+    let t = `${S.name} 월간 안내`, d = "이달의 수업계획, 행사, 수강등록 안내를 확인하세요.", img = "";
+    if (ym) {
+      const n = YM.test(ym) && await st.get(S.dir + ym, { type: "json" });
+      if (!n || n.status !== "published") return Response.redirect(url.origin + S.home, 302);
+      const [y, m] = ym.split("-").map(Number);
+      t = `${y}년 ${m}월 ${S.name} 안내`; d = n.pages.map(p => p.title).join(", ");
+      img = `<meta property="og:image" content="${esc(`${url.origin}/api/notice-img/${n.pages[0].id}`)}"><meta name="twitter:card" content="summary_large_image">`;
+    }
     const og = `<title>${esc(t)}</title><meta property="og:type" content="website"><meta property="og:title" content="${esc(t)}">` +
-      `<meta property="og:description" content="${esc(d)}"><meta property="og:url" content="${esc(url.origin + path)}">` +
-      `<meta property="og:image" content="${esc(`${url.origin}/api/notice-img/${n.pages[0].id}`)}"><meta name="twitter:card" content="summary_large_image">`;
-    html = html.replace(/<!--og-->[\s\S]*?<!--\/og-->/, () => og);
+      `<meta property="og:description" content="${esc(d)}"><meta property="og:url" content="${esc(url.origin + path)}">${img}`;
+    const html = (await (await fetch(`${url.origin}/notice/index.html`)).text())
+      .replace(/<!--og-->[\s\S]*?<!--\/og-->/, () => og).replace('<html lang="ko">', `<html lang="ko" data-s="${s}">`);
     return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } });
   }
 
-  if (req.method === "GET") return json({ ok: true, notices: (await all(st)).filter(n => n.status === "published").map(pub) });
+  if (req.method === "GET") {
+    const s = pick(url.searchParams.get("s")), on = async k => (await all(st, SUB[k])).filter(n => n.status === "published").map(pub);
+    const [mine, others] = await Promise.all([on(s), on(s === "cls" ? "math" : "cls")]);
+    return json({ ok: true, notices: mine, other: others.map(n => n.ym) });
+  }
   if (req.method !== "POST") return json({ ok: false }, 405);
 
   if (path === "/api/notice-upload") {
@@ -128,24 +146,25 @@ export default async (req) => {
   if (d.action === "setup") return setup(st, d);
   const no = await auth(st, d.password); if (no) return no;
 
+  const S = SUB[pick(d.s)];
   if (d.action === "save") {
     if (!YM.test(d.ym)) return json({ ok: false, message: "연도와 월을 확인해 주세요." }, 400);
     const pages = (Array.isArray(d.pages) ? d.pages : []).slice(0, 30).filter(p => ID.test(p?.id))
-      .map((p, i) => ({ id: p.id, title: clean(p.title, 40) || `안내 ${i + 1}`, w: Math.min(9999, +p.w || 0), h: Math.min(9999, +p.h || 0) }));
+      .map((p, i) => ({ id: p.id, title: clean(p.title, 40) || `안내 ${i + 1}`, note: clean(p.note, 400), w: Math.min(9999, +p.w || 0), h: Math.min(9999, +p.h || 0) }));
     if (!pages.length) return json({ ok: false, message: "이미지를 한 장 이상 올려 주세요." }, 400);
-    const key = `month/${d.ym}`, prev = await st.get(key, { type: "json" });
+    const key = S.dir + d.ym, prev = await st.get(key, { type: "json" });
     await st.setJSON(key, { ym: d.ym, pages, status: d.status === "draft" ? "draft" : "published", sms: clean(d.sms, 1500), updatedAt: new Date().toISOString() });
     const keep = new Set(pages.map(p => p.id));
     await Promise.all((prev?.pages || []).filter(p => !keep.has(p.id)).map(p => st.delete(`img/${p.id}`)));
   } else if (d.action === "delete") {
-    const key = YM.test(d.ym) && `month/${d.ym}`, prev = key && await st.get(key, { type: "json" });
+    const key = YM.test(d.ym) && S.dir + d.ym, prev = key && await st.get(key, { type: "json" });
     if (prev) { await st.delete(key); await Promise.all(prev.pages.map(p => st.delete(`img/${p.id}`))); }
   } else if (d.action === "import-list") {
-    try { return json({ ok: true, months: await oldList() }); }
+    try { return json({ ok: true, months: await oldList(S) }); }
     catch { return json({ ok: false, message: "기존 사이트에서 목록을 가져오지 못했습니다. 이미지를 직접 올려 주세요." }, 502); }
   } else if (d.action === "import-img") {
-    let u; try { u = new URL(String(d.url), OLD); } catch { return json({ ok: false }, 400); }
-    if (u.origin !== OLD) return json({ ok: false }, 400);
+    let u; try { u = new URL(String(d.url), S.old); } catch { return json({ ok: false }, 400); }
+    if (u.origin !== S.old) return json({ ok: false }, 400);
     try {
       const r = await fetch(u, { signal: AbortSignal.timeout(8000), redirect: "error" });
       if (!r.ok) throw 0;
@@ -153,7 +172,7 @@ export default async (req) => {
       return p.error ? json({ ok: false, message: p.error }, 400) : json({ ok: true, id: p.id });
     } catch { return json({ ok: false, message: "기존 이미지를 가져오지 못했습니다." }, 502); }
   }
-  return json({ ok: true, notices: await all(st) });
+  return json({ ok: true, notices: await all(st, S) });
 };
 
-export const config = { path: ["/api/notice", "/api/notice-upload", "/api/notice-img/:id", "/n/:ym"] };
+export const config = { path: ["/api/notice", "/api/notice-upload", "/api/notice-img/:id", "/n/:ym", "/e/:ym", "/cls-notice", "/cls-notice/"] };
