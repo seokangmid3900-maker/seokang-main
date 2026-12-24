@@ -101,6 +101,23 @@ async function seed(st, origin) {
     if (jan && txt.includes("감일관")) await st.setJSON(S.dir + "2027-01", JSON.parse(txt.replaceAll("감일관", "감일캠퍼스")));
   } catch (e) { console.error("seed", e); await st.delete(mark); }
 }
+// 이미 게시된 그림을 새 파일로 한 번만 바꿉니다: [달, 바꿀 그림 id, 새 파일]. 그 사이 직접 바꾼 그림은 건드리지 않습니다.
+const SWAP = [["2027-01", "df11659c01fe1314a567351b", "/notice/gamil/2027-01/1.jpg"]];
+async function swap(st, origin) {
+  for (const [ym, old, file] of SWAP) {
+    const key = SUB.gamil.dir + ym, n = await st.get(key, { type: "json" }), p = n?.pages.find(p => p.id === old);
+    if (!p) continue;
+    try {
+      const f = await fetch(origin + file, { signal: AbortSignal.timeout(8000) });
+      if (!f.ok) throw new Error(file);
+      const r = await putImage(st, Buffer.from(await f.arrayBuffer()));
+      if (r.error) throw new Error(r.error);
+      p.id = r.id;
+      await st.setJSON(key, { ...n, updatedAt: new Date().toISOString() });
+      await st.delete(`img/${old}`);
+    } catch (e) { console.error("swap", e); }
+  }
+}
 const pub = n => ({ ym: n.ym, pages: n.pages, updatedAt: n.updatedAt });
 
 async function oldList(S) {
@@ -129,7 +146,7 @@ async function oldList(S) {
 
 export default async (req) => {
   const url = new URL(req.url), path = url.pathname, st = db();
-  if (req.method === "GET" && (url.searchParams.get("s") === "gamil" || path.startsWith("/g/"))) await seed(st, url.origin);
+  if (req.method === "GET" && (url.searchParams.get("s") === "gamil" || path.startsWith("/g/"))) { await seed(st, url.origin); await swap(st, url.origin); }
 
   if (req.method === "GET" && path.startsWith("/api/notice-img/")) {
     const id = path.split("/").pop();
