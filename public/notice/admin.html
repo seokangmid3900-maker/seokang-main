@@ -18,7 +18,7 @@ input,textarea,select{border:1.5px solid var(--line);border-radius:9px;padding:0
 textarea{padding:13px;min-height:390px;line-height:1.55;resize:vertical}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;font-weight:700;text-decoration:none;color:inherit}
 .b.f{background:var(--m);border-color:var(--m);color:#fff}.b.r{border-color:var(--bad);color:var(--bad)}.b:disabled{opacity:.45;cursor:default}
-#gate{max-width:420px;margin:12vh auto;padding:0 20px}#gate img{display:block;margin-bottom:22px}.head img{display:block}#gate h1{font-size:30px;letter-spacing:-.03em;margin-bottom:18px}#gate label{font-weight:700}#gate input{margin:6px 0 12px}#gate .b{width:100%}
+#gate,#set{max-width:420px;margin:12vh auto;padding:0 20px}#gate img,#set img{display:block;margin-bottom:22px}.head img{display:block}#set p:not(.err){color:var(--sub);margin:-8px 0 18px}#gate h1,#set h1{font-size:30px;letter-spacing:-.03em;margin-bottom:18px}#gate label,#set label{font-weight:700}#gate input,#set input{margin:6px 0 12px}#gate .b,#set .b{width:100%}
 .err{color:var(--bad);font-weight:600;margin-top:12px}
 .head{background:var(--m);color:#fff}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -58,6 +58,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::ba
 </head>
 <body>
 <form id="gate"><img src="/notice/logo.png" alt="서강학원" height="38"><h1>월간 안내문 올리기</h1><label for="pw">관리자 비밀번호</label><input id="pw" type="password" autocomplete="current-password" required><button class="b f">들어가기</button><p class="err" id="gerr" role="alert"></p></form>
+<form id="set" hidden><img src="/notice/logo.png" alt="서강학원" height="38"><h1>관리자 비밀번호 정하기</h1><p>월간 안내문을 올릴 때 쓸 비밀번호입니다. 8자 이상으로 정해 주세요. 예전에 쓰던 비밀번호는 쓸 수 없습니다.</p><label for="p1">새 비밀번호</label><input id="p1" type="password" autocomplete="new-password" minlength="8" maxlength="100" required><label for="p2">한 번 더 입력</label><input id="p2" type="password" autocomplete="new-password" required><button class="b f">비밀번호 등록하기</button><p class="err" id="serr" role="alert"></p></form>
 <div id="app" hidden>
 <div class="head"><div class="w"><img src="/notice/logo-white.png" alt="서강학원" height="28"><h1>월간 안내문 올리기</h1><a href="/notice/" target="_blank" id="see">학부모 화면 보기</a><button id="out">나가기</button></div></div>
 <div class="w">
@@ -188,7 +189,16 @@ $('#imp').onclick=async()=>{
   catch(e){toast(e.message,1)}
   b.disabled=false;b.textContent='지난 안내문 모두 가져오기';open(ym)};
 addEventListener('beforeunload',e=>{if(dirty&&!D)e.preventDefault()});
-if(D)login('');else{let s;try{s=sessionStorage.getItem('npw')}catch{}if(s)login(s).catch(()=>{try{sessionStorage.removeItem('npw')}catch{}})}
+const tok=(location.hash.match(/^#setup=([a-f0-9]{40})$/)||[])[1];
+if(tok&&!D){$('#gate').hidden=true;$('#set').hidden=false;
+  $('#set').onsubmit=async e=>{e.preventDefault();const a=$('#p1').value,b=$('#set .b');$('#serr').textContent='';
+    if(a!==$('#p2').value)return $('#serr').textContent='두 비밀번호가 다릅니다. 다시 입력해 주세요.';
+    b.disabled=true;
+    try{const r=await fetch('/api/notice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'setup',token:tok,password:a})}),d=await r.json();
+      if(!d.ok)throw Error(d.message);history.replaceState(null,'',location.pathname);await login(a);$('#set').hidden=true;toast('비밀번호를 등록했습니다')}
+    catch(x){$('#serr').textContent=x instanceof TypeError||x instanceof SyntaxError?'연결하지 못했습니다. 잠시 뒤 다시 눌러 주세요.':x.message}
+    b.disabled=false}}
+else if(D)login('');else{let s;try{s=sessionStorage.getItem('npw')}catch{}if(s)login(s).catch(()=>{try{sessionStorage.removeItem('npw')}catch{}})}
 }
 </script>
 </body>

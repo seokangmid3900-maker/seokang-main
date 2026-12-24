@@ -5,7 +5,8 @@
 //  POST /api/notice-upload       → 이미지 1장 올리기 (관리자, 본문 = 이미지 파일)
 //  POST /api/notice {action}     → login · list · save · delete · import-list · import-img (관리자)
 //
-// 비밀번호: Netlify 환경 변수 NOTICE_PASSWORD (없으면 ADMIN_PASSWORD).
+// 비밀번호: 1회용 설정 링크(/notice/admin.html#setup=…)에서 직접 정하고, 암호화된 값만 Blobs에 저장.
+//          정하기 전에는 환경 변수 NOTICE_PASSWORD · ADMIN_PASSWORD 를 씁니다.
 // 안내문에는 수강료 계좌가 들어가므로, 공개 저장소에 적힌 기본 비밀번호로는 열리지 않게 했습니다.
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
@@ -19,12 +20,36 @@ const ID = /^[a-f0-9]{24}$/;
 const db = () => getStore({ name: "monthly-notice", consistency: "strong" });
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
-function auth(given) {
-  const pw = process.env.NOTICE_PASSWORD || process.env.ADMIN_PASSWORD || "";
-  if (!pw || pw === DEFAULT_ADMIN_PASSWORD)
-    return json({ ok: false, code: "setup", message: "관리자 비밀번호가 아직 설정되지 않았습니다. Netlify 환경 변수 NOTICE_PASSWORD를 먼저 등록해 주세요." }, 403);
-  const h = v => crypto.createHash("sha256").update(String(v ?? "")).digest();
-  return crypto.timingSafeEqual(h(given), h(pw)) ? null : json({ ok: false, code: "pw", message: "비밀번호가 맞지 않습니다." }, 401);
+// 최초 비밀번호 설정 링크: 아래 값은 링크 속 1회용 키의 해시라서 공개되어도 키를 알 수 없습니다.
+// 비밀번호를 잊으면 새 키의 해시와 기한으로 바꿔 배포하면 됩니다.
+const SETUP_HASH = "1ef2ab59a00ed339dbae269495bf9fb52ca177f26fc26a7918e9c4719eefb863";
+const SETUP_UNTIL = Date.parse("2027-01-07T00:00:00+09:00");
+const sha = v => crypto.createHash("sha256").update(String(v ?? "")).digest();
+const scrypt = (pw, salt) => new Promise((ok, no) => crypto.scrypt(String(pw ?? ""), salt, 32, (e, k) => e ? no(e) : ok(k)));
+
+async function auth(st, given) {
+  const own = await st.get("auth/password", { type: "json" });
+  let good;
+  if (own) good = crypto.timingSafeEqual(await scrypt(given, own.salt), Buffer.from(own.hash, "hex"));
+  else {
+    const pw = process.env.NOTICE_PASSWORD || process.env.ADMIN_PASSWORD || "";
+    if (!pw || pw === DEFAULT_ADMIN_PASSWORD)
+      return json({ ok: false, code: "setup", message: "관리자 비밀번호를 아직 정하지 않았습니다. 받으신 비밀번호 설정 링크를 먼저 열어 주세요." }, 403);
+    good = crypto.timingSafeEqual(sha(given), sha(pw));
+  }
+  return good ? null : json({ ok: false, code: "pw", message: "비밀번호가 맞지 않습니다." }, 401);
+}
+async function setup(st, d) {
+  const used = await st.get("auth/setup-used");
+  if (!crypto.timingSafeEqual(sha(d.token), Buffer.from(SETUP_HASH, "hex")) || used === SETUP_HASH || Date.now() > SETUP_UNTIL)
+    return json({ ok: false, message: "이미 사용했거나 기한이 지난 설정 링크입니다. 새 링크를 받아 주세요." }, 403);
+  const pw = typeof d.password === "string" ? d.password : "";
+  if (pw.length < 8 || pw.length > 100) return json({ ok: false, message: "비밀번호는 8자 이상으로 정해 주세요." }, 400);
+  if (pw === DEFAULT_ADMIN_PASSWORD) return json({ ok: false, message: "예전에 쓰던 비밀번호는 쓸 수 없습니다. 다른 비밀번호로 정해 주세요." }, 400);
+  const salt = crypto.randomBytes(16).toString("hex");
+  await st.setJSON("auth/password", { salt, hash: (await scrypt(pw, salt)).toString("hex"), at: new Date().toISOString() });
+  await st.set("auth/setup-used", SETUP_HASH);
+  return json({ ok: true });
 }
 function sniff(b) {
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
@@ -94,13 +119,14 @@ export default async (req) => {
 
   if (path === "/api/notice-upload") {
     let pw = ""; try { pw = decodeURIComponent(req.headers.get("x-notice-pw") || ""); } catch {}
-    const no = auth(pw); if (no) return no;
+    const no = await auth(st, pw); if (no) return no;
     const r = await putImage(st, Buffer.from(await req.arrayBuffer()));
     return r.error ? json({ ok: false, message: r.error }, 400) : json({ ok: true, id: r.id });
   }
 
   let d; try { d = await req.json(); } catch { return json({ ok: false }, 400); }
-  const no = auth(d.password); if (no) return no;
+  if (d.action === "setup") return setup(st, d);
+  const no = await auth(st, d.password); if (no) return no;
 
   if (d.action === "save") {
     if (!YM.test(d.ym)) return json({ ok: false, message: "연도와 월을 확인해 주세요." }, 400);

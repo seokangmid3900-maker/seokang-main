@@ -30,5 +30,5 @@
 | `/n/2026-12` | 특정 달 안내문 (문자·카톡에 보내는 주소, 첫 장이 미리보기로 뜸) |
 | `/notice/admin.html` | 이미지 업로드 · 순서 · 제목 · 게시 · 학부모 문자 |
 
-- **먼저 할 일:** Netlify → Site configuration → Environment variables 에 `NOTICE_PASSWORD` 등록 후 다시 배포. (저장소에 적힌 기본 비밀번호로는 열리지 않습니다.)
+- **비밀번호:** 1회용 설정 링크에서 직접 정합니다(암호화해 Blobs에 저장). 잊었을 때는 `netlify/functions/notice.mjs`의 `SETUP_HASH`·`SETUP_UNTIL`을 새 값으로 바꿔 배포합니다.
 - 저장소: Netlify Blobs `monthly-notice` (한 달에 안내문 1건)
