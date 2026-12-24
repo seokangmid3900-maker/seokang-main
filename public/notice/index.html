@@ -107,7 +107,7 @@ dialog[open]{display:flex;flex-direction:column}
 {
 // 달마다 다른 대표색 (1월 → 12월)
 const sk=document.documentElement.dataset.s;
-const S=sk==='gamil'?{k:'gamil',name:'서강수학원 감일캠퍼스',home:'/gamil-notice',link:'/g/',tel:'02.406.3900',tel2:'02.406.6708',addr:'경기도 하남시 감일백제로 169, 601호 (현대타워)',kakao:'https://open.kakao.com/o/swKXiUXi',old:'https://seokang-gamil.netlify.app/letter/'}:sk==='cls'?{k:'cls',name:'CLS어학원 중등관',home:'/cls-notice',link:'/e/',floor:'3층',other:'수학',oh:'/notice/',ol:'/n/'}:{k:'math',name:'서강수학원 중등관',home:'/notice/',link:'/n/',floor:'2층',other:'영어',oh:'/cls-notice',ol:'/e/'};
+const S=sk==='gamil'?{k:'gamil',name:'서강수학원 감일캠퍼스',home:'/gamil-notice',link:'/g/',tel:'02.406.3900',tel2:'02.406.6708',addr:'경기도 하남시 감일백제로 169, 601호 (현대타워)',kakao:'https://open.kakao.com/o/swKXiUXi'}:sk==='cls'?{k:'cls',name:'CLS어학원 중등관',home:'/cls-notice',link:'/e/',floor:'3층',other:'수학',oh:'/notice/',ol:'/n/'}:{k:'math',name:'서강수학원 중등관',home:'/notice/',link:'/n/',floor:'2층',other:'영어',oh:'/cls-notice',ol:'/e/'};
 S.tel??='02.406.3900';
 const C=S.k==='gamil'?['#2B4C6B','#7A3F4B','#3F6B52','#9A5566','#3B7059','#2A6F73','#2C6788','#8A5A2B','#7C5B22','#8F4A2E','#5E4634','#1A2C4E']:S.k==='cls'?['#5B3FA8','#0B6B8A','#2B7A3E','#A8326E','#00706A','#3C5BB5','#B5471B','#7A3D9A','#1F6F8B','#8A4B12','#A52A4A','#17606C']:['#1D4FA8','#6546BE','#BE3A78','#C43C52','#2C7A4B','#0A7671','#0071A3','#C04A06','#8C5600','#A63F22','#75452A','#C4262E'];
 const $=s=>document.querySelector(s),D=window.NOTICE_DEMO;

@@ -16,8 +16,8 @@ import { json, clean } from "../lib/db.mjs";
 const SUB = {
   math: { name: "서강수학원 중등관", dir: "month/", home: "/notice/", link: "/n/", old: "https://seokang-monthly-notice.seokangmid3900.chatgpt.site" },
   cls: { name: "CLS어학원 중등관", dir: "cls/month/", home: "/cls-notice", link: "/e/", old: "https://cls-middle-monthly-notice.seokangmid3900.chatgpt.site" },
-  // 감일캠퍼스은 기존 사이트가 없어, 만들어 둔 이미지(public/notice/gamil/)를 불러옵니다.
-  gamil: { name: "서강수학원 감일캠퍼스", dir: "gamil/month/", home: "/gamil-notice", link: "/g/", ready: { "2027-01": 6 } },
+  // 감일캠퍼스는 기존 사이트가 없어, 만들어 둔 이미지(public/notice/gamil/)를 불러옵니다.
+  gamil: { name: "서강수학원 감일캠퍼스", dir: "gamil/month/", home: "/gamil-notice", link: "/g/", ready: { "2026-12": 7, "2027-01": 6 } },
 };
 const pick = v => Object.hasOwn(SUB, v) ? v : "math";
 const LINK = { n: "math", e: "cls", g: "gamil" };
@@ -80,6 +80,27 @@ async function all(st, S) {
 // 이미지 위 한 부분을 누르면 열리는 링크 (위치는 %: 왼쪽, 위, 너비, 높이)
 const link = p => /^https:\/\/[^\s"'<>]{4,200}$/.test(p.href || "") && Array.isArray(p.hot) && p.hot.length === 4 && p.hot.every(v => v >= 0 && v <= 100)
   ? { href: p.href, hot: p.hot.map(Number), label: clean(p.label, 30) || "열기" } : {};
+// 감일캠퍼스 12월 안내문(기존 /letter/2026-12)을 한 번만 저장합니다. 이후 관리자 화면에서 고치거나 지우면 그대로 유지됩니다.
+async function seed(st, origin) {
+  const S = SUB.gamil, ym = "2026-12", mark = "seed/gamil/" + ym, key = S.dir + ym;
+  if (await st.get(mark)) return;
+  await st.set(mark, "1");
+  try {
+    if (!await st.get(key, { type: "json" })) {
+      const get = async p => { const r = await fetch(origin + p, { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error(p); return r; };
+      const list = (await (await get("/notice/presets.json")).json())["gamil/" + ym];
+      const pages = await Promise.all(list.map(async (p, i) => {
+        const r = await putImage(st, Buffer.from(await (await get(`/notice/gamil/${ym}/${i + 1}.jpg`)).arrayBuffer()));
+        if (r.error) throw new Error(r.error);
+        return { id: r.id, title: p.title, note: p.note, w: p.w, h: p.h, ...link(p) };
+      }));
+      await st.setJSON(key, { ym, pages, status: "published", sms: "", updatedAt: new Date().toISOString() });
+    }
+    // 이미 게시된 1월 안내문의 옛 표기(감일관)를 감일캠퍼스로
+    const jan = await st.get(S.dir + "2027-01", { type: "json" }), txt = JSON.stringify(jan);
+    if (jan && txt.includes("감일관")) await st.setJSON(S.dir + "2027-01", JSON.parse(txt.replaceAll("감일관", "감일캠퍼스")));
+  } catch (e) { console.error("seed", e); await st.delete(mark); }
+}
 const pub = n => ({ ym: n.ym, pages: n.pages, updatedAt: n.updatedAt });
 
 async function oldList(S) {
@@ -108,6 +129,7 @@ async function oldList(S) {
 
 export default async (req) => {
   const url = new URL(req.url), path = url.pathname, st = db();
+  if (req.method === "GET" && (url.searchParams.get("s") === "gamil" || path.startsWith("/g/"))) await seed(st, url.origin);
 
   if (req.method === "GET" && path.startsWith("/api/notice-img/")) {
     const id = path.split("/").pop();
