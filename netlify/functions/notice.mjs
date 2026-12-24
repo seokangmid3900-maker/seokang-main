@@ -77,6 +77,9 @@ async function all(st, S) {
   return (await Promise.all(blobs.map(b => st.get(b.key, { type: "json" })))).filter(Boolean)
     .sort((a, b) => b.ym.localeCompare(a.ym));
 }
+// 이미지 위 한 부분을 누르면 열리는 링크 (위치는 %: 왼쪽, 위, 너비, 높이)
+const link = p => /^https:\/\/[^\s"'<>]{4,200}$/.test(p.href || "") && Array.isArray(p.hot) && p.hot.length === 4 && p.hot.every(v => v >= 0 && v <= 100)
+  ? { href: p.href, hot: p.hot.map(Number), label: clean(p.label, 30) || "열기" } : {};
 const pub = n => ({ ym: n.ym, pages: n.pages, updatedAt: n.updatedAt });
 
 async function oldList(S) {
@@ -154,7 +157,7 @@ export default async (req) => {
   if (d.action === "save") {
     if (!YM.test(d.ym)) return json({ ok: false, message: "연도와 월을 확인해 주세요." }, 400);
     const pages = (Array.isArray(d.pages) ? d.pages : []).slice(0, 30).filter(p => ID.test(p?.id))
-      .map((p, i) => ({ id: p.id, title: clean(p.title, 40) || `안내 ${i + 1}`, note: clean(p.note, 400), w: Math.min(9999, +p.w || 0), h: Math.min(9999, +p.h || 0) }));
+      .map((p, i) => ({ id: p.id, title: clean(p.title, 40) || `안내 ${i + 1}`, note: clean(p.note, 400), w: Math.min(9999, +p.w || 0), h: Math.min(9999, +p.h || 0), ...link(p) }));
     if (!pages.length) return json({ ok: false, message: "이미지를 한 장 이상 올려 주세요." }, 400);
     const key = S.dir + d.ym, prev = await st.get(key, { type: "json" });
     await st.setJSON(key, { ym: d.ym, pages, status: d.status === "draft" ? "draft" : "published", sms: clean(d.sms, 1500), updatedAt: new Date().toISOString() });

@@ -27,6 +27,7 @@ header a.go{margin-left:auto;font-weight:700;padding:10px 0}
 header a.go:hover{text-decoration:underline;text-underline-offset:5px}
 .hero{background:var(--m);color:#fff;overflow:hidden}
 .hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:20px 56px;align-items:center;padding-top:36px;padding-bottom:44px}
+.snow{background-image:radial-gradient(circle,rgb(255 255 255/.75) 2.5px,transparent 3px),radial-gradient(circle,rgb(255 255 255/.4) 4px,transparent 4.5px),radial-gradient(circle,rgb(255 255 255/.5) 1.5px,transparent 2px);background-size:173px 211px,257px 293px,97px 131px;background-position:20px 30px,120px 90px,50px 60px}
 .num{font-weight:800;font-size:clamp(150px,25vw,330px);line-height:.82;letter-spacing:-.075em;margin-left:-.04em;display:flex;align-items:baseline;font-variant-numeric:lining-nums}
 .num small{font-size:.3em;letter-spacing:-.04em;margin-left:.22em}
 .hero h1{font-size:clamp(23px,2.6vw,32px);line-height:1.3;font-weight:700;letter-spacing:-.025em;margin-bottom:18px}
@@ -46,6 +47,7 @@ nav.tabs a.on{background:var(--m);color:#fff}
 .pg h2{font-size:clamp(24px,3vw,32px);line-height:1.25;font-weight:800;letter-spacing:-.03em}
 .pg .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
 .zoom{flex:none;display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;color:var(--m);min-height:44px}
+.pw{position:relative}.hot{position:absolute;border-radius:12px}.hot:hover{box-shadow:0 0 0 4px #fff}.note a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .note{white-space:pre-line;font-size:18px;line-height:1.6;margin:-4px 0 16px;max-width:60ch}
 [data-s=cls] header b{color:#17606C}
 header .cls{font-size:30px;font-weight:900;letter-spacing:-.05em;margin-right:3px}
@@ -93,7 +95,7 @@ dialog[open]{display:flex;flex-direction:column}
  .mo.no{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{@page{margin:8mm}header,.hero,nav.tabs,.help,.past,footer,.zoom,.toast{display:none!important}.pages{padding:0}.pg{padding:0;margin:0 auto;break-inside:avoid;break-after:page}.pg:last-child{break-after:auto}.pic img{max-height:235mm;width:auto;max-width:100%;margin:auto}}
+@media print{@page{margin:8mm}header,.hero,nav.tabs,.help,.past,footer,.zoom,.toast{display:none!important}.hot{display:none}.pages{padding:0}.pg{padding:0;margin:0 auto;break-inside:avoid;break-after:page}.pg:last-child{break-after:auto}.pic img{max-height:235mm;width:auto;max-width:100%;margin:auto}}
 </style>
 </head>
 <body>
@@ -105,9 +107,9 @@ dialog[open]{display:flex;flex-direction:column}
 {
 // 달마다 다른 대표색 (1월 → 12월)
 const sk=document.documentElement.dataset.s;
-const S=sk==='gamil'?{k:'gamil',name:'서강수학원 감일관',home:'/gamil-notice',link:'/g/',tel:'02.406.6708',addr:'경기도 하남시 감일백제로 169, 601호 (현대타워)',kakao:'https://open.kakao.com/o/swKXiUXi',old:'https://seokang-gamil.netlify.app/letter/'}:sk==='cls'?{k:'cls',name:'CLS어학원 중등관',home:'/cls-notice',link:'/e/',floor:'3층',other:'수학',oh:'/notice/',ol:'/n/'}:{k:'math',name:'서강수학원 중등관',home:'/notice/',link:'/n/',floor:'2층',other:'영어',oh:'/cls-notice',ol:'/e/'};
+const S=sk==='gamil'?{k:'gamil',name:'서강수학원 감일관',home:'/gamil-notice',link:'/g/',tel:'02.406.3900',tel2:'02.406.6708',addr:'경기도 하남시 감일백제로 169, 601호 (현대타워)',kakao:'https://open.kakao.com/o/swKXiUXi',old:'https://seokang-gamil.netlify.app/letter/'}:sk==='cls'?{k:'cls',name:'CLS어학원 중등관',home:'/cls-notice',link:'/e/',floor:'3층',other:'수학',oh:'/notice/',ol:'/n/'}:{k:'math',name:'서강수학원 중등관',home:'/notice/',link:'/n/',floor:'2층',other:'영어',oh:'/cls-notice',ol:'/e/'};
 S.tel??='02.406.3900';
-const C=S.k==='gamil'?['#C94A00','#12308F','#0B7F6C','#B3265E','#2C7A4B','#0071A3','#6546BE','#C04A06','#8C5600','#A63F22','#1746C9','#0B1F6B']:S.k==='cls'?['#5B3FA8','#0B6B8A','#2B7A3E','#A8326E','#00706A','#3C5BB5','#B5471B','#7A3D9A','#1F6F8B','#8A4B12','#A52A4A','#17606C']:['#1D4FA8','#6546BE','#BE3A78','#C43C52','#2C7A4B','#0A7671','#0071A3','#C04A06','#8C5600','#A63F22','#75452A','#C4262E'];
+const C=S.k==='gamil'?['#2B4C6B','#7A3F4B','#3F6B52','#9A5566','#3B7059','#2A6F73','#2C6788','#8A5A2B','#7C5B22','#8F4A2E','#5E4634','#1A2C4E']:S.k==='cls'?['#5B3FA8','#0B6B8A','#2B7A3E','#A8326E','#00706A','#3C5BB5','#B5471B','#7A3D9A','#1F6F8B','#8A4B12','#A52A4A','#17606C']:['#1D4FA8','#6546BE','#BE3A78','#C43C52','#2C7A4B','#0A7671','#0071A3','#C04A06','#8C5600','#A63F22','#75452A','#C4262E'];
 const $=s=>document.querySelector(s),D=window.NOTICE_DEMO;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const src=p=>D?D.src(p):`/api/notice-img/${p.id}`;
@@ -127,11 +129,11 @@ function show(n){
   cur=n;const [y,m]=parts(n.ym);
   document.documentElement.style.setProperty('--m',C[m-1]);
   document.title=`${y}년 ${m}월 ${S.name} 안내`;
-  $('#main').innerHTML=`<section class="hero"><div class="w"><div class="num" aria-hidden="true">${m}<small>월</small></div>
+  $('#main').innerHTML=`<section class="hero${S.k==='gamil'&&(m<3||m===12)?' snow':''}"><div class="w"><div class="num" aria-hidden="true">${m}<small>월</small></div>
    <div><h1>${y}년 ${m}월<br>${S.name} 안내</h1><ol class="toc">${n.pages.map((p,i)=>`<li><a href="#p${i+1}"><i>${i+1}</i>${esc(p.title)}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5"/></svg></a></li>`).join('')}</ol></div></div></section>
   <nav class="tabs" aria-label="안내 바로가기"><div class="w">${n.pages.map((p,i)=>`<a href="#p${i+1}">${esc(p.title)}</a>`).join('')}</div></nav>
-  <div class="pages">${n.pages.map((p,i)=>`<section class="pg" id="p${i+1}"><div class="top"><h2>${esc(p.title)}</h2><button class="zoom" data-i="${i}"><svg width="19" height="19" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5M8 5.5v5M5.500 8h5"/></svg>크게 보기</button></div>${p.note?`<p class="note">${esc(p.note)}</p>`:''}<button class="pic" data-i="${i}" aria-label="${esc(p.title)} 크게 보기"><img src="${esc(src(p))}" alt="${y}년 ${m}월 안내문: ${esc(p.title)}" ${p.w&&p.h?`width="${+p.w}" height="${+p.h}"`:''} ${i>1?'loading="lazy"':''}></button></section>`).join('')}</div>
-  <section class="help"><div class="w"><h2>궁금한 점은 편하게 문의해 주세요</h2><a class="btn f" href="tel:${S.tel.replace(/\D/g,'')}">전화 ${S.tel}</a>${S.kakao?`<a class="btn o" href="${S.kakao}" target="_blank" rel="noopener">카톡 1:1 상담</a>`:''}<button class="btn" id="copy">링크 복사</button><button class="btn" id="print">인쇄 · PDF 저장</button>${other.length&&!D?`<a class="btn o" href="${other.includes(n.ym)?S.ol+n.ym:S.oh}">${S.other} 안내문도 보기</a>`:''}</div></section>
+  <div class="pages">${n.pages.map((p,i)=>`<section class="pg" id="p${i+1}"><div class="top"><h2>${esc(p.title)}</h2><button class="zoom" data-i="${i}"><svg width="19" height="19" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5M8 5.5v5M5.500 8h5"/></svg>크게 보기</button></div>${p.note?`<p class="note">${esc(p.note).replace(/https:\/\/[\w.\/-]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`)}</p>`:''}<div class="pw"><button class="pic" data-i="${i}" aria-label="${esc(p.title)} 크게 보기"><img src="${esc(src(p))}" alt="${y}년 ${m}월 안내문: ${esc(p.title)}" ${p.w&&p.h?`width="${+p.w}" height="${+p.h}"`:''} ${i>1?'loading="lazy"':''}></button>${p.hot&&/^https:/.test(p.href)?`<a class="hot" href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="${esc(p.label)}" style="left:${+p.hot[0]}%;top:${+p.hot[1]}%;width:${+p.hot[2]}%;height:${+p.hot[3]}%"></a>`:''}</div></section>`).join('')}</div>
+  <section class="help"><div class="w"><h2>궁금한 점은 편하게 문의해 주세요</h2><a class="btn f" href="tel:${S.tel.replace(/\D/g,'')}">전화 ${S.tel}</a>${S.tel2?`<a class="btn f" href="tel:${S.tel2.replace(/\D/g,'')}">전화 ${S.tel2}</a>`:''}${S.kakao?`<a class="btn o" href="${S.kakao}" target="_blank" rel="noopener">카톡 1:1 상담</a>`:''}<button class="btn" id="copy">링크 복사</button><button class="btn" id="print">인쇄 · PDF 저장</button>${other.length&&!D?`<a class="btn o" href="${other.includes(n.ym)?S.ol+n.ym:S.oh}">${S.other} 안내문도 보기</a>`:''}</div></section>
   <section class="past" id="past"><div class="w"><h2>지난 안내</h2><p>달을 누르면 그달 안내문이 열립니다.</p>${past()}${S.old?`<p style="margin-top:26px"><a class="btn" href="${S.old}">2026년 12월까지 안내문 보기</a></p>`:''}</div></section>`;
   $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(link(n.ym));toast('링크를 복사했습니다')}catch{toast(link(n.ym))}};
   $('#print').onclick=async()=>{const im=[...document.querySelectorAll('.pic img')];im.forEach(i=>i.loading='eager');await Promise.all(im.map(i=>i.decode().catch(()=>{})));window.print()};
@@ -159,7 +161,7 @@ $('#box').onkeydown=e=>{if(e.key==='ArrowLeft')go(at-1,1);if(e.key==='ArrowRight
 $('#reel').onscroll=()=>{const r=$('#reel'),i=Math.round(r.scrollLeft/r.clientWidth);if(i!==at&&cur.pages[i]){at=i;cap()}};
 const pick=()=>{const ym=(location.pathname.match(/\/[neg]\/(\d{4}-\d\d)/)||[])[1]||new URLSearchParams(location.search).get('notice');return list.find(n=>n.ym===ym)||list[0]};
 const empty=(t,s)=>$('#main').innerHTML=`<div class="msg"><h1>${t}</h1><p>${s}</p></div>`;
-if(S.k==='gamil'){$('header b').textContent='감일관';const f=$('footer .w');f.querySelector('b').textContent=S.name;f.querySelector('span').textContent=S.addr;const t=f.querySelector('a');t.href='tel:024066708';t.textContent=S.tel;const a=f.querySelector('a:last-child');if(/admin/.test(a.href))a.href+='?s=gamil'}
+if(S.k==='gamil'){$('header b').textContent='감일관';const f=$('footer .w');f.querySelector('b').textContent=S.name;f.querySelector('span').textContent=S.addr;const t=f.querySelector('a');t.insertAdjacentHTML('afterend','<a href="tel:024066708">02.406.6708</a>');const a=f.querySelector('a:last-child');if(/admin/.test(a.href))a.href+='?s=gamil'}
 if(S.k==='cls'){const b=$('header .w');b.querySelector('img').remove();b.querySelector('b').innerHTML='<span class="cls">CLS</span>어학원 중등관';const f=$('footer .w');f.querySelector('img').remove();f.querySelector('b').textContent=S.name;f.querySelector('span').textContent='서울시 송파구 거마로 51, 3층';const a=f.querySelector('a:last-child');if(/admin/.test(a.href))a.href+='?s=cls'}
 (async()=>{
   try{const d=D?await D.api({action:'public'}):await(await fetch('/api/notice?s='+S.k)).json();if(!d.ok)throw 0;list=d.notices;other=d.other||[]}

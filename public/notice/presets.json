@@ -126,7 +126,15 @@
   },
   {
    "title": "이벤트와 상담 안내",
-   "note": "첫 달 수강료 30% 할인(2월까지), 친구 소개 시 상품권 1만원\n카톡 1:1 상담: https://open.kakao.com/o/swKXiUXi"
+   "note": "첫 달 수강료 30% 할인(2월까지), 친구 소개 시 상품권 1만원\n전화 상담: 02.406.3900 / 02.406.6708\n카톡 1:1 상담: https://open.kakao.com/o/swKXiUXi",
+   "href": "https://open.kakao.com/o/swKXiUXi",
+   "hot": [
+    66.7,
+    62.2,
+    27.3,
+    29.2
+   ],
+   "label": "카톡 1:1 상담 열기"
   }
  ]
 }
