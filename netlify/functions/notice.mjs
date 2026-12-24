@@ -102,7 +102,7 @@ async function seed(st, origin) {
   } catch (e) { console.error("seed", e); await st.delete(mark); }
 }
 // 이미 게시된 그림을 새 파일로 한 번만 바꿉니다: [달, 처음 그림 id, 새 파일, 판]. 그림을 고치면 판 번호만 올립니다. 그 사이 직접 바꾼 그림은 건드리지 않습니다.
-const SWAP = [["2027-01", "570253c48b649d4a177e28a5", "/notice/gamil/2027-01/1.jpg", 1]];
+const SWAP = [["2027-01", "570253c48b649d4a177e28a5", "/notice/gamil/2027-01/1.jpg", 2]];
 async function swap(st, origin) {
   for (const [ym, first, file, v] of SWAP) {
     const mark = "swap" + file, last = await st.get(mark, { type: "json" }), old = last?.id || first;
