@@ -104,8 +104,10 @@ dialog[open]{display:flex;flex-direction:column}
 <script>
 {
 // 달마다 다른 대표색 (1월 → 12월)
-const S=document.documentElement.dataset.s==='cls'?{k:'cls',name:'CLS어학원 중등관',home:'/cls-notice',link:'/e/',floor:'3층',other:'수학',oh:'/notice/',ol:'/n/'}:{k:'math',name:'서강수학원 중등관',home:'/notice/',link:'/n/',floor:'2층',other:'영어',oh:'/cls-notice',ol:'/e/'};
-const C=S.k==='cls'?['#5B3FA8','#0B6B8A','#2B7A3E','#A8326E','#00706A','#3C5BB5','#B5471B','#7A3D9A','#1F6F8B','#8A4B12','#A52A4A','#17606C']:['#1D4FA8','#6546BE','#BE3A78','#C43C52','#2C7A4B','#0A7671','#0071A3','#C04A06','#8C5600','#A63F22','#75452A','#C4262E'];
+const sk=document.documentElement.dataset.s;
+const S=sk==='gamil'?{k:'gamil',name:'서강수학원 감일관',home:'/gamil-notice',link:'/g/',tel:'02.406.6708',addr:'경기도 하남시 감일백제로 169, 601호 (현대타워)',kakao:'https://open.kakao.com/o/swKXiUXi',old:'https://seokang-gamil.netlify.app/letter/'}:sk==='cls'?{k:'cls',name:'CLS어학원 중등관',home:'/cls-notice',link:'/e/',floor:'3층',other:'수학',oh:'/notice/',ol:'/n/'}:{k:'math',name:'서강수학원 중등관',home:'/notice/',link:'/n/',floor:'2층',other:'영어',oh:'/cls-notice',ol:'/e/'};
+S.tel??='02.406.3900';
+const C=S.k==='gamil'?['#C94A00','#12308F','#0B7F6C','#B3265E','#2C7A4B','#0071A3','#6546BE','#C04A06','#8C5600','#A63F22','#1746C9','#0B1F6B']:S.k==='cls'?['#5B3FA8','#0B6B8A','#2B7A3E','#A8326E','#00706A','#3C5BB5','#B5471B','#7A3D9A','#1F6F8B','#8A4B12','#A52A4A','#17606C']:['#1D4FA8','#6546BE','#BE3A78','#C43C52','#2C7A4B','#0A7671','#0071A3','#C04A06','#8C5600','#A63F22','#75452A','#C4262E'];
 const $=s=>document.querySelector(s),D=window.NOTICE_DEMO;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const src=p=>D?D.src(p):`/api/notice-img/${p.id}`;
@@ -129,8 +131,8 @@ function show(n){
    <div><h1>${y}년 ${m}월<br>${S.name} 안내</h1><ol class="toc">${n.pages.map((p,i)=>`<li><a href="#p${i+1}"><i>${i+1}</i>${esc(p.title)}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5"/></svg></a></li>`).join('')}</ol></div></div></section>
   <nav class="tabs" aria-label="안내 바로가기"><div class="w">${n.pages.map((p,i)=>`<a href="#p${i+1}">${esc(p.title)}</a>`).join('')}</div></nav>
   <div class="pages">${n.pages.map((p,i)=>`<section class="pg" id="p${i+1}"><div class="top"><h2>${esc(p.title)}</h2><button class="zoom" data-i="${i}"><svg width="19" height="19" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5M8 5.5v5M5.500 8h5"/></svg>크게 보기</button></div>${p.note?`<p class="note">${esc(p.note)}</p>`:''}<button class="pic" data-i="${i}" aria-label="${esc(p.title)} 크게 보기"><img src="${esc(src(p))}" alt="${y}년 ${m}월 안내문: ${esc(p.title)}" ${p.w&&p.h?`width="${+p.w}" height="${+p.h}"`:''} ${i>1?'loading="lazy"':''}></button></section>`).join('')}</div>
-  <section class="help"><div class="w"><h2>궁금한 점은 편하게 문의해 주세요</h2><a class="btn f" href="tel:024063900">전화 02.406.3900</a><button class="btn" id="copy">링크 복사</button><button class="btn" id="print">인쇄 · PDF 저장</button>${other.length&&!D?`<a class="btn o" href="${other.includes(n.ym)?S.ol+n.ym:S.oh}">${S.other} 안내문도 보기</a>`:''}</div></section>
-  <section class="past" id="past"><div class="w"><h2>지난 안내</h2><p>달을 누르면 그달 안내문이 열립니다.</p>${past()}</div></section>`;
+  <section class="help"><div class="w"><h2>궁금한 점은 편하게 문의해 주세요</h2><a class="btn f" href="tel:${S.tel.replace(/\D/g,'')}">전화 ${S.tel}</a>${S.kakao?`<a class="btn o" href="${S.kakao}" target="_blank" rel="noopener">카톡 1:1 상담</a>`:''}<button class="btn" id="copy">링크 복사</button><button class="btn" id="print">인쇄 · PDF 저장</button>${other.length&&!D?`<a class="btn o" href="${other.includes(n.ym)?S.ol+n.ym:S.oh}">${S.other} 안내문도 보기</a>`:''}</div></section>
+  <section class="past" id="past"><div class="w"><h2>지난 안내</h2><p>달을 누르면 그달 안내문이 열립니다.</p>${past()}${S.old?`<p style="margin-top:26px"><a class="btn" href="${S.old}">2026년 12월까지 안내문 보기</a></p>`:''}</div></section>`;
   $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(link(n.ym));toast('링크를 복사했습니다')}catch{toast(link(n.ym))}};
   $('#print').onclick=async()=>{const im=[...document.querySelectorAll('.pic img')];im.forEach(i=>i.loading='eager');await Promise.all(im.map(i=>i.decode().catch(()=>{})));window.print()};
   spy?.disconnect();
@@ -155,12 +157,13 @@ $('#prev').onclick=()=>go(at-1,1);$('#next').onclick=()=>go(at+1,1);$('#close').
 $('#box').onclose=()=>{document.body.style.overflow='';document.querySelectorAll('.reel .z').forEach(d=>d.classList.remove('z'))};
 $('#box').onkeydown=e=>{if(e.key==='ArrowLeft')go(at-1,1);if(e.key==='ArrowRight')go(at+1,1)};
 $('#reel').onscroll=()=>{const r=$('#reel'),i=Math.round(r.scrollLeft/r.clientWidth);if(i!==at&&cur.pages[i]){at=i;cap()}};
-const pick=()=>{const ym=(location.pathname.match(/\/[ne]\/(\d{4}-\d\d)/)||[])[1]||new URLSearchParams(location.search).get('notice');return list.find(n=>n.ym===ym)||list[0]};
+const pick=()=>{const ym=(location.pathname.match(/\/[neg]\/(\d{4}-\d\d)/)||[])[1]||new URLSearchParams(location.search).get('notice');return list.find(n=>n.ym===ym)||list[0]};
 const empty=(t,s)=>$('#main').innerHTML=`<div class="msg"><h1>${t}</h1><p>${s}</p></div>`;
+if(S.k==='gamil'){$('header b').textContent='감일관';const f=$('footer .w');f.querySelector('b').textContent=S.name;f.querySelector('span').textContent=S.addr;const t=f.querySelector('a');t.href='tel:024066708';t.textContent=S.tel;const a=f.querySelector('a:last-child');if(/admin/.test(a.href))a.href+='?s=gamil'}
 if(S.k==='cls'){const b=$('header .w');b.querySelector('img').remove();b.querySelector('b').innerHTML='<span class="cls">CLS</span>어학원 중등관';const f=$('footer .w');f.querySelector('img').remove();f.querySelector('b').textContent=S.name;f.querySelector('span').textContent='서울시 송파구 거마로 51, 3층';const a=f.querySelector('a:last-child');if(/admin/.test(a.href))a.href+='?s=cls'}
 (async()=>{
   try{const d=D?await D.api({action:'public'}):await(await fetch('/api/notice?s='+S.k)).json();if(!d.ok)throw 0;list=d.notices;other=d.other||[]}
-  catch{return empty('안내문을 불러오지 못했습니다','인터넷 연결을 확인하고 새로고침해 주세요. 급한 문의는 02.406.3900으로 전화해 주세요.')}
+  catch{return empty('안내문을 불러오지 못했습니다','인터넷 연결을 확인하고 새로고침해 주세요. 급한 문의는 '+S.tel+'으로 전화해 주세요.')}
   if(!list.length)return empty('아직 게시된 안내문이 없습니다','새 안내문이 올라오면 이 주소에서 볼 수 있습니다.');
   show(pick());if(/^#(p\d+|past)$/.test(location.hash))$(location.hash)?.scrollIntoView();
 })();

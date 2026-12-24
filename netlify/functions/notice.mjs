@@ -1,4 +1,4 @@
-// 월간 안내문 API — 수학(/notice) · 영어(/cls-notice). s=cls 이면 영어 — Netlify Blobs
+// 월간 안내문 API — 수학(/notice) · 영어(/cls-notice, s=cls) · 감일관(/gamil-notice, s=gamil) — Netlify Blobs
 //  GET  /api/notice              → 게시된 안내문 전체 (최신 달부터)
 //  GET  /api/notice-img/:id      → 안내문 이미지
 //  GET  /n/2026-12 · /e/2026-12  → 그 달 안내문 화면 (카톡·문자 링크 미리보기에 첫 장이 뜸)
@@ -16,8 +16,11 @@ import { json, clean } from "../lib/db.mjs";
 const SUB = {
   math: { name: "서강수학원 중등관", dir: "month/", home: "/notice/", link: "/n/", old: "https://seokang-monthly-notice.seokangmid3900.chatgpt.site" },
   cls: { name: "CLS어학원 중등관", dir: "cls/month/", home: "/cls-notice", link: "/e/", old: "https://cls-middle-monthly-notice.seokangmid3900.chatgpt.site" },
+  // 감일관은 기존 사이트가 없어, 만들어 둔 이미지(public/notice/gamil/)를 불러옵니다.
+  gamil: { name: "서강수학원 감일관", dir: "gamil/month/", home: "/gamil-notice", link: "/g/", ready: { "2027-01": 6 } },
 };
-const pick = v => v === "cls" ? "cls" : "math";
+const pick = v => Object.hasOwn(SUB, v) ? v : "math";
+const LINK = { n: "math", e: "cls", g: "gamil" };
 const MAX = 5 * 1024 * 1024;
 const YM = /^20\d\d-(0[1-9]|1[0-2])$/;
 const ID = /^[a-f0-9]{24}$/;
@@ -77,6 +80,7 @@ async function all(st, S) {
 const pub = n => ({ ym: n.ym, pages: n.pages, updatedAt: n.updatedAt });
 
 async function oldList(S) {
+  if (S.ready) return Object.entries(S.ready).map(([ym, n]) => ({ ym, pages: Array.from({ length: n }, (_, i) => ({ name: "", url: `/notice/gamil/${ym}/${i + 1}.jpg` })) }));
   if (S === SUB.cls) {
     const r = await fetch(`${S.old}/api/months`, { signal: AbortSignal.timeout(8000) });
     if (!r.ok) throw new Error("old site " + r.status);
@@ -110,9 +114,9 @@ export default async (req) => {
       "Cache-Control": "public, max-age=31536000, immutable" } });
   }
 
-  const page = /^\/(n|e)\/([^/]+)$/.exec(path), clsHome = /^\/cls-notice\/?$/.test(path);
-  if (req.method === "GET" && (page || clsHome)) {
-    const s = clsHome || page[1] === "e" ? "cls" : "math", S = SUB[s], ym = page?.[2];
+  const page = /^\/([neg])\/([^/]+)$/.exec(path), home = /^\/(cls|gamil)-notice\/?$/.exec(path);
+  if (req.method === "GET" && (page || home)) {
+    const s = home ? home[1] : LINK[page[1]], S = SUB[s], ym = page?.[2];
     let t = `${S.name} 월간 안내`, d = "이달의 수업계획, 행사, 수강등록 안내를 확인하세요.", img = "";
     if (ym) {
       const n = YM.test(ym) && await st.get(S.dir + ym, { type: "json" });
@@ -130,7 +134,7 @@ export default async (req) => {
 
   if (req.method === "GET") {
     const s = pick(url.searchParams.get("s")), on = async k => (await all(st, SUB[k])).filter(n => n.status === "published").map(pub);
-    const [mine, others] = await Promise.all([on(s), on(s === "cls" ? "math" : "cls")]);
+    const [mine, others] = await Promise.all([on(s), s === "gamil" ? [] : on(s === "cls" ? "math" : "cls")]);
     return json({ ok: true, notices: mine, other: others.map(n => n.ym) });
   }
   if (req.method !== "POST") return json({ ok: false }, 405);
@@ -146,7 +150,7 @@ export default async (req) => {
   if (d.action === "setup") return setup(st, d);
   const no = await auth(st, d.password); if (no) return no;
 
-  const S = SUB[pick(d.s)];
+  const S = SUB[pick(d.s)], OLD = S.old || url.origin;
   if (d.action === "save") {
     if (!YM.test(d.ym)) return json({ ok: false, message: "연도와 월을 확인해 주세요." }, 400);
     const pages = (Array.isArray(d.pages) ? d.pages : []).slice(0, 30).filter(p => ID.test(p?.id))
@@ -163,8 +167,8 @@ export default async (req) => {
     try { return json({ ok: true, months: await oldList(S) }); }
     catch { return json({ ok: false, message: "기존 사이트에서 목록을 가져오지 못했습니다. 이미지를 직접 올려 주세요." }, 502); }
   } else if (d.action === "import-img") {
-    let u; try { u = new URL(String(d.url), S.old); } catch { return json({ ok: false }, 400); }
-    if (u.origin !== S.old) return json({ ok: false }, 400);
+    let u; try { u = new URL(String(d.url), OLD); } catch { return json({ ok: false }, 400); }
+    if (u.origin !== OLD || (S.ready && !u.pathname.startsWith("/notice/gamil/"))) return json({ ok: false }, 400);
     try {
       const r = await fetch(u, { signal: AbortSignal.timeout(8000), redirect: "error" });
       if (!r.ok) throw 0;
@@ -175,4 +179,4 @@ export default async (req) => {
   return json({ ok: true, notices: await all(st, S) });
 };
 
-export const config = { path: ["/api/notice", "/api/notice-upload", "/api/notice-img/:id", "/n/:ym", "/e/:ym", "/cls-notice", "/cls-notice/"] };
+export const config = { path: ["/api/notice", "/api/notice-upload", "/api/notice-img/:id", "/n/:ym", "/e/:ym", "/g/:ym", "/cls-notice", "/cls-notice/", "/gamil-notice", "/gamil-notice/"] };

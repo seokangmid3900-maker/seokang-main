@@ -24,7 +24,7 @@ textarea{padding:13px;min-height:390px;line-height:1.55;resize:vertical}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
 .head .w{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding-top:18px;padding-bottom:18px}
 .head h1{font-size:26px;letter-spacing:-.03em;margin-right:auto}.head a,.head button{color:#fff;background:none;border:0;font-weight:700;text-decoration:underline;text-underline-offset:5px;padding:8px 0}
-.sj{border-bottom:1px solid var(--line)}.sj .w{display:flex;gap:28px}.sj button{border:0;background:none;padding:15px 2px 12px;font-size:20px;font-weight:700;color:var(--sub);border-bottom:4px solid transparent;letter-spacing:-.02em}.sj [aria-pressed=true]{color:var(--m);border-color:var(--m)}
+.sj{border-bottom:1px solid var(--line)}.sj .w{display:flex;gap:28px;overflow-x:auto}.sj button{flex:none}.sj button{border:0;background:none;padding:15px 2px 12px;font-size:20px;font-weight:700;color:var(--sub);border-bottom:4px solid transparent;letter-spacing:-.02em}.sj [aria-pressed=true]{color:var(--m);border-color:var(--m)}
 .it textarea{min-height:104px;margin-top:8px;padding:9px 11px;font-size:16px;line-height:1.45}
 .fill{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:12px 14px;margin:16px 0 0}.fill p{flex:1 1 260px;font-weight:600}
 .cnt{color:var(--sub);font-size:15px;margin-top:6px}.cnt.over{color:var(--bad);font-weight:700}
@@ -65,7 +65,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::ba
 <form id="set" hidden><img src="/notice/logo.png" alt="서강학원" height="38"><h1>관리자 비밀번호 정하기</h1><p>월간 안내문을 올릴 때 쓸 비밀번호입니다. 8자 이상으로 정해 주세요. 예전에 쓰던 비밀번호는 쓸 수 없습니다.</p><label for="p1">새 비밀번호</label><input id="p1" type="password" autocomplete="new-password" minlength="8" maxlength="100" required><label for="p2">한 번 더 입력</label><input id="p2" type="password" autocomplete="new-password" required><button class="b f">비밀번호 등록하기</button><p class="err" id="serr" role="alert"></p></form>
 <div id="app" hidden>
 <div class="head"><div class="w"><img src="/notice/logo-white.png" alt="서강학원" height="28"><h1>월간 안내문 올리기</h1><a href="/notice/" target="_blank" id="see">학부모 화면 보기</a><button id="out">나가기</button></div></div>
-<div class="sj"><div class="w" role="group" aria-label="과목"><button data-s="math">수학 안내문</button><button data-s="cls">영어(CLS) 안내문</button></div></div>
+<div class="sj"><div class="w" role="group" aria-label="과목"><button data-s="math">수학 안내문</button><button data-s="cls">영어(CLS) 안내문</button><button data-s="gamil">감일관 안내문</button></div></div>
 <div class="w">
  <div class="ms"><div class="t"><h2>1. 몇 월 안내문인가요?</h2><select id="year" aria-label="연도"></select></div><div class="yr" id="months"></div></div>
  <div class="cols"><div>
@@ -74,7 +74,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::ba
    <div class="fill" id="fill" hidden><p>이 달 안내문을 읽고 정리해 둔 제목과 주요 내용이 있습니다.</p><button class="b f" id="dofill">제목 · 주요 내용 채우기</button></div>
    <p class="hint" id="hint" hidden>끌어서 순서를 바꾸세요. 제목은 목차가 되고, 주요 내용은 안내문 위와 학부모 문자에 들어갑니다.</p>
    <div id="grid"></div>
-   <div class="imp"><h2>기존 사이트 안내문 가져오기</h2><p>예전 월간 안내 사이트에 있는 안내문을 원본 화질로 옮겨 옵니다. 이미 올라와 있는 달은 건드리지 않습니다.</p><button class="b" id="imp">지난 안내문 모두 가져오기</button></div>
+   <div class="imp"><h2 id="ih">기존 사이트 안내문 가져오기</h2><p id="ip">예전 월간 안내 사이트에 있는 안내문을 원본 화질로 옮겨 옵니다. 이미 올라와 있는 달은 건드리지 않습니다.</p><button class="b" id="imp">지난 안내문 모두 가져오기</button></div>
  </div>
  <aside>
    <section><h2>3. 게시하기</h2><div class="state" id="state"></div><button class="b f" id="pub">게시하기</button><button class="b" id="draft">비공개로 저장</button><button class="b r" id="del" hidden>이 달 안내문 삭제</button></section>
@@ -86,7 +86,8 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::ba
 {
 const SUBS={math:{name:'서강수학원 중등관',hi:'서강수학원입니다',sign:'서강수학원[중등관] 02.406.3900',see:'/notice/',link:'/n/',C:['#1D4FA8','#6546BE','#BE3A78','#C43C52','#2C7A4B','#0A7671','#0071A3','#C04A06','#8C5600','#A63F22','#75452A','#C4262E']},
  cls:{name:'CLS어학원 중등관',hi:'CLS어학원입니다',sign:'CLS어학원[중등관] 02.406.3900',see:'/cls-notice',link:'/e/',C:['#5B3FA8','#0B6B8A','#2B7A3E','#A8326E','#00706A','#3C5BB5','#B5471B','#7A3D9A','#1F6F8B','#8A4B12','#A52A4A','#17606C']}};
-let s=/[?&]s=cls\b/.test(location.search)?'cls':'math',S=SUBS[s],C=S.C,presets={};
+SUBS.gamil={name:'서강수학원 감일관',hi:'서강수학원 감일관입니다',sign:'서강수학원 감일관 드림\n02.406.6708',see:'/gamil-notice',link:'/g/',C:['#C94A00','#12308F','#0B7F6C','#B3265E','#2C7A4B','#0071A3','#6546BE','#C04A06','#8C5600','#A63F22','#1746C9','#0B1F6B']};
+let s=(location.search.match(/[?&]s=(cls|gamil)\b/)||[])[1]||'math',S=SUBS[s],C=S.C,presets={};
 const preset=()=>{const p=presets[`${s}/${ym}`];return p&&p.length===items.length?p:null};
 const $=s=>document.querySelector(s),D=window.NOTICE_DEMO;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -148,14 +149,14 @@ function draw(){
   $('#draft').textContent=n?.status==='published'?'학부모 화면에서 내리기':'비공개로 저장';$('#del').hidden=!n}
 function sms(force){
   if(smsTouched&&!force)return;if(force)smsTouched=false;
-  const t=items.filter(p=>p.note||(p.title&&!/^안내 \d+$/.test(p.title))).map(p=>`■ ${p.title||'안내'}`+(p.note?'\n'+p.note.trim().split('\n').filter(Boolean).map(l=>'- '+l.trim()).join('\n'):'')).join(items.some(p=>p.note)?'\n\n':'\n');
+  const t=items.filter(p=>items.some(q=>q.note)?p.note:(p.title&&!/^안내 \d+$/.test(p.title))).map(p=>`■ ${p.title||'안내'}`+(p.note?'\n'+p.note.trim().split('\n').filter(Boolean).map(l=>'- '+l.trim()).join('\n'):'')).join(items.some(p=>p.note)?'\n\n':'\n');
   $('#sms').value=`[${S.name} ${mon()}월 안내]\n안녕하세요. ${S.hi}.\n${mon()}월 주요 일정을 안내드립니다.\n\n${t?t+'\n\n':''}▶ 안내문 전체 보기\n${ORG}${S.link}${ym}\n\n${S.sign}`;count()}
 function count(){const n=[...$('#sms').value].reduce((a,c)=>a+(c.charCodeAt(0)<128?1:2),0),o=n>2000;$('#cnt').className='cnt'+(o?' over':'');$('#cnt').textContent=`${n} / 2,000바이트`+(o?' · 장문 문자 한 통을 넘습니다. 내용을 줄여 주세요':' · 장문 문자 한 통')}
 function open(k){ym=k;const n=saved();items=(n?.pages||[]).map(p=>({...p,k:++uid}));dirty=false;smsTouched=false;sms();if(n?.sms&&n.sms.trim()!==$('#sms').value.trim()){smsTouched=true;$('#sms').value=n.sms}
   const old=!n?.sms||/안내문을 보내드립니다\.|■ 안내 \d/.test(n.sms),ps=preset();
   if(ps&&old&&items.every(p=>!p.note)){items.forEach((p,i)=>Object.assign(p,ps[i]));dirty=true;sms(true);toast('핵심 내용을 문자에 넣었습니다')}
   months();draw();count()}
-async function subject(k){s=k;S=SUBS[k];C=S.C;$('#see')&&($('#see').href=S.see);document.querySelectorAll('.sj button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));if(!D)history.replaceState(null,'',k==='cls'?'?s=cls':location.pathname)}
+async function subject(k){s=k;S=SUBS[k];C=S.C;$('#see')&&($('#see').href=S.see);document.querySelectorAll('.sj button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));if(!D)history.replaceState(null,'',k==='math'?location.pathname:'?s='+k);const G=k==='gamil';$('#ih').textContent=G?'만들어 둔 감일관 안내문 넣기':'기존 사이트 안내문 가져오기';$('#ip').textContent=G?'감일관 1월 안내문 6장이 준비되어 있습니다. 누르면 제목과 핵심 내용까지 함께 게시됩니다. 이미 올라와 있는 달은 건드리지 않습니다.':'예전 월간 안내 사이트에 있는 안내문을 원본 화질로 옮겨 옵니다. 이미 올라와 있는 달은 건드리지 않습니다.';$('#imp').textContent=G?'1월 안내문 넣고 게시하기':'지난 안내문 모두 가져오기'}
 async function leave(){return !dirty||await ask('저장하지 않고 옮길까요?','지금 고친 내용은 사라집니다.','옮기기')}
 async function save(status){
   busy=true;draw();const k=ym;
@@ -206,7 +207,7 @@ $('#imp').onclick=async()=>{
       all=(await api({action:'save',ym:m.ym,status:'published',sms:'',pages})).notices}
     toast(todo.length?`${todo.length}개월치 안내문을 가져왔습니다`:'새로 가져올 달이 없습니다')}
   catch(e){toast(e.message,1)}
-  b.disabled=false;b.textContent='지난 안내문 모두 가져오기';open(ym)};
+  b.disabled=false;subject(s);open(ym)};
 addEventListener('beforeunload',e=>{if(dirty&&!D)e.preventDefault()});
 const tok=(location.hash.match(/^#setup=([a-f0-9]{40})$/)||[])[1];
 if(tok&&!D){$('#gate').hidden=true;$('#set').hidden=false;
