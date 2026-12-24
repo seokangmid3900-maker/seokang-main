@@ -102,7 +102,7 @@ async function seed(st, origin) {
   } catch (e) { console.error("seed", e); await st.delete(mark); }
 }
 // 이미 게시된 그림을 새 파일로 한 번만 바꿉니다: [달, 바꿀 그림 id, 새 파일]. 그 사이 직접 바꾼 그림은 건드리지 않습니다.
-const SWAP = [["2027-01", "df11659c01fe1314a567351b", "/notice/gamil/2027-01/1.jpg"]];
+const SWAP = [["2027-01", "9031cc062ad4944d61b90fdf", "/notice/gamil/2027-01/1.jpg"]];
 async function swap(st, origin) {
   for (const [ym, old, file] of SWAP) {
     const key = SUB.gamil.dir + ym, n = await st.get(key, { type: "json" }), p = n?.pages.find(p => p.id === old);
