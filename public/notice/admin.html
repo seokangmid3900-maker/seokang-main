@@ -18,7 +18,7 @@ input,textarea,select{border:1.5px solid var(--line);border-radius:9px;padding:0
 textarea{padding:13px;min-height:390px;line-height:1.55;resize:vertical}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;font-weight:700;text-decoration:none;color:inherit}
 .b.f{background:var(--m);border-color:var(--m);color:#fff}.b.r{border-color:var(--bad);color:var(--bad)}.b:disabled{opacity:.45;cursor:default}
-#gate{max-width:420px;margin:12vh auto;padding:0 20px}#gate h1{font-size:30px;letter-spacing:-.03em;margin-bottom:18px}#gate label{font-weight:700}#gate input{margin:6px 0 12px}#gate .b{width:100%}
+#gate{max-width:420px;margin:12vh auto;padding:0 20px}#gate img{display:block;margin-bottom:22px}.head img{display:block}#gate h1{font-size:30px;letter-spacing:-.03em;margin-bottom:18px}#gate label{font-weight:700}#gate input{margin:6px 0 12px}#gate .b{width:100%}
 .err{color:var(--bad);font-weight:600;margin-top:12px}
 .head{background:var(--m);color:#fff}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -57,9 +57,9 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::ba
 </style>
 </head>
 <body>
-<form id="gate"><h1>월간 안내문 올리기</h1><label for="pw">관리자 비밀번호</label><input id="pw" type="password" autocomplete="current-password" required><button class="b f">들어가기</button><p class="err" id="gerr" role="alert"></p></form>
+<form id="gate"><img src="/notice/logo.png" alt="서강학원" height="38"><h1>월간 안내문 올리기</h1><label for="pw">관리자 비밀번호</label><input id="pw" type="password" autocomplete="current-password" required><button class="b f">들어가기</button><p class="err" id="gerr" role="alert"></p></form>
 <div id="app" hidden>
-<div class="head"><div class="w"><h1>월간 안내문 올리기</h1><a href="/notice/" target="_blank" id="see">학부모 화면 보기</a><button id="out">나가기</button></div></div>
+<div class="head"><div class="w"><img src="/notice/logo-white.png" alt="서강학원" height="28"><h1>월간 안내문 올리기</h1><a href="/notice/" target="_blank" id="see">학부모 화면 보기</a><button id="out">나가기</button></div></div>
 <div class="w">
  <div class="ms"><div class="t"><h2>1. 몇 월 안내문인가요?</h2><select id="year" aria-label="연도"></select></div><div class="yr" id="months"></div></div>
  <div class="cols"><div>
