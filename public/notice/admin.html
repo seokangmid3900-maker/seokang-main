@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월간 안내문 올리기</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--m:#1D4FA8;--ink:#16181D;--sub:#565C67;--line:#D3D7DE;--soft:#F1F2F5;--bad:#B3202C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #FFB000;outline-offset:2px}
+input,textarea,select{border:1.5px solid var(--line);border-radius:9px;padding:0 13px;min-height:48px;background:#fff;width:100%}
+textarea{padding:13px;min-height:390px;line-height:1.55;resize:vertical}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;font-weight:700;text-decoration:none;color:inherit}
+.b.f{background:var(--m);border-color:var(--m);color:#fff}.b.r{border-color:var(--bad);color:var(--bad)}.b:disabled{opacity:.45;cursor:default}
+#gate{max-width:420px;margin:12vh auto;padding:0 20px}#gate h1{font-size:30px;letter-spacing:-.03em;margin-bottom:18px}#gate label{font-weight:700}#gate input{margin:6px 0 12px}#gate .b{width:100%}
+.err{color:var(--bad);font-weight:600;margin-top:12px}
+.head{background:var(--m);color:#fff}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.head .w{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding-top:18px;padding-bottom:18px}
+.head h1{font-size:26px;letter-spacing:-.03em;margin-right:auto}.head a,.head button{color:#fff;background:none;border:0;font-weight:700;text-decoration:underline;text-underline-offset:5px;padding:8px 0}
+h2{font-size:22px;letter-spacing:-.03em;margin-bottom:12px}
+.ms{padding:26px 0 24px;border-bottom:1px solid var(--line)}
+.ms .t{display:flex;align-items:center;gap:14px;margin-bottom:12px}.ms h2{margin:0}.ms select{width:130px;font-weight:700}
+.yr{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.yr button{border:0;background:var(--soft);padding:10px 4px 9px;border-radius:9px;font-size:14px;font-weight:600;color:var(--sub);line-height:1.35}
+.yr b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.03em}
+.yr .has{background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}.yr .has b{color:var(--c)}
+.yr [aria-pressed=true]{background:var(--c);color:#fff}.yr [aria-pressed=true] b{color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;padding:26px 0 60px}
+.drop{display:block;border:2.5px dashed var(--m);border-radius:14px;padding:34px 20px;text-align:center;cursor:pointer;background:color-mix(in srgb,var(--m) 5%,#fff)}
+.drop b{display:block;font-size:22px;letter-spacing:-.03em}.drop p{color:var(--sub);margin-top:4px}
+.drop.over{background:color-mix(in srgb,var(--m) 18%,#fff)}.drop:focus-within{outline:3px solid #FFB000}
+.drop input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.hint{color:var(--sub);margin:18px 0 10px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.it{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:grab}
+.it.drag{opacity:.35}.it.to{border-color:var(--m);box-shadow:0 0 0 3px var(--m)}
+.it .pv{position:relative;aspect-ratio:1;background:var(--soft)}.it img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.it .n{position:absolute;left:0;top:0;background:var(--m);color:#fff;font-weight:800;font-size:16px;min-width:28px;height:28px;border-radius:0 0 9px 0;display:grid;place-items:center}
+.it .st{position:absolute;inset:auto 0 0;background:rgb(13 15 19/.82);color:#fff;font-size:15px;font-weight:600;padding:7px 10px}
+.it .ed{padding:10px}.it input{min-height:44px;font-weight:700}
+.it .ac{display:flex;gap:6px;margin-top:8px}.it .ac button{flex:1;min-height:44px;border:0;border-radius:8px;background:var(--soft);font-weight:600;font-size:15px;padding:0}.it .ac button:disabled{opacity:.4}
+.it .ac .x{color:var(--bad)}
+aside .b{width:100%;margin-top:10px}.state{background:var(--soft);border-radius:10px;padding:13px 15px;margin-bottom:4px;font-weight:600}
+aside section+section{margin-top:34px}
+.imp{margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}.imp p{color:var(--sub);margin-bottom:12px}
+dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::backdrop{background:rgb(13 15 19/.6)}dialog p{margin:8px 0 20px}dialog div{display:flex;gap:10px}dialog .b{flex:1}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;width:max-content;max-width:92vw;background:var(--ink);color:#fff;padding:14px 22px;border-radius:10px;font-weight:600;z-index:9}.toast.bad{background:var(--bad)}
+@media(max-width:940px){.cols{grid-template-columns:1fr}.yr{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:520px){#grid{grid-template-columns:1fr 1fr;gap:10px}.it .ac{flex-wrap:wrap}.it .ac .x{flex-basis:100%}}
+</style>
+</head>
+<body>
+<form id="gate"><h1>월간 안내문 올리기</h1><label for="pw">관리자 비밀번호</label><input id="pw" type="password" autocomplete="current-password" required><button class="b f">들어가기</button><p class="err" id="gerr" role="alert"></p></form>
+<div id="app" hidden>
+<div class="head"><div class="w"><h1>월간 안내문 올리기</h1><a href="/notice/" target="_blank" id="see">학부모 화면 보기</a><button id="out">나가기</button></div></div>
+<div class="w">
+ <div class="ms"><div class="t"><h2>1. 몇 월 안내문인가요?</h2><select id="year" aria-label="연도"></select></div><div class="yr" id="months"></div></div>
+ <div class="cols"><div>
+   <h2>2. 이미지를 한꺼번에 올려 주세요</h2>
+   <label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple><b>이미지를 끌어다 놓거나 눌러서 선택</b><p>여러 장을 한 번에 올리면 파일 이름 순서대로 정리됩니다. 복사한 이미지는 Ctrl+V로 붙여넣으세요.</p></label>
+   <p class="hint" id="hint" hidden>끌어서 순서를 바꾸고, 제목은 눌러서 고치세요. 제목은 학부모 화면의 목차가 됩니다.</p>
+   <div id="grid"></div>
+   <div class="imp"><h2>기존 사이트 안내문 가져오기</h2><p>예전 월간 안내 사이트에 있는 안내문을 원본 화질로 옮겨 옵니다. 이미 올라와 있는 달은 건드리지 않습니다.</p><button class="b" id="imp">지난 안내문 모두 가져오기</button></div>
+ </div>
+ <aside>
+   <section><h2>3. 게시하기</h2><div class="state" id="state"></div><button class="b f" id="pub">게시하기</button><button class="b" id="draft">비공개로 저장</button><button class="b r" id="del" hidden>이 달 안내문 삭제</button></section>
+   <section><h2>4. 학부모 문자 보내기</h2><textarea id="sms" aria-label="학부모 안내 문자"></textarea><button class="b" id="cp">문자 복사</button><button class="b" id="re">제목에 맞춰 다시 쓰기</button></section>
+ </aside></div>
+</div></div>
+<dialog id="ask"><h2 id="q"></h2><p id="qq"></p><div><button class="b" id="no">취소</button><button class="b r" id="yes"></button></div></dialog>
+<script>
+{
+const C=['#1D4FA8','#6546BE','#BE3A78','#C43C52','#2C7A4B','#0A7671','#0071A3','#C04A06','#8C5600','#A63F22','#75452A','#C4262E'];
+const $=s=>document.querySelector(s),D=window.NOTICE_DEMO;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const ORG=D?'https://seokang-main.netlify.app':location.origin;
+let pw='',all=[],ym='',items=[],dirty=false,busy=false,smsTouched=false,uid=0;
+const mon=()=>+ym.slice(5),yr=()=>+ym.slice(0,4),saved=()=>all.find(n=>n.ym===ym);
+function toast(t,bad){document.querySelector('.toast')?.remove();const e=document.createElement('div');e.className='toast'+(bad?' bad':'');e.setAttribute('role','status');e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),bad?5000:2600)}
+const ask=(q,qq,yes)=>new Promise(r=>{$('#q').textContent=q;$('#qq').textContent=qq;$('#yes').textContent=yes;const d=$('#ask');let ok=false;$('#yes').onclick=()=>{ok=true;d.close()};$('#no').onclick=()=>d.close();d.onclose=()=>r(ok);d.showModal()});
+async function api(b){
+  if(D)return D.api(b);
+  let r,d;try{r=await fetch('/api/notice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...b,password:pw})});d=await r.json()}
+  catch{throw Error('서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.')}
+  if(!d.ok)throw Error(d.message||'처리하지 못했습니다. 다시 시도해 주세요.');return d}
+async function send(blob){
+  if(D)return D.upload(blob);
+  const r=await fetch('/api/notice-upload',{method:'POST',headers:{'x-notice-pw':encodeURIComponent(pw),'Content-Type':blob.type||'image/jpeg'},body:blob});
+  const d=await r.json().catch(()=>({}));if(!d.ok)throw Error(d.message||'올리지 못했습니다');return d.id}
+const src=p=>p.local||(D?D.src(p):`/api/notice-img/${p.id}`);
+
+// 파일 이름 → 제목: "02 12월 수업계획.jpg" → "12월 수업계획"
+const nice=n=>{const t=n.replace(/\.[a-z0-9]+$/i,'').replace(/_/g,' ').replace(/^\s*\(?\d{1,3}\)?(?:[.)\-\s]+|$)(?!월)/,'').trim();return /^(image|img|kakaotalk|screenshot|스크린샷|제목 없음|붙여넣은)/i.test(t)||/^\d*$/.test(t)?'':t.slice(0,40)};
+async function shrink(f){ // 원본이 적당하면 그대로, 너무 크면 가로·세로 2000px 이내로
+  const bm=await createImageBitmap(f),k=Math.min(1,2000/Math.max(bm.width,bm.height));
+  if(f.size<3.5e6&&bm.width<=2400&&bm.height<=3600&&/jpeg|png|webp/.test(f.type))return{b:f,w:bm.width,h:bm.height};
+  const long=bm.height>bm.width*1.6?Math.min(1,1600/bm.width,6000/bm.height):k; // 세로로 긴 안내문은 폭 기준
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*long);c.height=Math.round(bm.height*long);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
+  let q=.92,b;do{b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));q-=.12}while(b.size>4e6&&q>.4);
+  return{b,w:c.width,h:c.height}}
+async function up(it){
+  it.st='올리는 중';it.fail=false;draw();
+  try{const s=await shrink(it.file);it.w=s.w;it.h=s.h;it.id=await send(s.b);it.st='';it.file=null}
+  catch(e){it.st=e instanceof DOMException?'열 수 없는 이미지입니다. 삭제 후 JPG로 올려 주세요':(e.message||'올리지 못했습니다');it.fail=true}
+  draw()}
+async function add(files){
+  const fs=[...files].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|heic)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));
+  if(!fs.length)return toast('이미지 파일을 골라 주세요',1);
+  if(items.length+fs.length>30)return toast('한 달에 30장까지 올릴 수 있습니다',1);
+  const other=fs.map(f=>/(\d{1,2})월/.exec(f.name)).find(m=>m&&+m[1]!==mon()&&+m[1]>=1&&+m[1]<=12);
+  if(other&&!await ask(`${mon()}월에 올리는 게 맞나요?`,`파일 이름에 "${other[1]}월"이 있습니다. 지금 고른 달은 ${yr()}년 ${mon()}월입니다.`,'그대로 올리기'))return;
+  const now=fs.map(f=>({k:++uid,title:nice(f.name),local:URL.createObjectURL(f),file:f}));
+  items.push(...now);dirty=true;draw();sms();
+  const q=[...now];await Promise.all([0,1,2].map(async()=>{while(q.length)await up(q.shift())}))}
+
+function months(){
+  const y=yr();$('#year').value=y;
+  $('#months').innerHTML=C.map((c,i)=>{const k=`${y}-${String(i+1).padStart(2,'0')}`,n=all.find(n=>n.ym===k);
+    return`<button style="--c:${c}" data-m="${k}" class="${n?'has':''}" aria-pressed="${k===ym}"><b>${i+1}월</b>${n?(n.status==='draft'?'비공개':n.pages.length+'장 게시'):'비어 있음'}</button>`}).join('');
+  document.documentElement.style.setProperty('--m',C[mon()-1])}
+function draw(){
+  const f=document.activeElement,fk=f?.dataset?.t,pos=f?.selectionStart;
+  $('#hint').hidden=!items.length;
+  $('#grid').innerHTML=items.map((p,i)=>`<div class="it" draggable="true" data-k="${p.k}"><div class="pv"><img src="${esc(src(p))}" alt=""><span class="n">${i+1}</span>${p.st?`<div class="st">${esc(p.st)}</div>`:''}</div><div class="ed"><input data-t="${p.k}" value="${esc(p.title)}" maxlength="40" placeholder="안내 ${i+1}" aria-label="${i+1}번째 안내 제목"><div class="ac">${p.fail?`<button data-a="retry">다시 올리기</button>`:`<button data-a="l" ${i?'':'disabled'} aria-label="앞으로">앞으로</button><button data-a="r" ${i<items.length-1?'':'disabled'} aria-label="뒤로">뒤로</button>`}<button class="x" data-a="x">삭제</button></div></div></div>`).join('');
+  if(fk){const e=$(`[data-t="${fk}"]`);if(e){e.focus();try{e.setSelectionRange(pos,pos)}catch{}}}
+  const n=saved(),wait=items.some(p=>!p.id);
+  $('#state').textContent=busy?'저장하고 있습니다':items.some(p=>p.fail)?'올리지 못한 이미지가 있습니다':wait?'이미지를 올리고 있습니다':!items.length?`${mon()}월 안내문이 아직 없습니다`:!n?'아직 게시하지 않았습니다':dirty?'고친 내용이 아직 반영되지 않았습니다':n.status==='draft'?'비공개로 저장되어 있습니다':'학부모 화면에 게시되어 있습니다';
+  $('#pub').textContent=n?.status==='published'?'고친 내용 게시하기':`${mon()}월 안내문 게시하기`;
+  $('#pub').disabled=busy||wait||!items.length||(!dirty&&n?.status==='published');$('#draft').disabled=busy||wait||!items.length;
+  $('#draft').textContent=n?.status==='published'?'학부모 화면에서 내리기':'비공개로 저장';$('#del').hidden=!n}
+function sms(force){
+  if(smsTouched&&!force)return;if(force)smsTouched=false;
+  const t=items.map((p,i)=>'• '+(p.title||`안내 ${i+1}`)).join('\n');
+  $('#sms').value=`[서강수학원 중등관 ${mon()}월 안내]\n안녕하세요. 서강수학원입니다.\n${mon()}월 안내문을 보내드립니다.\n\n${t?t+'\n\n':''}아래 주소를 누르면 바로 보실 수 있습니다.\n${ORG}/n/${ym}\n\n서강수학원[중등관] 02.406.3900`}
+function open(k){ym=k;const n=saved();items=(n?.pages||[]).map(p=>({...p,k:++uid}));dirty=false;smsTouched=!!n?.sms;$('#sms').value=n?.sms||'';months();draw();sms()}
+async function leave(){return !dirty||await ask('저장하지 않고 옮길까요?','지금 고친 내용은 사라집니다.','옮기기')}
+async function save(status){
+  busy=true;draw();const k=ym;
+  try{const d=await api({action:'save',ym:k,status,sms:$('#sms').value,pages:items.map((p,i)=>({id:p.id,title:p.title.trim()||`안내 ${i+1}`,w:p.w,h:p.h}))});all=d.notices;dirty=false;toast(status==='draft'?'비공개로 저장했습니다':`${mon()}월 안내문을 게시했습니다`)}
+  catch(e){toast(e.message,1)}
+  busy=false;months();draw()}
+function start(){
+  const now=new Date(),nx=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>=15?1:0),1),k=`${nx.getFullYear()}-${String(nx.getMonth()+1).padStart(2,'0')}`;
+  const ys=[...new Set([...all.map(n=>+n.ym.slice(0,4)),now.getFullYear()-1,now.getFullYear(),now.getFullYear()+1])].sort();
+  $('#year').innerHTML=ys.map(y=>`<option value="${y}">${y}년</option>`).join('');
+  $('#gate').hidden=true;$('#app').hidden=false;open(k)}
+async function login(p){pw=p;const d=await api({action:'list'});all=d.notices;try{sessionStorage.setItem('npw',p)}catch{}start()}
+
+$('#gate').onsubmit=async e=>{e.preventDefault();$('#gerr').textContent='';try{await login($('#pw').value)}catch(x){$('#gerr').textContent=x.message}};
+$('#out').onclick=()=>{try{sessionStorage.removeItem('npw')}catch{}location.reload()};
+$('#year').onchange=async e=>{const y=e.target.value;if(await leave())open(`${y}-${ym.slice(5)}`);else $('#year').value=yr()};
+$('#months').onclick=async e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==ym&&!busy&&await leave())open(b.dataset.m)};
+$('#file').onchange=e=>{const f=[...e.target.files];e.target.value='';add(f)};
+addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();$('#drop').classList.add('over')}});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)$('#drop').classList.remove('over')});
+addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();$('#drop').classList.remove('over');if(!$('#app').hidden)add(e.dataTransfer.files)}});
+addEventListener('paste',e=>{if(!$('#app').hidden&&e.clipboardData.files.length){e.preventDefault();add(e.clipboardData.files)}});
+const idx=el=>items.findIndex(p=>p.k==el.closest('.it').dataset.k);
+const move=(a,b)=>{const[x]=items.splice(a,1);items.splice(b,0,x);dirty=true;draw();sms()};
+let from=-1;
+$('#grid').addEventListener('dragstart',e=>{if(e.target.matches('input'))return e.preventDefault();from=idx(e.target);e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','');e.target.classList.add('drag')});
+$('#grid').addEventListener('dragover',e=>{const t=e.target.closest('.it');if(from<0||!t)return;e.preventDefault();document.querySelectorAll('.to').forEach(x=>x.classList.remove('to'));t.classList.add('to')});
+$('#grid').addEventListener('drop',e=>{const t=e.target.closest('.it');if(from<0||!t)return;e.preventDefault();const to=idx(t);if(to!==from)move(from,to)});
+$('#grid').addEventListener('dragend',()=>{from=-1;document.querySelectorAll('.drag,.to').forEach(x=>x.classList.remove('drag','to'))});
+$('#grid').addEventListener('input',e=>{items[idx(e.target)].title=e.target.value;dirty=true;sms();$('#pub').disabled=busy||items.some(p=>!p.id)});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=idx(b),a=b.dataset.a;if(a==='l')move(i,i-1);if(a==='r')move(i,i+1);if(a==='x'){items.splice(i,1);dirty=true;draw();sms()}if(a==='retry')up(items[i])});
+$('#pub').onclick=()=>save('published');
+$('#draft').onclick=()=>save('draft');
+$('#del').onclick=async()=>{if(!await ask(`${yr()}년 ${mon()}월 안내문을 삭제할까요?`,'이미지까지 모두 지워지며 되돌릴 수 없습니다.','삭제'))return;try{all=(await api({action:'delete',ym})).notices;open(ym);toast('삭제했습니다')}catch(e){toast(e.message,1)}};
+$('#sms').oninput=()=>{smsTouched=true;dirty=true;draw()};
+$('#re').onclick=()=>{sms(true);dirty=true;draw()};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#sms').value);toast('문자를 복사했습니다')}catch{$('#sms').select();toast('Ctrl+C를 눌러 복사해 주세요')}};
+$('#imp').onclick=async()=>{
+  const b=$('#imp');if(!await leave())return;b.disabled=true;
+  try{const{months:ms}=await api({action:'import-list'}),todo=ms.filter(m=>!all.some(n=>n.ym===m.ym));let c=0;
+    for(const m of todo){b.textContent=`${+m.ym.slice(5)}월 가져오는 중 (${++c}/${todo.length})`;const pages=[];
+      for(const p of m.pages){const{id}=await api({action:'import-img',url:p.url});const im=new Image();im.src=src({id});await im.decode().catch(()=>{});pages.push({id,title:nice(p.name),w:im.naturalWidth,h:im.naturalHeight})}
+      all=(await api({action:'save',ym:m.ym,status:'published',sms:'',pages})).notices}
+    toast(todo.length?`${todo.length}개월치 안내문을 가져왔습니다`:'새로 가져올 달이 없습니다')}
+  catch(e){toast(e.message,1)}
+  b.disabled=false;b.textContent='지난 안내문 모두 가져오기';open(ym)};
+addEventListener('beforeunload',e=>{if(dirty&&!D)e.preventDefault()});
+if(D)login('');else{let s;try{s=sessionStorage.getItem('npw')}catch{}if(s)login(s).catch(()=>{try{sessionStorage.removeItem('npw')}catch{}})}
+}
+</script>
+</body>
+</html>

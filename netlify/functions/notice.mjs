@@ -1,0 +1,133 @@
+// 월간 안내문(/notice) API — Netlify Blobs
+//  GET  /api/notice              → 게시된 안내문 전체 (최신 달부터)
+//  GET  /api/notice-img/:id      → 안내문 이미지
+//  GET  /n/2026-12               → 그 달 안내문 화면 (카톡·문자 링크 미리보기에 첫 장이 뜸)
+//  POST /api/notice-upload       → 이미지 1장 올리기 (관리자, 본문 = 이미지 파일)
+//  POST /api/notice {action}     → login · list · save · delete · import-list · import-img (관리자)
+//
+// 비밀번호: Netlify 환경 변수 NOTICE_PASSWORD (없으면 ADMIN_PASSWORD).
+// 안내문에는 수강료 계좌가 들어가므로, 공개 저장소에 적힌 기본 비밀번호로는 열리지 않게 했습니다.
+import crypto from "node:crypto";
+import { getStore } from "@netlify/blobs";
+import { DEFAULT_ADMIN_PASSWORD } from "../lib/config.mjs";
+import { json, clean } from "../lib/db.mjs";
+
+const OLD = "https://seokang-monthly-notice.seokangmid3900.chatgpt.site";
+const MAX = 5 * 1024 * 1024;
+const YM = /^20\d\d-(0[1-9]|1[0-2])$/;
+const ID = /^[a-f0-9]{24}$/;
+const db = () => getStore({ name: "monthly-notice", consistency: "strong" });
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+function auth(given) {
+  const pw = process.env.NOTICE_PASSWORD || process.env.ADMIN_PASSWORD || "";
+  if (!pw || pw === DEFAULT_ADMIN_PASSWORD)
+    return json({ ok: false, code: "setup", message: "관리자 비밀번호가 아직 설정되지 않았습니다. Netlify 환경 변수 NOTICE_PASSWORD를 먼저 등록해 주세요." }, 403);
+  const h = v => crypto.createHash("sha256").update(String(v ?? "")).digest();
+  return crypto.timingSafeEqual(h(given), h(pw)) ? null : json({ ok: false, code: "pw", message: "비밀번호가 맞지 않습니다." }, 401);
+}
+function sniff(b) {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "image/png";
+  if (b.subarray(0, 4).toString() === "RIFF" && b.subarray(8, 12).toString() === "WEBP") return "image/webp";
+  return null;
+}
+async function putImage(st, buf) {
+  const type = buf.length > 12 && sniff(buf);
+  if (!type) return { error: "JPG · PNG · WEBP 이미지만 올릴 수 있습니다." };
+  if (buf.length > MAX) return { error: "이미지 용량이 너무 큽니다. 5MB 이하로 줄여 주세요." };
+  const id = crypto.randomBytes(12).toString("hex");
+  await st.set(`img/${id}`, new Blob([buf]), { metadata: { type } });
+  return { id };
+}
+async function all(st) {
+  const { blobs } = await st.list({ prefix: "month/" });
+  return (await Promise.all(blobs.map(b => st.get(b.key, { type: "json" })))).filter(Boolean)
+    .sort((a, b) => b.ym.localeCompare(a.ym));
+}
+const pub = n => ({ ym: n.ym, pages: n.pages, updatedAt: n.updatedAt });
+
+async function oldList() {
+  const r = await fetch(`${OLD}/api/notices`, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error("old site " + r.status);
+  const best = {};
+  for (const n of (await r.json()).notices || []) {
+    const ym = `${n.year}-${String(n.month).padStart(2, "0")}`;
+    if (!YM.test(ym)) continue;
+    const pages = [...(n.assets || [])].sort((a, b) => a.sort_order - b.sort_order);
+    // 다른 달 파일이 잘못 올라간 묶음은 건너뜀 (예: 9월 자리에 올라간 '12월 수업계획')
+    if (!pages.length || pages.some(p => { const m = /(\d{1,2})월/.exec(p.filename || ""); return m && +m[1] !== n.month; })) continue;
+    const rank = (n.status === "published" ? "1" : "0") + (n.published_at || n.created_at || "");
+    if (!best[ym] || rank > best[ym].rank)
+      best[ym] = { ym, rank, pages: pages.map(p => ({ name: clean(p.filename, 80), url: String(p.url) })) };
+  }
+  return Object.values(best).map(({ ym, pages }) => ({ ym, pages })).sort((a, b) => a.ym.localeCompare(b.ym));
+}
+
+export default async (req) => {
+  const url = new URL(req.url), path = url.pathname, st = db();
+
+  if (req.method === "GET" && path.startsWith("/api/notice-img/")) {
+    const id = path.split("/").pop();
+    const r = ID.test(id) && await st.getWithMetadata(`img/${id}`, { type: "arrayBuffer" });
+    if (!r) return new Response("not found", { status: 404 });
+    return new Response(r.data, { headers: { "Content-Type": r.metadata.type || "image/jpeg", "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "public, max-age=31536000, immutable" } });
+  }
+
+  if (req.method === "GET" && path.startsWith("/n/")) {
+    const ym = path.split("/")[2];
+    const n = YM.test(ym) && await st.get(`month/${ym}`, { type: "json" });
+    if (!n || n.status !== "published") return Response.redirect(`${url.origin}/notice/`, 302);
+    let html = await (await fetch(`${url.origin}/notice/index.html`)).text();
+    const [y, m] = ym.split("-").map(Number), t = `${y}년 ${m}월 서강수학원 중등관 안내`;
+    const d = n.pages.map(p => p.title).join(", ");
+    const og = `<title>${esc(t)}</title><meta property="og:type" content="website"><meta property="og:title" content="${esc(t)}">` +
+      `<meta property="og:description" content="${esc(d)}"><meta property="og:url" content="${esc(url.origin + path)}">` +
+      `<meta property="og:image" content="${esc(`${url.origin}/api/notice-img/${n.pages[0].id}`)}"><meta name="twitter:card" content="summary_large_image">`;
+    html = html.replace(/<!--og-->[\s\S]*?<!--\/og-->/, () => og);
+    return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } });
+  }
+
+  if (req.method === "GET") return json({ ok: true, notices: (await all(st)).filter(n => n.status === "published").map(pub) });
+  if (req.method !== "POST") return json({ ok: false }, 405);
+
+  if (path === "/api/notice-upload") {
+    let pw = ""; try { pw = decodeURIComponent(req.headers.get("x-notice-pw") || ""); } catch {}
+    const no = auth(pw); if (no) return no;
+    const r = await putImage(st, Buffer.from(await req.arrayBuffer()));
+    return r.error ? json({ ok: false, message: r.error }, 400) : json({ ok: true, id: r.id });
+  }
+
+  let d; try { d = await req.json(); } catch { return json({ ok: false }, 400); }
+  const no = auth(d.password); if (no) return no;
+
+  if (d.action === "save") {
+    if (!YM.test(d.ym)) return json({ ok: false, message: "연도와 월을 확인해 주세요." }, 400);
+    const pages = (Array.isArray(d.pages) ? d.pages : []).slice(0, 30).filter(p => ID.test(p?.id))
+      .map((p, i) => ({ id: p.id, title: clean(p.title, 40) || `안내 ${i + 1}`, w: Math.min(9999, +p.w || 0), h: Math.min(9999, +p.h || 0) }));
+    if (!pages.length) return json({ ok: false, message: "이미지를 한 장 이상 올려 주세요." }, 400);
+    const key = `month/${d.ym}`, prev = await st.get(key, { type: "json" });
+    await st.setJSON(key, { ym: d.ym, pages, status: d.status === "draft" ? "draft" : "published", sms: clean(d.sms, 1500), updatedAt: new Date().toISOString() });
+    const keep = new Set(pages.map(p => p.id));
+    await Promise.all((prev?.pages || []).filter(p => !keep.has(p.id)).map(p => st.delete(`img/${p.id}`)));
+  } else if (d.action === "delete") {
+    const key = YM.test(d.ym) && `month/${d.ym}`, prev = key && await st.get(key, { type: "json" });
+    if (prev) { await st.delete(key); await Promise.all(prev.pages.map(p => st.delete(`img/${p.id}`))); }
+  } else if (d.action === "import-list") {
+    try { return json({ ok: true, months: await oldList() }); }
+    catch { return json({ ok: false, message: "기존 사이트에서 목록을 가져오지 못했습니다. 이미지를 직접 올려 주세요." }, 502); }
+  } else if (d.action === "import-img") {
+    let u; try { u = new URL(String(d.url), OLD); } catch { return json({ ok: false }, 400); }
+    if (u.origin !== OLD) return json({ ok: false }, 400);
+    try {
+      const r = await fetch(u, { signal: AbortSignal.timeout(8000), redirect: "error" });
+      if (!r.ok) throw 0;
+      const p = await putImage(st, Buffer.from(await r.arrayBuffer()));
+      return p.error ? json({ ok: false, message: p.error }, 400) : json({ ok: true, id: p.id });
+    } catch { return json({ ok: false, message: "기존 이미지를 가져오지 못했습니다." }, 502); }
+  }
+  return json({ ok: true, notices: await all(st) });
+};
+
+export const config = { path: ["/api/notice", "/api/notice-upload", "/api/notice-img/:id", "/n/:ym"] };

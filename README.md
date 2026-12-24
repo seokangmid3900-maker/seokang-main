@@ -22,3 +22,13 @@
 - 추가 반배치 날짜 · 회차 · 정원 · 장소: `netlify/lib/config.mjs` 의 `EVENT`
 - 시험 문항 · 단원 · 배점 · 추천 기준(선풀 · 힌풀 %): 분석실 '시험 설정' 탭
 - 문자 자동 발송(솔라피): 환경 변수 `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`, `SMS_FROM`(024063900), `ADMIN_PHONES`
+
+## 월간 안내문 (`/notice`)
+| 주소 | 내용 |
+|---|---|
+| `/notice/` | 최신 달 안내문 + 지난 안내 |
+| `/n/2026-12` | 특정 달 안내문 (문자·카톡에 보내는 주소, 첫 장이 미리보기로 뜸) |
+| `/notice/admin.html` | 이미지 업로드 · 순서 · 제목 · 게시 · 학부모 문자 |
+
+- **먼저 할 일:** Netlify → Site configuration → Environment variables 에 `NOTICE_PASSWORD` 등록 후 다시 배포. (저장소에 적힌 기본 비밀번호로는 열리지 않습니다.)
+- 저장소: Netlify Blobs `monthly-notice` (한 달에 안내문 1건)
