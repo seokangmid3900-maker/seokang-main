@@ -78,7 +78,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::ba
  </div>
  <aside>
    <section><h2>3. 게시하기</h2><div class="state" id="state"></div><button class="b f" id="pub">게시하기</button><button class="b" id="draft">비공개로 저장</button><button class="b r" id="del" hidden>이 달 안내문 삭제</button></section>
-   <section><h2>4. 학부모 문자 보내기</h2><textarea id="sms" aria-label="학부모 안내 문자"></textarea><p class="cnt" id="cnt"></p><button class="b" id="cp">문자 복사</button><button class="b" id="re">주요 내용으로 다시 쓰기</button></section>
+   <section><h2>4. 학부모 문자 보내기</h2><p class="cnt" id="miss" style="margin:0 0 8px" hidden></p><textarea id="sms" aria-label="학부모 안내 문자"></textarea><p class="cnt" id="cnt"></p><button class="b" id="cp">문자 복사</button><button class="b" id="re">주요 내용으로 다시 쓰기</button></section>
  </aside></div>
 </div></div>
 <dialog id="ask"><h2 id="q"></h2><p id="qq"></p><div><button class="b" id="no">취소</button><button class="b r" id="yes"></button></div></dialog>
@@ -138,7 +138,7 @@ function months(){
   document.documentElement.style.setProperty('--m',C[mon()-1])}
 function draw(){
   const f=document.activeElement,fk=f?.dataset?.t||f?.dataset?.n,fa=f?.dataset?.n?'n':'t',pos=f?.selectionStart;
-  $('#hint').hidden=!items.length;const ps=preset();$('#fill').hidden=!ps||items.every((p,i)=>p.title===ps[i].title&&p.note);
+  $('#hint').hidden=!items.length;const ms=items.map((p,i)=>p.note?.trim()?0:i+1).filter(Boolean);$('#miss').hidden=!ms.length;$('#miss').textContent=`${ms.join(', ')}번 안내문의 주요 내용이 비어 있습니다. 이미지 아래 칸에 적으면 문자에 바로 들어갑니다.`;const ps=preset();$('#fill').hidden=!ps||items.every((p,i)=>p.title===ps[i].title&&p.note);
   $('#grid').innerHTML=items.map((p,i)=>`<div class="it" draggable="true" data-k="${p.k}"><div class="pv"><img src="${esc(src(p))}" alt=""><span class="n">${i+1}</span>${p.st?`<div class="st">${esc(p.st)}</div>`:''}</div><div class="ed"><input data-t="${p.k}" value="${esc(p.title)}" maxlength="40" placeholder="안내 ${i+1}" aria-label="${i+1}번째 안내 제목"><textarea data-n="${p.k}" maxlength="400" placeholder="주요 내용 (날짜, 시간, 대상 등)" aria-label="${i+1}번째 안내 주요 내용">${esc(p.note||'')}</textarea><div class="ac">${p.fail?`<button data-a="retry">다시 올리기</button>`:`<button data-a="l" ${i?'':'disabled'} aria-label="앞으로">앞으로</button><button data-a="r" ${i<items.length-1?'':'disabled'} aria-label="뒤로">뒤로</button>`}<button class="x" data-a="x">삭제</button></div></div></div>`).join('');
   if(fk){const e=$(`[data-${fa}="${fk}"]`);if(e){e.focus();try{e.setSelectionRange(pos,pos)}catch{}}}
   const n=saved(),wait=items.some(p=>!p.id);
@@ -148,10 +148,13 @@ function draw(){
   $('#draft').textContent=n?.status==='published'?'학부모 화면에서 내리기':'비공개로 저장';$('#del').hidden=!n}
 function sms(force){
   if(smsTouched&&!force)return;if(force)smsTouched=false;
-  const t=items.map((p,i)=>`■ ${p.title||`안내 ${i+1}`}`+(p.note?'\n'+p.note.trim().split('\n').filter(Boolean).map(l=>'- '+l.trim()).join('\n'):'')).join(items.some(p=>p.note)?'\n\n':'\n');
+  const t=items.filter(p=>p.note||(p.title&&!/^안내 \d+$/.test(p.title))).map(p=>`■ ${p.title||'안내'}`+(p.note?'\n'+p.note.trim().split('\n').filter(Boolean).map(l=>'- '+l.trim()).join('\n'):'')).join(items.some(p=>p.note)?'\n\n':'\n');
   $('#sms').value=`[${S.name} ${mon()}월 안내]\n안녕하세요. ${S.hi}.\n${mon()}월 주요 일정을 안내드립니다.\n\n${t?t+'\n\n':''}▶ 안내문 전체 보기\n${ORG}${S.link}${ym}\n\n${S.sign}`;count()}
 function count(){const n=[...$('#sms').value].reduce((a,c)=>a+(c.charCodeAt(0)<128?1:2),0),o=n>2000;$('#cnt').className='cnt'+(o?' over':'');$('#cnt').textContent=`${n} / 2,000바이트`+(o?' · 장문 문자 한 통을 넘습니다. 내용을 줄여 주세요':' · 장문 문자 한 통')}
-function open(k){ym=k;const n=saved();items=(n?.pages||[]).map(p=>({...p,k:++uid}));dirty=false;smsTouched=false;sms();if(n?.sms&&n.sms.trim()!==$('#sms').value.trim()){smsTouched=true;$('#sms').value=n.sms}months();draw();count()}
+function open(k){ym=k;const n=saved();items=(n?.pages||[]).map(p=>({...p,k:++uid}));dirty=false;smsTouched=false;sms();if(n?.sms&&n.sms.trim()!==$('#sms').value.trim()){smsTouched=true;$('#sms').value=n.sms}
+  const old=!n?.sms||/안내문을 보내드립니다\.|■ 안내 \d/.test(n.sms),ps=preset();
+  if(ps&&old&&items.every(p=>!p.note)){items.forEach((p,i)=>Object.assign(p,ps[i]));dirty=true;sms(true);toast('핵심 내용을 문자에 넣었습니다')}
+  months();draw();count()}
 async function subject(k){s=k;S=SUBS[k];C=S.C;$('#see')&&($('#see').href=S.see);document.querySelectorAll('.sj button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));if(!D)history.replaceState(null,'',k==='cls'?'?s=cls':location.pathname)}
 async function leave(){return !dirty||await ask('저장하지 않고 옮길까요?','지금 고친 내용은 사라집니다.','옮기기')}
 async function save(status){
@@ -184,6 +187,7 @@ $('#grid').addEventListener('dragover',e=>{const t=e.target.closest('.it');if(fr
 $('#grid').addEventListener('drop',e=>{const t=e.target.closest('.it');if(from<0||!t)return;e.preventDefault();const to=idx(t);if(to!==from)move(from,to)});
 $('#grid').addEventListener('dragend',()=>{from=-1;document.querySelectorAll('.drag,.to').forEach(x=>x.classList.remove('drag','to'))});
 $('#grid').addEventListener('input',e=>{items[idx(e.target)][e.target.dataset.n?'note':'title']=e.target.value;dirty=true;sms();$('#pub').disabled=busy||items.some(p=>!p.id)});
+$('#grid').addEventListener('change',e=>{if(e.target.dataset.n)setTimeout(draw)});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=idx(b),a=b.dataset.a;if(a==='l')move(i,i-1);if(a==='r')move(i,i+1);if(a==='x'){items.splice(i,1);dirty=true;draw();sms()}if(a==='retry')up(items[i])});
 $('#pub').onclick=()=>save('published');
 $('#draft').onclick=()=>save('draft');
