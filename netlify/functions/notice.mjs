@@ -1,4 +1,4 @@
-// 월간 안내문 API — 수학(/notice) · 영어(/cls-notice, s=cls) · 감일관(/gamil-notice, s=gamil) — Netlify Blobs
+// 월간 안내문 API — 수학(/notice) · 영어(/cls-notice, s=cls) · 감일캠퍼스(/gamil-notice, s=gamil) — Netlify Blobs
 //  GET  /api/notice              → 게시된 안내문 전체 (최신 달부터)
 //  GET  /api/notice-img/:id      → 안내문 이미지
 //  GET  /n/2026-12 · /e/2026-12  → 그 달 안내문 화면 (카톡·문자 링크 미리보기에 첫 장이 뜸)
@@ -16,8 +16,8 @@ import { json, clean } from "../lib/db.mjs";
 const SUB = {
   math: { name: "서강수학원 중등관", dir: "month/", home: "/notice/", link: "/n/", old: "https://seokang-monthly-notice.seokangmid3900.chatgpt.site" },
   cls: { name: "CLS어학원 중등관", dir: "cls/month/", home: "/cls-notice", link: "/e/", old: "https://cls-middle-monthly-notice.seokangmid3900.chatgpt.site" },
-  // 감일관은 기존 사이트가 없어, 만들어 둔 이미지(public/notice/gamil/)를 불러옵니다.
-  gamil: { name: "서강수학원 감일관", dir: "gamil/month/", home: "/gamil-notice", link: "/g/", ready: { "2027-01": 6 } },
+  // 감일캠퍼스은 기존 사이트가 없어, 만들어 둔 이미지(public/notice/gamil/)를 불러옵니다.
+  gamil: { name: "서강수학원 감일캠퍼스", dir: "gamil/month/", home: "/gamil-notice", link: "/g/", ready: { "2027-01": 6 } },
 };
 const pick = v => Object.hasOwn(SUB, v) ? v : "math";
 const LINK = { n: "math", e: "cls", g: "gamil" };

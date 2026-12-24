@@ -65,7 +65,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::ba
 <form id="set" hidden><img src="/notice/logo.png" alt="서강학원" height="38"><h1>관리자 비밀번호 정하기</h1><p>월간 안내문을 올릴 때 쓸 비밀번호입니다. 8자 이상으로 정해 주세요. 예전에 쓰던 비밀번호는 쓸 수 없습니다.</p><label for="p1">새 비밀번호</label><input id="p1" type="password" autocomplete="new-password" minlength="8" maxlength="100" required><label for="p2">한 번 더 입력</label><input id="p2" type="password" autocomplete="new-password" required><button class="b f">비밀번호 등록하기</button><p class="err" id="serr" role="alert"></p></form>
 <div id="app" hidden>
 <div class="head"><div class="w"><img src="/notice/logo-white.png" alt="서강학원" height="28"><h1>월간 안내문 올리기</h1><a href="/notice/" target="_blank" id="see">학부모 화면 보기</a><button id="out">나가기</button></div></div>
-<div class="sj"><div class="w" role="group" aria-label="과목"><button data-s="math">수학 안내문</button><button data-s="cls">영어(CLS) 안내문</button><button data-s="gamil">감일관 안내문</button></div></div>
+<div class="sj"><div class="w" role="group" aria-label="과목"><button data-s="math">수학 안내문</button><button data-s="cls">영어(CLS) 안내문</button><button data-s="gamil">감일캠퍼스 안내문</button></div></div>
 <div class="w">
  <div class="ms"><div class="t"><h2>1. 몇 월 안내문인가요?</h2><select id="year" aria-label="연도"></select></div><div class="yr" id="months"></div></div>
  <div class="cols"><div>
@@ -86,7 +86,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::ba
 {
 const SUBS={math:{name:'서강수학원 중등관',hi:'서강수학원입니다',sign:'서강수학원[중등관] 02.406.3900',see:'/notice/',link:'/n/',C:['#1D4FA8','#6546BE','#BE3A78','#C43C52','#2C7A4B','#0A7671','#0071A3','#C04A06','#8C5600','#A63F22','#75452A','#C4262E']},
  cls:{name:'CLS어학원 중등관',hi:'CLS어학원입니다',sign:'CLS어학원[중등관] 02.406.3900',see:'/cls-notice',link:'/e/',C:['#5B3FA8','#0B6B8A','#2B7A3E','#A8326E','#00706A','#3C5BB5','#B5471B','#7A3D9A','#1F6F8B','#8A4B12','#A52A4A','#17606C']}};
-SUBS.gamil={name:'서강수학원 감일관',hi:'서강수학원 감일관입니다',sign:'서강수학원 감일관 드림\n02.406.3900 / 02.406.6708',see:'/gamil-notice',link:'/g/',C:['#2B4C6B','#7A3F4B','#3F6B52','#9A5566','#3B7059','#2A6F73','#2C6788','#8A5A2B','#7C5B22','#8F4A2E','#5E4634','#1A2C4E']};
+SUBS.gamil={name:'서강수학원 감일캠퍼스',hi:'서강수학원 감일캠퍼스입니다',sign:'서강수학원 감일캠퍼스 드림\n02.406.3900 / 02.406.6708',see:'/gamil-notice',link:'/g/',C:['#2B4C6B','#7A3F4B','#3F6B52','#9A5566','#3B7059','#2A6F73','#2C6788','#8A5A2B','#7C5B22','#8F4A2E','#5E4634','#1A2C4E']};
 let s=(location.search.match(/[?&]s=(cls|gamil)\b/)||[])[1]||'math',S=SUBS[s],C=S.C,presets={};
 const preset=()=>{const p=presets[`${s}/${ym}`];return p&&p.length===items.length?p:null};
 const $=s=>document.querySelector(s),D=window.NOTICE_DEMO;
@@ -156,7 +156,7 @@ function open(k){ym=k;const n=saved();items=(n?.pages||[]).map(p=>({...p,k:++uid
   const old=!n?.sms||/안내문을 보내드립니다\.|■ 안내 \d/.test(n.sms),ps=preset();
   if(ps&&old&&items.every(p=>!p.note)){items.forEach((p,i)=>Object.assign(p,ps[i]));dirty=true;sms(true);toast('핵심 내용을 문자에 넣었습니다')}
   months();draw();count()}
-async function subject(k){s=k;S=SUBS[k];C=S.C;$('#see')&&($('#see').href=S.see);document.querySelectorAll('.sj button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));if(!D)history.replaceState(null,'',k==='math'?location.pathname:'?s='+k);const G=k==='gamil';$('#ih').textContent=G?'만들어 둔 감일관 안내문 넣기':'기존 사이트 안내문 가져오기';$('#ip').textContent=G?'감일관 1월 안내문 6장이 준비되어 있습니다. 누르면 제목과 핵심 내용까지 함께 게시됩니다. 이미 올라와 있는 달은 건드리지 않습니다.':'예전 월간 안내 사이트에 있는 안내문을 원본 화질로 옮겨 옵니다. 이미 올라와 있는 달은 건드리지 않습니다.';$('#imp').textContent=G?'1월 안내문 넣고 게시하기':'지난 안내문 모두 가져오기'}
+async function subject(k){s=k;S=SUBS[k];C=S.C;$('#see')&&($('#see').href=S.see);document.querySelectorAll('.sj button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));if(!D)history.replaceState(null,'',k==='math'?location.pathname:'?s='+k);const G=k==='gamil';$('#ih').textContent=G?'만들어 둔 감일캠퍼스 안내문 넣기':'기존 사이트 안내문 가져오기';$('#ip').textContent=G?'감일캠퍼스 1월 안내문 6장이 준비되어 있습니다. 누르면 제목과 핵심 내용까지 함께 게시됩니다. 이미 올라와 있는 달은 건드리지 않습니다.':'예전 월간 안내 사이트에 있는 안내문을 원본 화질로 옮겨 옵니다. 이미 올라와 있는 달은 건드리지 않습니다.';$('#imp').textContent=G?'1월 안내문 넣고 게시하기':'지난 안내문 모두 가져오기'}
 async function leave(){return !dirty||await ask('저장하지 않고 옮길까요?','지금 고친 내용은 사라집니다.','옮기기')}
 async function save(status){
   busy=true;draw();const k=ym;
