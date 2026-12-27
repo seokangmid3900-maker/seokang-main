@@ -35,3 +35,7 @@
 - **비밀번호:** 1회용 설정 링크에서 직접 정합니다(암호화해 Blobs에 저장). 잊었을 때는 `netlify/functions/notice.mjs`의 `SETUP_HASH`·`SETUP_UNTIL`을 새 값으로 바꿔 배포합니다.
 - 저장소: Netlify Blobs `monthly-notice` (한 달에 안내문 1건)
 - `public/notice/presets.json`: 달별 제목·주요 내용 초안 (관리자 화면의 '채우기' 버튼)
+
+## 매일 현황 알림
+- 매일 오전 10시(한국)에 신청·진단평가 현황 요약이 원장 기기로 갑니다 (`netlify/functions/daily-digest.mjs`, 내용은 `netlify/lib/digest.mjs`). 시간은 daily-digest의 schedule(UTC)에서 바꿉니다.
+- 관리자 화면의 "현황 알림 받아 보기"로 바로 시험할 수 있습니다.

@@ -55,7 +55,7 @@ textarea{width:180px;min-height:52px}
 </head>
 <body>
 <header><div class="wrap"><div><small>SEOKANG MATH · 중등관 · ADMIN</small><h1 class="j">중등관 상담 신청 현황</h1></div>
-  <div id="tools" style="display:none;gap:8px"><a class="btn w" href="/grade.html" style="text-decoration:none;display:inline-flex;align-items:center">반배치 분석실</a><a class="btn w" href="/qr.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">QR 코드 받기</a><button class="btn w" id="csv">엑셀(CSV) 받기</button><button class="btn n" id="reload">새로고침</button></div></div></header>
+  <div id="tools" style="display:none;gap:8px"><a class="btn w" href="/grade.html" style="text-decoration:none;display:inline-flex;align-items:center">반배치 분석실</a><a class="btn w" href="/qr.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">QR 코드 받기</a><button class="btn w" id="dg">현황 알림 받아 보기</button><button class="btn w" id="csv">엑셀(CSV) 받기</button><button class="btn n" id="reload">새로고침</button></div></div></header>
 
 <div class="login" id="login">
   <h2 class="j">관리자 로그인</h2>
@@ -148,6 +148,7 @@ async function login(){
 }
 $('#go').onclick=login;$('#pw').onkeydown=e=>{if(e.key==='Enter')login();};
 $('#reload').onclick=async()=>{try{await api({action:'list'});toast('새로고침했습니다');}catch(e){toast(e.message);}};
+$('#dg').onclick=async e=>{const b=e.target;b.disabled=true;try{const j=await (await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:PW,action:'digest'})})).json();alert((j.ok?`알림을 기기 ${j.devices}대로 보냈습니다. 매일 오전 10시에 이렇게 옵니다.`:j.message||'보내지 못했습니다.')+(j.text?'\n\n'+j.text:''));}catch(x){alert('인터넷 연결을 확인해 주세요.');}b.disabled=false;};
 $('#csv').onclick=()=>{
   const cols=[['createdAt','신청일시'],['studentName','학생'],['school','학교'],['grade','학년'],['member','재원'],['parentName','학부모'],['parentPhone','연락처'],['method','상담 방법'],['when','연락 시간'],['days','희망 요일'],['study','현재 학습'],['progress','진도'],['type','구분'],['slot','회차'],['referrer','소개'],['adConsent','소식 수신 동의'],['source','경로'],['memo','궁금한 점'],['status','상태'],['adminMemo','관리 메모']];
   const q=v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`;

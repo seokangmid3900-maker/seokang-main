@@ -1,6 +1,7 @@
 // 관리자 API — list / update / delete
 import { DEFAULT_ADMIN_PASSWORD, STATUSES } from "../lib/config.mjs";
 import { store, json, clean } from "../lib/db.mjs";
+import { sendDigest } from "../lib/digest.mjs";
 import { sendSms, smsReady, adminPhones } from "../lib/sms.mjs";
 
 export default async (req) => {
@@ -27,6 +28,10 @@ export default async (req) => {
     const key = `app/${clean(d.id, 40)}`;
     const app = await st.get(key, { type: "json" });
     if (app) { app.sms = [...(app.sms || []), { at: new Date().toISOString(), text: clean(d.text, 1000), via: "phone" }]; await st.setJSON(key, app); }
+  }
+  if (d.action === "digest") {                                    // 현황 알림 지금 받아 보기
+    const r = await sendDigest();
+    return json({ ok: r.ok, devices: r.devices || 0, text: r.text, message: r.ok ? "" : r.reason === "no-device" ? "알림 받을 기기가 없습니다." : "알림을 보내지 못했습니다: " + r.reason });
   }
   if (d.action === "test") {
     const r = await sendSms(adminPhones(), "[서강 중등관] 관리자 알림 문자 시험 발송입니다.");
