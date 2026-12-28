@@ -27,7 +27,7 @@ textarea{padding:13px;min-height:390px;line-height:1.55;resize:vertical}
 .sj{border-bottom:1px solid var(--line)}.sj .w{display:flex;gap:28px;overflow-x:auto}.sj button{flex:none}.sj button{border:0;background:none;padding:15px 2px 12px;font-size:20px;font-weight:700;color:var(--sub);border-bottom:4px solid transparent;letter-spacing:-.02em}.sj [aria-pressed=true]{color:var(--m);border-color:var(--m)}
 .it textarea{min-height:104px;margin-top:8px;padding:9px 11px;font-size:16px;line-height:1.45}
 .fill{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:12px 14px;margin:16px 0 0}.fill p{flex:1 1 260px;font-weight:600}
-.cnt{color:var(--sub);font-size:15px;margin-top:6px}.cnt.over{color:var(--bad);font-weight:700}
+.md{display:flex;gap:8px;margin:0 0 12px}.md button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 18px;font:inherit;font-size:17px;font-weight:700;color:var(--sub)}.md [aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}#msg{scroll-margin-top:16px}.cnt{color:var(--sub);font-size:15px;margin-top:6px}.cnt.over{color:var(--bad);font-weight:700}
 h2{font-size:22px;letter-spacing:-.03em;margin-bottom:12px}
 .ms{padding:26px 0 24px;border-bottom:1px solid var(--line)}
 .ms .t{display:flex;align-items:center;gap:14px;margin-bottom:12px}.ms h2{margin:0}.ms select{width:130px;font-weight:700}
@@ -78,7 +78,7 @@ dialog{border:0;border-radius:14px;padding:26px;width:min(430px,92vw)}dialog::ba
  </div>
  <aside>
    <section><h2>3. 게시하기</h2><div class="state" id="state"></div><button class="b f" id="pub">게시하기</button><button class="b" id="draft">비공개로 저장</button><button class="b r" id="del" hidden>이 달 안내문 삭제</button></section>
-   <section><h2>4. 학부모 문자 보내기</h2><p class="cnt" id="miss" style="margin:0 0 8px" hidden></p><textarea id="sms" aria-label="학부모 안내 문자"></textarea><p class="cnt" id="cnt"></p><button class="b" id="cp">문자 복사</button><button class="b" id="re">주요 내용으로 다시 쓰기</button></section>
+   <section id="msg"><h2>4. 학부모 문자 보내기</h2><div class="md" role="group" aria-label="문자 길이"><button type="button" data-l="1">핵심 요약</button><button type="button" data-l="0">자세히</button></div><p class="cnt" id="miss" style="margin:0 0 8px" hidden></p><textarea id="sms" aria-label="학부모 안내 문자"></textarea><p class="cnt" id="cnt"></p><button class="b" id="cp">문자 복사</button></section>
  </aside></div>
 </div></div>
 <dialog id="ask"><h2 id="q"></h2><p id="qq"></p><div><button class="b" id="no">취소</button><button class="b r" id="yes"></button></div></dialog>
@@ -92,7 +92,8 @@ const preset=()=>{const p=presets[`${s}/${ym}`];return p&&p.length===items.lengt
 const $=s=>document.querySelector(s),D=window.NOTICE_DEMO;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const ORG=D?'https://seokang-main.netlify.app':location.origin;
-let pw='',all=[],ym='',items=[],dirty=false,busy=false,smsTouched=false,uid=0;
+const toMsg=location.hash==='#msg'; // admin.html#msg: 문자 칸으로 바로 이동
+let pw='',all=[],ym='',items=[],dirty=false,busy=false,brief=true,smsTouched=false,uid=0;
 const mon=()=>+ym.slice(5),yr=()=>+ym.slice(0,4),saved=()=>all.find(n=>n.ym===ym);
 function toast(t,bad){document.querySelector('.toast')?.remove();const e=document.createElement('div');e.className='toast'+(bad?' bad':'');e.setAttribute('role','status');e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),bad?5000:2600)}
 const ask=(q,qq,yes)=>new Promise(r=>{$('#q').textContent=q;$('#qq').textContent=qq;$('#yes').textContent=yes;const d=$('#ask');let ok=false;$('#yes').onclick=()=>{ok=true;d.close()};$('#no').onclick=()=>d.close();d.onclose=()=>r(ok);d.showModal()});
@@ -149,10 +150,20 @@ function draw(){
   $('#draft').textContent=n?.status==='published'?'학부모 화면에서 내리기':'비공개로 저장';$('#del').hidden=!n}
 function sms(force){
   if(smsTouched&&!force)return;if(force)smsTouched=false;
-  const t=items.filter(p=>items.some(q=>q.note)?p.note:(p.title&&!/^안내 \d+$/.test(p.title))).map(p=>`■ ${p.title||'안내'}`+(p.note?'\n'+p.note.trim().split('\n').filter(Boolean).map(l=>'- '+l.trim()).join('\n'):'')).join(items.some(p=>p.note)?'\n\n':'\n');
-  $('#sms').value=`[${S.name} ${mon()}월 안내]\n안녕하세요. ${S.hi}.\n${mon()}월 주요 일정을 안내드립니다.\n\n${t?t+'\n\n':''}▶ 안내문 전체 보기\n${ORG}${S.link}${ym}\n\n${S.sign}`;count()}
+  $('#sms').value=smsText(brief);mode();count()}
+const mode=()=>document.querySelectorAll('.md button').forEach(b=>b.setAttribute('aria-pressed',!smsTouched&&brief===(b.dataset.l==='1')));
+// 핵심 요약: 미리 써 둔 요약(그 뒤 주요 내용을 고치지 않았을 때)이 있으면 그대로, 없으면 안내마다 앞 두 줄과 휴강·마감 줄만 뽑습니다.
+function smsText(short){
+  const lines=p=>(p.note||'').trim().split('\n').map(l=>l.trim()).filter(Boolean),any=items.some(p=>p.note),ps=preset();
+  if(short&&any){
+    const ready=presets.brief?.[`${s}/${ym}`],same=ready&&ps&&items.every((p,i)=>(p.note||'').trim()===(ps[i].note||'').trim());
+    const main=items.filter(p=>p.note&&!/^(독특한 직업|명문학과|뉴스레터|상담 안내)/.test(p.title));
+    const t=same?ready:(main.length?main:items.filter(p=>p.note)).map(p=>`■ ${p.title||'안내'}\n`+lines(p).filter((l,i)=>i<2||/휴강|마감|까지|등록/.test(l)).join('\n')).join('\n\n');
+    return`[${S.name}] ${mon()}월 안내\n\n안녕하세요, 학부모님. ${mon()}월 주요 일정을 안내드립니다.\n\n${t}\n\n자세한 안내문\n${ORG}${S.link}${ym}\n\n${S.sign}`}
+  const t=items.filter(p=>any?p.note:(p.title&&!/^안내 \d+$/.test(p.title))).map(p=>`■ ${p.title||'안내'}`+(p.note?'\n'+lines(p).map(l=>'- '+l).join('\n'):'')).join(any?'\n\n':'\n');
+  return`[${S.name} ${mon()}월 안내]\n안녕하세요. ${S.hi}.\n${mon()}월 주요 일정을 안내드립니다.\n\n${t?t+'\n\n':''}▶ 안내문 전체 보기\n${ORG}${S.link}${ym}\n\n${S.sign}`}
 function count(){const n=[...$('#sms').value].reduce((a,c)=>a+(c.charCodeAt(0)<128?1:2),0),o=n>2000;$('#cnt').className='cnt'+(o?' over':'');$('#cnt').textContent=`${n} / 2,000바이트`+(o?' · 장문 문자 한 통을 넘습니다. 내용을 줄여 주세요':' · 장문 문자 한 통')}
-function open(k){ym=k;const n=saved();items=(n?.pages||[]).map(p=>({...p,k:++uid}));dirty=false;smsTouched=false;sms();if(n?.sms&&n.sms.trim()!==$('#sms').value.trim()){smsTouched=true;$('#sms').value=n.sms}
+function open(k){ym=k;const n=saved();items=(n?.pages||[]).map(p=>({...p,k:++uid}));dirty=false;smsTouched=false;brief=true;sms();if(n?.sms&&![true,false].some(b=>smsText(b).trim()===n.sms.trim())){smsTouched=true;$('#sms').value=n.sms;mode()}
   const old=!n?.sms||/안내문을 보내드립니다\.|■ 안내 \d/.test(n.sms),ps=preset();
   if(ps&&old&&items.every(p=>!p.note)){items.forEach((p,i)=>Object.assign(p,ps[i]));dirty=true;sms(true);toast('핵심 내용을 문자에 넣었습니다')}
   months();draw();count()}
@@ -168,7 +179,7 @@ async function start(){
   const now=new Date(),nx=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>=15?1:0),1),k=`${nx.getFullYear()}-${String(nx.getMonth()+1).padStart(2,'0')}`;
   const ys=[...new Set([...all.map(n=>+n.ym.slice(0,4)),now.getFullYear()-1,now.getFullYear(),now.getFullYear()+1])].sort();
   $('#year').innerHTML=ys.map(y=>`<option value="${y}">${y}년</option>`).join('');
-  $('#gate').hidden=true;$('#app').hidden=false;open(k)}
+  $('#gate').hidden=true;$('#app').hidden=false;open(k);if(toMsg)requestAnimationFrame(()=>$('#msg').scrollIntoView())}
 async function login(p){pw=p;const d=await api({action:'list'});all=d.notices;try{sessionStorage.setItem('npw',p)}catch{}await start()}
 
 $('#gate').onsubmit=async e=>{e.preventDefault();$('#gerr').textContent='';try{await login($('#pw').value)}catch(x){$('#gerr').textContent=x.message}};
@@ -193,10 +204,10 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
 $('#pub').onclick=()=>save('published');
 $('#draft').onclick=()=>save('draft');
 $('#del').onclick=async()=>{if(!await ask(`${yr()}년 ${mon()}월 안내문을 삭제할까요?`,'이미지까지 모두 지워지며 되돌릴 수 없습니다.','삭제'))return;try{all=(await api({action:'delete',ym})).notices;open(ym);toast('삭제했습니다')}catch(e){toast(e.message,1)}};
-$('#sms').oninput=()=>{smsTouched=true;dirty=true;draw();count()};
+$('#sms').oninput=()=>{smsTouched=true;dirty=true;draw();mode();count()};
 $('#dofill').onclick=()=>{const ps=preset();items.forEach((p,i)=>Object.assign(p,ps[i]));dirty=true;draw();sms(true);toast('채웠습니다. 확인하고 게시해 주세요')};
 $('.sj').onclick=async e=>{const b=e.target.closest('[data-s]');if(!b||b.dataset.s===s||busy||$('#imp').disabled||!await leave())return;const was=s;subject(b.dataset.s);try{all=(await api({action:'list'})).notices;open(ym)}catch(x){subject(was);toast(x.message,1)}};
-$('#re').onclick=()=>{sms(true);dirty=true;draw()};
+$('.md').onclick=async e=>{const b=e.target.closest('[data-l]');if(!b)return;if(smsTouched&&!await ask('직접 고친 문자를 바꿀까요?','고친 내용이 지워지고 새로 쓴 문자가 들어갑니다.','바꾸기'))return;brief=b.dataset.l==='1';sms(true)};
 $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#sms').value);toast('문자를 복사했습니다')}catch{$('#sms').select();toast('Ctrl+C를 눌러 복사해 주세요')}};
 $('#imp').onclick=async()=>{
   const b=$('#imp');if(!await leave())return;b.disabled=true;
