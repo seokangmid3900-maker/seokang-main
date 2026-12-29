@@ -583,6 +583,8 @@ function qtx(t){t=String(t||"");const i=t.search(/보기\s*ㄱ[.．]/);if(i<0)re
   const parts=rest.split(/(?=[ㄱㄴㄷㄹㅁㅂㅅ][.．]\s)/).map(x=>x.trim()).filter(Boolean);
   const long=parts.some(x=>x.length>22);
   return m(head)+`<div class="bogi"><span class="bt">보기</span><div class="bg" style="grid-template-columns:${long?"1fr":"1fr 1fr"}">${parts.map(x=>`<div>${m(x)}</div>`).join("")}</div></div>`}
+/* 소단원 번호: q1 같은 내부 번호는 보고서에 쓰지 않음 */
+const SK=k=>/^q\d+$/.test(k)?"":k+" ";
 const QIMG=q=>(window.IMGS&&window.IMGS[q.ex]&&window.IMGS[q.ex][q.n])||"";
 Object.values(window.EXAMS).forEach(x=>x.q.forEach(q=>q.ex=x.id));
 const TIER={2:{name:"STEP 1 · 힌트 2개",short:"힌트 2개",desc:"힌트를 두 단계로 볼 수 있습니다. 막힐 때만 여세요."},
@@ -753,7 +755,7 @@ function autoComment(A){
   if(A.T[2].ok>=A.T[2].n-1)s.push(`기본 개념(힌트 2개 문항) ${A.T[2].ok}/${A.T[2].n}로 출발점이 탄탄하고`);else s.push(`기본 개념(힌트 2개 문항)이 ${A.T[2].ok}/${A.T[2].n}로 개념 정리부터 필요하고`);
   s.push(` 가장 안정적인 단원은 <b>${best.u} ${best.name}</b>(${pc(best.ok,best.n)}%)입니다.`);
   if(pc(worst.ok,worst.n)<pc(best.ok,best.n))s.push(` 보충이 가장 필요한 단원은 <b>${worst.u} ${worst.name}</b>(${pc(worst.ok,worst.n)}%)입니다.`);
-  if(A.T[0].ok>=A.need0)s.push(` 혼자 풀기 ${A.T[0].ok}/${A.T[0].n}로 응용 문제도 스스로 끝까지 풀어냅니다.`);
+  if(!A.T[0].n);else if(A.T[0].ok>=A.need0)s.push(` 혼자 풀기 ${A.T[0].ok}/${A.T[0].n}로 응용 문제도 스스로 끝까지 풀어냅니다.`);
   else if(A.T[0].ok<=Math.floor(A.T[0].n/4))s.push(` 혼자 풀기는 ${A.T[0].ok}/${A.T[0].n}로, 식을 세우는 과정을 단계별로 연습하면 빠르게 올라옵니다.`);
   else s.push(` 혼자 풀기는 ${A.T[0].ok}/${A.T[0].n}로, 응용에서 실점이 생깁니다.`);
   if(A.tagged){const top=[...A.whyC].sort((a,b)=>b.c-a.c)[0];s.push(` 오답 원인은 <b>${WHY[top.k][0]}</b>(${top.c}문항)이 가장 많았습니다.`)}
@@ -762,7 +764,7 @@ function autoComment(A){
 function prescription(z){if(z.q.hints)return z.q.hints[z.q.hints.length-1];return "풀이 핵심: "+z.q.sol}
 function plan(A){
   const x=A.x,ws=A.weakSubs;
-  const sname=s=>`${s} ${x.subs[s][0]}`;
+  const sname=s=>`${SK(s)}${x.subs[s][0]}`;
   const top=[...A.whyC].sort((a,b)=>b.c-a.c)[0];
   const w1=A.tagged&&(top.k=="구"||top.k=="조")?["읽기 습관","모든 문제에 구하는 것 물결 · 조건 밑줄 · 숨은 조건 점선. 오답 쌍둥이 다시 풀기"]:["오답 다시 풀기",`틀린 ${A.wrong.length}문항을 쌍둥이 문제로 다시 풀고 ⑤ 오답관리에 원인 표시`];
   const w2=ws[0]?[sname(ws[0]),(x.subs[ws[0]][1]?`${x.book} ${x.subs[ws[0]][1]}쪽 개념 다시 보기 + 과제 50문항`:`틀린 문항 쌍둥이 풀기 + 같은 유형 과제로 개념 다시 다지기`)]:["유형 확장","조건 바꿔 풀기로 유형 넓히기"];
@@ -924,7 +926,7 @@ function reportHTML(r,opt={}){
   strengths.push(`${us[0].u} ${us[0].name} <b>${us[0].ok}/${us[0].n}</b>`);
   strengths.push(A.T[2].ok>=A.T[2].n-1?`기본 개념 문항 <b>${A.T[2].ok}/${A.T[2].n}</b>`:`힌트로 해결 <b>${A.hokN}문항</b>`);
   weak.push(`${us[us.length-1].u} ${us[us.length-1].name} <b>${us[us.length-1].ok}/${us[us.length-1].n}</b>`);
-  weak.push(A.T[0].ok<A.need0?`혼자 풀기 <b>${A.T[0].ok}/${A.T[0].n}</b> 응용`:(A.weakSubs[0]?`${A.weakSubs[0]} ${x.subs[A.weakSubs[0]][0]}`:"심화 사고력"));
+  weak.push(A.T[0].ok<A.need0?`혼자 풀기 <b>${A.T[0].ok}/${A.T[0].n}</b> 응용`:(A.weakSubs[0]?`${SK(A.weakSubs[0])}${x.subs[A.weakSubs[0]][0]}`:"심화 사고력"));
   const comment=r.comment||autoComment(A);
 
   const p1=`<div class="page"><div class="panel">${head("1 · 한눈에 보기","수학 진단보고서",x.title+" 결과")}
@@ -939,10 +941,10 @@ function reportHTML(r,opt={}){
     <div class="kpi"><div class="l">기본 개념 (힌트 2개 문항)</div><div class="v J">${pc(A.T[2].ok,A.T[2].n)}<small>%</small></div></div>
     <div class="kpi"><div class="l">자력 해결률</div><div class="v J">${A.selfRate}<small>%</small></div></div>
     <div class="kpi"><div class="l">힌트를 연 문항</div><div class="v J">${A.C(z=>z.h)}<small> / ${A.NHn}</small></div></div>
-    <div class="kpi o"><div class="l">${lv<1?"다음 반까지":"혼자 풀기"}</div><div class="v J">${lv<1?"+"+A.gap+"<small> 문항</small>":A.T[0].ok+"<small> / "+A.T[0].n+"</small>"}</div></div>
+    <div class="kpi o"><div class="l">${lv<1?"다음 반까지":A.T[0].n?"혼자 풀기":"힌트 1개 문항"}</div><div class="v J">${lv<1?"+"+A.gap+"<small> 문항</small>":A.T[A.T[0].n?0:1].ok+"<small> / "+A.T[A.T[0].n?0:1].n+"</small>"}</div></div>
    </div>
    <div class="bar-h J">힌트를 줄일수록 — 풀이 단계별 결과</div>
-   <div style="padding:0 4px">${sbar(x.ordered?"힌트 2개 문항":"STEP 1 · 힌트 2개",A.T[2])}${sbar(x.ordered?"힌트 1개 문항":"STEP 2 · 힌트 1개",A.T[1])}${sbar(x.ordered?"혼자 풀기 문항":"STEP 3 · 혼자 풀기",A.T[0])}
+   <div style="padding:0 4px">${sbar(x.ordered?"힌트 2개 문항":"STEP 1 · 힌트 2개",A.T[2])}${sbar(x.ordered?"힌트 1개 문항":"STEP 2 · 힌트 1개",A.T[1])}${A.T[0].n?sbar(x.ordered?"혼자 풀기 문항":"STEP 3 · 혼자 풀기",A.T[0]):""}
     <div class="lg" style="margin:6px 0 0 132px"><span><i style="background:#2D3B66"></i>힌트 없이 정답</span><span><i style="background:#FFC08A"></i>힌트 보고 정답</span><span><i style="background:#F2F3F7"></i>오답</span></div></div>
    <div class="g2" style="margin-top:12px">
     <div class="card"><div class="J" style="color:#2D3B66;font-size:14px;margin-bottom:6px">힌트 사용 흐름 <span class="sub" style="font-size:11px;font-family:inherit">힌트가 있는 ${A.NHn}문항</span></div>
