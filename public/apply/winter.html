@@ -64,6 +64,13 @@ td b{font-weight:900}td a{white-space:nowrap}
 .st.new{background:#FDE5E0;color:#B23A27}.st.done{background:#DDF3EE;color:#0E7A66}
 .ch{display:inline-block;border-radius:8px;padding:1px 8px;font-size:12.5px;font-weight:800;background:#EEF1F7;margin:0 4px 4px 0;white-space:nowrap}
 .del{border:0;background:#FDE8E6;color:#C0392B;border-radius:8px;padding:5px 10px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}.del:disabled{opacity:.5}
+.ed{border:0;background:#E6EEFB;color:#1F4FA8;border-radius:8px;padding:5px 10px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap;margin-right:4px}
+.st.cx{background:#EEE;color:#777;text-decoration:line-through}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}dialog::backdrop{background:rgba(20,33,61,.5)}
+.dg{padding:22px 24px}.dg h3{margin:0 0 14px;font-size:20px}.dg label{display:block;font-size:13px;font-weight:900;color:var(--sub);margin:10px 0 4px}
+.dg input[type=text],.dg input[type=tel],.dg select,.dg textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.dg .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.dg .cb{display:flex;gap:8px;align-items:center;margin:4px 0}.dg .cb input{width:18px;height:18px}
+.dg .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.dg .bt button{border:0;border-radius:10px;padding:11px 18px;font-weight:900;cursor:pointer}
 .empty{color:var(--sub);text-align:center;padding:24px}
 [hidden]{display:none!important}
 @media(max-width:980px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:140px 1fr 44px}}
@@ -89,6 +96,7 @@ td b{font-weight:900}td a{white-space:nowrap}
 <section class="tbl"><div class="t"><h2>과제 올클리어 신청자</h2><select id="fAc"><option value="">전체</option><option>참여 신청</option><option>상담 요청</option></select></div><div id="acList"></div></section>
 </div>
 </main>
+<dialog id="dlg"><form class="dg" id="dgf"><h3 id="dgh">신청 수정</h3><div id="dgb"></div><div class="bt"><button type="button" id="dgx" style="background:#EEF1F7">닫기</button><button type="submit" id="dgs" style="background:var(--c);color:#fff">저장</button></div></form></dialog>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},pw=sessionStorage.getItem("apply2pw")||"",apps=[];
@@ -102,10 +110,10 @@ async function load(){try{var r=await fetch("/api/apply2-admin",{method:"POST",h
  if(!j.ok){sessionStorage.removeItem("apply2pw");show(false,j.message||"비밀번호를 확인해 주세요.");return false}
  apps=j.apps||[];render();$("up").textContent=new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+" 기준";return true}
  catch(e){$("lerr").textContent="인터넷 연결을 확인해 주세요.";return false}}
-function stl(s){return '<span class="st'+(s==="접수"?" new":s==="등록"?" done":"")+'">'+esc(s||"접수")+'</span>'}
+function stl(s){return '<span class="st'+(s==="접수"?" new":s==="등록"?" done":s==="취소"?" cx":"")+'">'+esc(s||"접수")+'</span>'}
 function render(){
  var en=apps.filter(function(a){return a.kind===EN}),ac=apps.filter(function(a){return a.kind===AC});
- var enReg=en.filter(function(a){return a.want==="수강 신청"}),acReg=ac.filter(function(a){return a.want==="참여 신청"});
+ var live=function(a){return a.status!=="취소"},enReg=en.filter(function(a){return a.want==="수강 신청"&&live(a)}),acReg=ac.filter(function(a){return a.want==="참여 신청"&&live(a)});
  var seats=enReg.reduce(function(s,a){return s+(a.courses||[]).length},0);
  var nw=en.concat(ac).filter(function(a){return a.status==="접수"}).length;
  $("kpi").innerHTML=[["영어특강 수강 신청",enReg.length,"명 · 상담 요청 "+(en.length-enReg.length)+"건","var(--c)"],["영어특강 강좌 신청",seats,"개 강좌 (중복 포함)","var(--g)"],["올클리어 참여 신청",acReg.length,"명 · 상담 요청 "+(ac.length-acReg.length)+"건","var(--t)"],["새 접수 (연락 전)",nw,"건","#B23A27"],["등록 완료",en.concat(ac).filter(function(a){return a.status==="등록"}).length,"명","var(--b)"]].map(function(x){return '<div class="k" style="--a:'+x[3]+'"><span>'+x[0]+'</span><b class="num">'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join("");
@@ -128,8 +136,8 @@ function render(){
  $("acMini").innerHTML=[["반·부 미입력",noCls+"명"],["비재원생 문의",ac.filter(function(a){return a.member==="비재원생"}).length+"건"],["연락 전",ac.filter(function(a){return a.status==="접수"}).length+"건"]].map(function(x){return '<div class="mi"><span>'+x[0]+'</span><b class="num">'+x[1]+'</b></div>'}).join("");
  // 표
  var fe=$("fEn").value,fa=$("fAc").value,el=en.filter(function(a){return !fe||a.want===fe}),al=ac.filter(function(a){return !fa||a.want===fa});
- $("enList").innerHTML=el.length?'<table><thead><tr><th>접수</th><th>학생</th><th>구분</th><th>영어</th><th>강좌</th><th>수학 몰입</th><th>등원</th><th>연락처</th><th>상태</th><th></th></tr></thead><tbody>'+el.map(function(a){return '<tr><td>'+fmt(a.createdAt)+'</td><td><b>'+esc(a.studentName)+'</b><br><small>'+esc([a.school,a.grade].filter(Boolean).join(" "))+'</small></td><td>'+esc(a.want)+'</td><td>'+esc(a.member||"")+(a.enClass?'<br><small>'+esc(a.enClass)+'</small>':'')+'</td><td>'+((a.courses||[]).map(function(c){return '<span class="ch">'+esc(c)+'</span>'}).join("")||'-')+'</td><td>'+(a.withMath?"함께 (20%↓)":"-")+'</td><td>'+esc(a.bus||"-")+'</td><td><a href="tel:'+esc(a.parentPhone)+'">'+esc(a.parentPhone)+'</a></td><td>'+stl(a.status)+'</td><td><button class="del" data-id="'+esc(a.id)+'" data-n="'+esc(a.studentName)+'">삭제</button></td></tr>'}).join("")+'</tbody></table>':'<div class="empty">아직 신청이 없습니다.</div>';
- $("acList").innerHTML=al.length?'<table><thead><tr><th>접수</th><th>학생</th><th>구분</th><th>재원</th><th>반</th><th>올클리어 시간</th><th>연락처</th><th>상태</th><th></th></tr></thead><tbody>'+al.map(function(a){return '<tr><td>'+fmt(a.createdAt)+'</td><td><b>'+esc(a.studentName)+'</b><br><small>'+esc([a.school,a.grade].filter(Boolean).join(" "))+'</small></td><td>'+esc(a.want)+'</td><td>'+esc(a.member||"")+'</td><td>'+esc([a.klass,a.part].filter(Boolean).join(" ")||"-")+'</td><td>'+esc(a.slot||"-")+'</td><td><a href="tel:'+esc(a.parentPhone)+'">'+esc(a.parentPhone)+'</a></td><td>'+stl(a.status)+'</td><td><button class="del" data-id="'+esc(a.id)+'" data-n="'+esc(a.studentName)+'">삭제</button></td></tr>'}).join("")+'</tbody></table>':'<div class="empty">아직 신청이 없습니다.</div>';
+ $("enList").innerHTML=el.length?'<table><thead><tr><th>접수</th><th>학생</th><th>구분</th><th>영어</th><th>강좌</th><th>수학 몰입</th><th>등원</th><th>연락처</th><th>상태</th><th></th></tr></thead><tbody>'+el.map(function(a){return '<tr><td>'+fmt(a.createdAt)+'</td><td><b>'+esc(a.studentName)+'</b><br><small>'+esc([a.school,a.grade].filter(Boolean).join(" "))+'</small></td><td>'+esc(a.want)+'</td><td>'+esc(a.member||"")+(a.enClass?'<br><small>'+esc(a.enClass)+'</small>':'')+'</td><td>'+((a.courses||[]).map(function(c){return '<span class="ch">'+esc(c)+'</span>'}).join("")||'-')+'</td><td>'+(a.withMath?"함께 (20%↓)":"-")+'</td><td>'+esc(a.bus||"-")+'</td><td><a href="tel:'+esc(a.parentPhone)+'">'+esc(a.parentPhone)+'</a></td><td>'+stl(a.status)+'</td><td style="white-space:nowrap"><button class="ed" data-id="'+esc(a.id)+'">수정</button><button class="del" data-id="'+esc(a.id)+'" data-n="'+esc(a.studentName)+'">삭제</button></td></tr>'}).join("")+'</tbody></table>':'<div class="empty">아직 신청이 없습니다.</div>';
+ $("acList").innerHTML=al.length?'<table><thead><tr><th>접수</th><th>학생</th><th>구분</th><th>재원</th><th>반</th><th>올클리어 시간</th><th>연락처</th><th>상태</th><th></th></tr></thead><tbody>'+al.map(function(a){return '<tr><td>'+fmt(a.createdAt)+'</td><td><b>'+esc(a.studentName)+'</b><br><small>'+esc([a.school,a.grade].filter(Boolean).join(" "))+'</small></td><td>'+esc(a.want)+'</td><td>'+esc(a.member||"")+'</td><td>'+esc([a.klass,a.part].filter(Boolean).join(" ")||"-")+'</td><td>'+esc(a.slot||"-")+'</td><td><a href="tel:'+esc(a.parentPhone)+'">'+esc(a.parentPhone)+'</a></td><td>'+stl(a.status)+'</td><td style="white-space:nowrap"><button class="ed" data-id="'+esc(a.id)+'">수정</button><button class="del" data-id="'+esc(a.id)+'" data-n="'+esc(a.studentName)+'">삭제</button></td></tr>'}).join("")+'</tbody></table>':'<div class="empty">아직 신청이 없습니다.</div>';
 }
 $("lgo").onclick=async function(){pw=$("pw").value;if(await load()){sessionStorage.setItem("apply2pw",pw);show(true)}};
 $("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("lgo").click()});
@@ -139,6 +147,25 @@ document.addEventListener("click",async function(e){var b=e.target.closest(".del
  try{var r=await fetch("/api/apply2-admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw,action:"delete",id:b.dataset.id})}),j=await r.json();
   if(!j.ok){alert(j.message||"삭제하지 못했습니다.");b.disabled=false;b.textContent="삭제";return}
   apps=j.apps||[];render();}catch(x){alert("인터넷 연결을 확인해 주세요.");b.disabled=false;b.textContent="삭제"}});
+var STS=["접수","연락 완료","상담 완료","등록","보류","취소"],cur=null;
+var opt=function(l,v){return l.map(function(x){return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>'}).join("")};
+var sel=function(id,lab,l,v,blank){return '<label for="'+id+'">'+lab+'</label><select id="'+id+'">'+(blank?'<option value="">-</option>':'')+opt(l,v)+'</select>'};
+var txt=function(id,lab,v,t){return '<label for="'+id+'">'+lab+'</label><input type="'+(t||"text")+'" id="'+id+'" value="'+esc(v||"")+'">'};
+var cbx=function(id,lab,on,val){return '<div class="cb"><input type="checkbox" id="'+id+'"'+(val?' value="'+esc(val)+'"':'')+(on?' checked':'')+'><label for="'+id+'" style="margin:0;font-size:14.5px;color:var(--n)">'+esc(lab)+'</label></div>'};
+document.addEventListener("click",function(e){var b=e.target.closest(".ed");if(!b)return;var a=apps.filter(function(x){return x.id===b.dataset.id})[0];if(!a)return;cur=a;
+ var h='<div class="two"><div>'+txt("eName","학생 이름",a.studentName)+'</div><div>'+txt("eSchool","학교",a.school)+'</div></div><div class="two"><div>'+txt("ePhone","학부모 연락처",a.parentPhone,"tel")+'</div><div>'+sel("eGrade","학년",GR,a.grade)+'</div></div>';
+ if(a.kind===EN){h+='<div class="two"><div>'+sel("eWant","구분",["수강 신청","상담 요청"],a.want)+'</div><div>'+sel("eMember","영어 재원",["재원생","비재원생"],a.member)+'</div></div><div class="two"><div>'+txt("eEn","영어 반",a.enClass)+'</div><div>'+sel("eBus","등원",["등원 차량 이용","직접 등원"],a.bus,true)+'</div></div><label>강좌</label>'+COURSES.map(function(c,i){return cbx("eC"+i,c[0],(a.courses||[]).indexOf(c[0])>-1,c[0])}).join("")+cbx("eWm","수학 몰입수업 함께 수강 (20% 할인)",a.withMath)}
+ else{h+='<div class="two"><div>'+sel("eWant","구분",["참여 신청","상담 요청"],a.want)+'</div><div>'+sel("eMember","재원",["재원생","비재원생"],a.member)+'</div></div><div class="two"><div>'+sel("eKlass","수학 반",["월수금반","화목토반"],a.klass,true)+'</div><div>'+sel("ePart","부",["1부","2부"],a.part,true)+'</div></div>'}
+ h+='<div class="two"><div>'+sel("eSt","상태",STS,a.status||"접수")+'</div><div></div></div><label for="eMemo">관리자 메모</label><textarea id="eMemo" rows="2">'+esc(a.adminMemo||"")+'</textarea>';
+ $("dgh").textContent=a.studentName+" · "+a.kind+" 수정";$("dgb").innerHTML=h;$("dlg").showModal()});
+$("dgx").onclick=function(){$("dlg").close()};
+$("dgf").addEventListener("submit",async function(e){e.preventDefault();if(!cur)return;var g=function(i){var x=$(i);return x?x.value:undefined};
+ var ph2=g("ePhone").trim();if(!/^01\d-\d{3,4}-\d{4}$/.test(ph2))return alert("연락처를 010-0000-0000 형식으로 적어 주세요.");
+ var ed={studentName:g("eName").trim(),school:g("eSchool").trim(),parentPhone:ph2,grade:g("eGrade"),want:g("eWant"),member:g("eMember")};
+ if(cur.kind===EN){ed.enClass=g("eEn").trim();ed.bus=g("eBus");ed.withMath=$("eWm").checked;ed.courses=COURSES.map(function(c,i){return $("eC"+i).checked?c[0]:null}).filter(Boolean)}else{ed.klass=g("eKlass");ed.part=g("ePart")}
+ var b=$("dgs");b.disabled=true;b.textContent="저장 중";
+ try{var r=await fetch("/api/apply2-admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw,action:"update",id:cur.id,status:g("eSt"),adminMemo:g("eMemo"),edit:ed})}),j=await r.json();
+  b.disabled=false;b.textContent="저장";if(!j.ok)return alert(j.message||"저장하지 못했습니다.");apps=j.apps||[];render();$("dlg").close();}catch(x){b.disabled=false;b.textContent="저장";alert("인터넷 연결을 확인해 주세요.")}});
 $("rl").onclick=load;$("fEn").onchange=render;$("fAc").onchange=render;
 if(pw)load().then(function(ok){if(ok)show(true)});
 setInterval(function(){if(!$("app").hidden)load()},60000);
