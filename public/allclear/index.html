@@ -92,7 +92,7 @@ function draw(){
 f.addEventListener("change",function(){$("err").textContent="";draw()});draw();
 var ph=$("parentPhone");ph.addEventListener("input",function(){var d=ph.value.replace(/\D/g,"").slice(0,11);ph.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)});
 f.addEventListener("submit",async function(e){e.preventDefault();var E=$("err"),bad=function(m,el){E.textContent=m;if(el)el.focus()};E.textContent="";
- var fr={qr:"안내문 QR",site:"방학 사이트"},d={level:"중등",kind:"과제 올클리어",want:R("want"),grade:R("grade"),member:R("member"),klass:R("klass"),part:R("part"),studentName:$("studentName").value.trim(),school:$("school").value.trim(),parentPhone:ph.value.trim(),memo:$("memo").value.trim(),agree:$("agree").checked,website:f.website.value,source:fr[q.get("from")]||""};
+ var fr={qr:"안내문 QR",site:"방학 사이트",sms:"안내 문자"},d={level:"중등",kind:"과제 올클리어",want:R("want"),grade:R("grade"),member:R("member"),klass:R("klass"),part:R("part"),studentName:$("studentName").value.trim(),school:$("school").value.trim(),parentPhone:ph.value.trim(),memo:$("memo").value.trim(),agree:$("agree").checked,website:f.website.value,source:fr[q.get("from")]||""};
  var one=function(n){return f.querySelector('input[name="'+n+'"]')};
  if(!d.want)return bad("참여 신청과 상담 요청 중 하나를 골라 주세요.",one("want"));
  if(!d.grade)return bad("학년을 골라 주세요.",one("grade"));
