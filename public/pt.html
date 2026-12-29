@@ -505,7 +505,7 @@ function a4HTML(r){
      '<div style="background:#F3F5FA;border-radius:12px;padding:9px 11px;font-size:11.5px;line-height:1.7;margin-top:8px"><b style="color:#2D3B66">선생님 의견</b><br>'+(r.comment?esc(r.comment):autoComment(r))+'</div></div></div>'+
    foot+'</section>';
   return gshift(r.exam,p1+p2+a4P3(r,A,st,head,band,foot))}
-function a4View(i,ed){var r=ed?S.ed:S.list[i];if(!r)return;bar('<button class="btn s w" onclick="'+(ed?'preview()':'show('+i+')')+'">← 분석지</button> <button class="btn s o" onclick="print()">A4 인쇄 · PDF</button>');document.documentElement.classList.add('a4');$("#app").innerHTML='<div class="a4wrap">'+a4HTML(r)+'</div>';scrollTo(0,0)}
+function a4View(i,ed){var r=ed?S.ed:S.list[i];if(!r)return;bar('<button class="btn s w" onclick="'+(ed?'preview()':'show('+i+')')+'">← 분석지</button> '+(!ed&&r.token?'<button class="btn s w" onclick="copy(link(S.list['+i+'])+\'&a4=1\')">정밀 링크 복사</button> ':'')+'<button class="btn s o" onclick="print()">A4 인쇄 · PDF</button>');document.documentElement.classList.add('a4');$("#app").innerHTML='<div class="a4wrap">'+a4HTML(r)+'</div>';scrollTo(0,0)}
 /* ---------- 화면 ---------- */
 function bar(h){$("#barBtns").innerHTML=h||""}
 
@@ -569,10 +569,25 @@ function smsGo(){var ph=$("#smsph").value.replace(/[^0-9]/g,""),tx=$("#smstx").v
 function smsOne(i){var r=S.list[i];smsBox([r],link(r),analyze(r).ci)}
 function smsCombo(k){var ids=groups()[k]||[],rs=ids.map(function(i){return S.list[i]}),ov=ovGet(k);var As=rs.map(analyze),ci=ov!=null?ov:Math.max.apply(null,As.map(function(A){return A.ci}));smsBox(rs,comboLink(k),ci)}
 
+/* ---------- 정밀 분석지 바로 열기 ----------
+   /pt?r=토큰&a4=1  링크로 바로 열기 · /pt?a4=hub  평가 분석센터(학습 리포트 사이트 /exam/)가 연 창: 결과를 창끼리 주고받아 그리기만 하고 저장하지 않음 */
+var HUBS=["https://seokang-academy-report.netlify.app","https://seokang-math-report.netlify.app"];
+function a4Msg(t){$("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">'+esc(t)+'</p>'}
+function a4Open(rs,back){rs=rs.filter(function(r){return T(r.exam)});if(!rs.length){a4Msg("분석지를 찾을 수 없습니다.");return}
+  document.title=rs[0].name+" 수학 정밀 분석지";document.documentElement.classList.add("a4");var vp=document.querySelector("meta[name=viewport]");if(vp)vp.content="width=840";
+  bar((back?'<a class="btn s w" style="text-decoration:none" href="'+esc(back)+'">일반 분석지</a> ':'')+'<button class="btn s o" onclick="print()">A4 인쇄 · PDF</button>');
+  $("#app").innerHTML='<div class="a4wrap">'+rs.map(a4HTML).join("")+'</div>';scrollTo(0,0)}
+function hubOpen(){bar("");a4Msg("정밀 분석지를 준비하는 중…");
+  var t=setTimeout(function(){a4Msg("평가 분석센터에서 ‘정밀 분석지’를 다시 눌러 주세요.")},8000);
+  addEventListener("message",function(e){if(HUBS.indexOf(e.origin)<0||e.source!==window.opener||!e.data||e.data.type!="pt-a4")return;clearTimeout(t);var r=e.data.r||{};
+    a4Open([{exam:String(r.exam),name:String(r.name||""),school:String(r.school||""),date:String(r.date||""),wrong:(Array.isArray(r.wrong)?r.wrong:[]).map(Number).filter(function(n){return n>0&&n<100}),why:{}}],"")});
+  if(window.opener)HUBS.forEach(function(h){window.opener.postMessage({type:"pt-ready"},h)})}
+
 function viewParent(tok){
   $("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">분석지를 불러오는 중…</p>';
   var toks=tok.split(/[.,]/).filter(Boolean).slice(0,8).map(function(t){return (t.length==14&&t.slice(0,2)=="d-")?"d:"+t.slice(2):t});
   var one=function(t){return t.indexOf("d:")==0?fetch("/api/diag?r="+encodeURIComponent(t.slice(2))).then(function(r){return r.json()}).then(function(j){var c=j.ok&&conv(j.result);return c?{ok:true,result:c}:{ok:false}}):fetch("/api/pt?r="+encodeURIComponent(t)).then(function(r){return r.json()})};
+  if(new URLSearchParams(location.search).get("a4")){Promise.all(toks.map(one)).then(function(js){a4Open(js.filter(function(j){return j.ok}).map(function(j){return j.result}),location.pathname+"?r="+encodeURIComponent(tok))}).catch(function(){a4Msg("분석지를 불러오지 못했습니다. 새로고침해 주세요.")});return}
   if(toks.length>1||toks[0].indexOf("d:")==0){Promise.all(toks.map(one)).then(function(js){var rs=js.filter(function(j){return j.ok}).map(function(j){return j.result});
     if(!rs.length){$("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">분석지를 찾을 수 없습니다.</p>';return}
     document.title=rs[0].name+" 수학 통합 진단 분석지";bar('<button class="btn s o" onclick="print()">인쇄 · PDF</button>');
@@ -661,6 +676,7 @@ function fitPrint(){buildPM();var MM=96/25.4,W=264*MM,H=185*MM,R=document.docume
   R.classList.remove('pm')}
 
 (function(){var tok=new URLSearchParams(location.search).get("r");if(tok)return viewParent(tok);
+  if(new URLSearchParams(location.search).get("a4")=="hub")return hubOpen();
   if(!PW)return viewPin();load().then(function(ok){ok&&viewList()})})();
 </script>
 </body></html>
