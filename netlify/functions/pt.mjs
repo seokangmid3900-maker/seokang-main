@@ -7,7 +7,7 @@ import crypto from "node:crypto";
 import { DEFAULT_ADMIN_PASSWORD } from "../lib/config.mjs";
 import { store, json, clean } from "../lib/db.mjs";
 
-const EXAMS = ["e62-a", "e62-b", "m11-pre", "m11-all", "m12-geo", "m21-ineq", "m21-all", "m22-all", "m1-all", "m2-11", "m2-12", "dm11", "dm21", "dm22", "lm21", "lm22", "lm31", "lm32"];
+const EXAMS = ["e62-a", "e62-b", "m11-pre", "m11-all", "m11-d", "m12-geo", "m21-ineq", "m21-all", "m22-all", "m1-all", "m2-11", "m2-12", "dm11", "dm21", "dm22", "lm21", "lm22", "lm31", "lm32"];
 const WHY = ["", "구", "조", "개", "식", "계"];
 
 function sanitize(r) {
