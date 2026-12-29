@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>겨울방학 특강 신청 현황 · 송파캠퍼스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Montserrat:wght@700;800&display=swap">
+<style>
+:root{--n:#14213D;--n2:#22335C;--c:#E8604C;--g:#F2B705;--b:#2E6BD8;--t:#14A38B;--bg:#F3F5FA;--card:#fff;--sub:#5B6478;--line:#E2E7F1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--n);font:500 16px/1.5 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all}
+.num{font-family:Montserrat,sans-serif;font-weight:800}
+button,input,select{font:inherit}
+header{background:var(--n);color:#fff;padding:18px 0 22px;border-bottom:6px solid var(--c)}
+.in{max-width:1200px;margin:0 auto;padding:0 18px}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;font-weight:900;letter-spacing:-.03em}header small{display:block;opacity:.75;font-size:13px;margin-top:2px}
+.hb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hb a,.hb button{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer}
+.hb .up{font-size:13px;opacity:.75}
+main{padding:20px 0 60px}
+.login{max-width:380px;margin:60px auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 6px 24px rgba(20,33,61,.08)}
+.login h2{margin:0 0 14px;font-size:20px}.login input{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px}
+.login button{width:100%;margin-top:10px;border:0;border-radius:12px;padding:13px;background:var(--c);color:#fff;font-weight:900;font-size:17px;cursor:pointer}
+#lerr{color:#C0392B;font-weight:800;min-height:22px;margin-top:8px}
+.kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.k{background:var(--card);border-radius:18px;padding:16px 18px;position:relative;overflow:hidden}
+.k:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--a,var(--n))}
+.k span{font-size:14px;font-weight:800;color:var(--sub)}.k b{display:block;font-size:36px;letter-spacing:-1px;line-height:1.15;color:var(--a,var(--n))}.k small{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.p{background:var(--card);border-radius:20px;padding:20px 22px}
+.p h2{margin:0 0 4px;font-size:20px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.p h2 i{font-style:normal;font-size:13px;font-weight:900;color:#fff;border-radius:999px;padding:3px 10px;background:var(--a,var(--n))}
+.p .s{color:var(--sub);font-size:14px;margin:0 0 14px}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:190px 1fr 54px;align-items:center;gap:10px}
+.br .l{font-weight:800;font-size:15px;line-height:1.3}.br .l small{display:block;font-weight:700;font-size:12.5px;color:var(--sub)}
+.tr{height:30px;background:#EEF1F7;border-radius:9px;overflow:hidden;display:flex}
+.tr div{height:100%;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.br .v{font-size:20px;text-align:right}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--sub);margin-top:12px}.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.mi{background:var(--bg);border-radius:14px;padding:12px 14px}.mi span{font-size:13px;font-weight:800;color:var(--sub)}.mi b{display:block;font-size:24px}
+.money{background:var(--n);color:#fff;border-radius:16px;padding:16px 18px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.money span{font-size:14px;opacity:.85}.money b{font-size:30px;letter-spacing:-1px;color:var(--g)}
+.mx{display:grid;grid-template-columns:110px repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.mx .h{font-size:14px;font-weight:900;color:var(--sub);text-align:center;align-self:end}
+.mx .rh{font-weight:900;display:flex;align-items:center}
+.cell{border-radius:16px;padding:14px;text-align:center;color:var(--n)}
+.cell b{display:block;font-size:34px;line-height:1.1}.cell small{font-size:12.5px;font-weight:800;opacity:.8}
+.dn{display:flex;align-items:center;gap:18px;margin-top:16px}
+.dn svg{flex:none}
+.dl{display:grid;gap:6px;font-size:14px;font-weight:800}.dl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tbl{background:var(--card);border-radius:20px;padding:20px 22px;margin-bottom:16px;overflow:auto}
+.tbl .t{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tbl h2{margin:0;font-size:20px;font-weight:900}
+.tbl select{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:820px}
+th{text-align:left;color:var(--sub);font-size:13px;font-weight:900;padding:8px 10px;border-bottom:2px solid var(--n)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td b{font-weight:900}td a{white-space:nowrap}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:900;background:#EEF1F7;white-space:nowrap}
+.st.new{background:#FDE5E0;color:#B23A27}.st.done{background:#DDF3EE;color:#0E7A66}
+.ch{display:inline-block;border-radius:8px;padding:1px 8px;font-size:12.5px;font-weight:800;background:#EEF1F7;margin:0 4px 4px 0;white-space:nowrap}
+.empty{color:var(--sub);text-align:center;padding:24px}
+[hidden]{display:none!important}
+@media(max-width:980px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:140px 1fr 44px}}
+</style>
+</head>
+<body>
+<header><div class="in"><div><h1>겨울방학 특강 신청 현황</h1><small>서강수학원 송파캠퍼스 · CLS 영어 겨울특강 · 과제 올클리어</small></div>
+<div class="hb" id="hb" hidden><span class="up" id="up"></span><button id="rl">새로고침</button><a href="/apply/admin.html">신청 관리(연락·상태)</a></div></div></header>
+<main class="in">
+<div class="login" id="login"><h2>관리자 로그인</h2><input type="password" id="pw" placeholder="관리자 비밀번호" autocomplete="current-password"><button id="lgo">현황 보기</button><div id="lerr"></div></div>
+<div id="app" hidden>
+<section class="kpi" id="kpi"></section>
+<section class="grid">
+ <div class="p" style="--a:var(--c)"><h2>CLS 영어 겨울특강 <i>강좌별</i></h2><p class="s">수강 신청한 강좌 기준 · 한 학생이 여러 강좌를 고를 수 있어요</p><div class="bars" id="enBars"></div>
+  <div class="lg"><span><i style="background:var(--c)"></i>예비중1</span><span><i style="background:var(--b)"></i>예비중2</span><span><i style="background:var(--n)"></i>예비중3</span></div>
+  <div class="mini" id="enMini"></div>
+  <div class="money"><span>예상 수강료 합계 (수강 신청 · 수학 몰입 함께 20% 할인 반영)</span><b class="num" id="enMoney">0원</b></div></div>
+ <div class="p" style="--a:var(--t)"><h2>과제 올클리어 <i>반 × 부</i></h2><p class="s">참여 신청 기준 · 재원생 무료</p><div class="mx" id="acMx"></div>
+  <div class="dn"><svg id="acDn" width="130" height="130" viewBox="0 0 42 42" aria-label="올클리어 학년별 비율"></svg><div class="dl" id="acDl"></div></div>
+  <div class="mini" id="acMini"></div></div>
+</section>
+<section class="tbl"><div class="t"><h2>영어 겨울특강 신청자</h2><select id="fEn"><option value="">전체</option><option>수강 신청</option><option>상담 요청</option></select></div><div id="enList"></div></section>
+<section class="tbl"><div class="t"><h2>과제 올클리어 신청자</h2><select id="fAc"><option value="">전체</option><option>참여 신청</option><option>상담 요청</option></select></div><div id="acList"></div></section>
+</div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},pw=sessionStorage.getItem("apply2pw")||"",apps=[];
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var EN="영어 겨울특강",AC="과제 올클리어",GR=["예비중1","예비중2","예비중3"],GC={"예비중1":"var(--c)","예비중2":"var(--b)","예비중3":"var(--n)"},GH={"예비중1":"#E8604C","예비중2":"#2E6BD8","예비중3":"#14213D"};
+var COURSES=[["수능 독해 특강 (월수금)","수능 독해 특강","월수금"],["수능 High Level 구문 (화목)","수능 High Level 구문","화목"],["문법 특강 Level 2 (월수금)","문법 특강 Level 2","월수금"],["문법 특강 Level 2 (화목)","문법 특강 Level 2","화목"],["문법 특강 Level 3 (화목)","문법 특강 Level 3","화목"]];
+var FEE=220000,won=function(v){return Math.round(v).toLocaleString("ko-KR")+"원"};
+var fmt=function(s){var d=new Date(s);return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+function show(on,m){$("login").hidden=on;$("app").hidden=!on;$("hb").hidden=!on;$("lerr").textContent=m||""}
+async function load(){try{var r=await fetch("/api/apply2-admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw,action:"list"})}),j=await r.json();
+ if(!j.ok){sessionStorage.removeItem("apply2pw");show(false,j.message||"비밀번호를 확인해 주세요.");return false}
+ apps=j.apps||[];render();$("up").textContent=new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+" 기준";return true}
+ catch(e){$("lerr").textContent="인터넷 연결을 확인해 주세요.";return false}}
+function stl(s){return '<span class="st'+(s==="접수"?" new":s==="등록"?" done":"")+'">'+esc(s||"접수")+'</span>'}
+function render(){
+ var en=apps.filter(function(a){return a.kind===EN}),ac=apps.filter(function(a){return a.kind===AC});
+ var enReg=en.filter(function(a){return a.want==="수강 신청"}),acReg=ac.filter(function(a){return a.want==="참여 신청"});
+ var seats=enReg.reduce(function(s,a){return s+(a.courses||[]).length},0);
+ var nw=en.concat(ac).filter(function(a){return a.status==="접수"}).length;
+ $("kpi").innerHTML=[["영어특강 수강 신청",enReg.length,"명 · 상담 요청 "+(en.length-enReg.length)+"건","var(--c)"],["영어특강 강좌 신청",seats,"개 강좌 (중복 포함)","var(--g)"],["올클리어 참여 신청",acReg.length,"명 · 상담 요청 "+(ac.length-acReg.length)+"건","var(--t)"],["새 접수 (연락 전)",nw,"건","#B23A27"],["등록 완료",en.concat(ac).filter(function(a){return a.status==="등록"}).length,"명","var(--b)"]].map(function(x){return '<div class="k" style="--a:'+x[3]+'"><span>'+x[0]+'</span><b class="num">'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join("");
+ // 영어 강좌별 막대
+ var cnt=COURSES.map(function(c){var by={};GR.forEach(function(g){by[g]=0});enReg.forEach(function(a){if((a.courses||[]).indexOf(c[0])>-1)by[a.grade]=(by[a.grade]||0)+1});return {c:c,by:by,t:GR.reduce(function(s,g){return s+by[g]},0)}});
+ var mx=Math.max(1,Math.max.apply(null,cnt.map(function(x){return x.t})));
+ $("enBars").innerHTML=cnt.map(function(x){return '<div class="br"><div class="l">'+x.c[1]+'<small>'+x.c[2]+'</small></div><div class="tr" aria-label="'+x.c[0]+' '+x.t+'명">'+GR.map(function(g){return x.by[g]?'<div style="width:'+(x.by[g]/mx*100)+'%;background:'+GC[g]+'" title="'+g+' '+x.by[g]+'명"></div>':''}).join("")+'</div><div class="v num">'+x.t+'</div></div>'}).join("");
+ var wm=enReg.filter(function(a){return a.withMath}).length,bus=enReg.filter(function(a){return a.bus==="등원 차량 이용"}).length,mem=enReg.filter(function(a){return a.member==="재원생"}).length;
+ $("enMini").innerHTML=[["수학 몰입 함께",wm+"명"],["등원 차량 이용",bus+"명"],["영어 재원생",mem+" / "+enReg.length+"명"]].map(function(x){return '<div class="mi"><span>'+x[0]+'</span><b class="num">'+x[1]+'</b></div>'}).join("");
+ $("enMoney").textContent=won(enReg.reduce(function(s,a){return s+FEE*(a.courses||[]).length*(a.withMath?0.8:1)},0));
+ // 올클리어 반×부
+ var K=["월수금반","화목토반"],P=[["2부","수업 전 1:30~3:30"],["1부","수업 후 6:30~8:30"]];
+ var cmax=1,cell={};K.forEach(function(k){P.forEach(function(p){var n=acReg.filter(function(a){return a.klass===k&&a.part===p[0]}).length;cell[k+p[0]]=n;cmax=Math.max(cmax,n)})});
+ $("acMx").innerHTML='<div></div>'+P.map(function(p){return '<div class="h">'+p[0]+'<br><small style="font-weight:700">'+p[1]+'</small></div>'}).join("")+K.map(function(k){return '<div class="rh">'+k+'</div>'+P.map(function(p){var n=cell[k+p[0]],a=n/cmax;return '<div class="cell" style="background:rgba(20,163,139,'+(0.1+a*0.75).toFixed(2)+');color:'+(a>0.55?"#fff":"var(--n)")+'"><b class="num">'+n+'</b><small>명</small></div>'}).join("")}).join("");
+ var gn=GR.map(function(g){return acReg.filter(function(a){return a.grade===g}).length}),tot=gn.reduce(function(s,v){return s+v},0),off=25,svg='<circle cx="21" cy="21" r="15.9" fill="none" stroke="#EEF1F7" stroke-width="6"></circle>';
+ if(tot)GR.forEach(function(g,i){var pc=gn[i]/tot*100;if(pc)svg+='<circle cx="21" cy="21" r="15.9" fill="none" stroke="'+GH[g]+'" stroke-width="6" stroke-dasharray="'+pc+' '+(100-pc)+'" stroke-dashoffset="'+off+'"></circle>';off-=pc});
+ $("acDn").innerHTML=svg;
+ $("acDl").innerHTML=GR.map(function(g,i){return '<div><i style="background:'+GH[g]+'"></i>'+g+' <span class="num">'+gn[i]+'</span>명</div>'}).join("")+'<div style="color:var(--sub)">합계 <span class="num">'+tot+'</span>명</div>';
+ var noCls=acReg.filter(function(a){return !a.klass||!a.part}).length;
+ $("acMini").innerHTML=[["반·부 미입력",noCls+"명"],["비재원생 문의",ac.filter(function(a){return a.member==="비재원생"}).length+"건"],["연락 전",ac.filter(function(a){return a.status==="접수"}).length+"건"]].map(function(x){return '<div class="mi"><span>'+x[0]+'</span><b class="num">'+x[1]+'</b></div>'}).join("");
+ // 표
+ var fe=$("fEn").value,fa=$("fAc").value,el=en.filter(function(a){return !fe||a.want===fe}),al=ac.filter(function(a){return !fa||a.want===fa});
+ $("enList").innerHTML=el.length?'<table><thead><tr><th>접수</th><th>학생</th><th>구분</th><th>영어</th><th>강좌</th><th>수학 몰입</th><th>등원</th><th>연락처</th><th>상태</th></tr></thead><tbody>'+el.map(function(a){return '<tr><td>'+fmt(a.createdAt)+'</td><td><b>'+esc(a.studentName)+'</b><br><small>'+esc([a.school,a.grade].filter(Boolean).join(" "))+'</small></td><td>'+esc(a.want)+'</td><td>'+esc(a.member||"")+(a.enClass?'<br><small>'+esc(a.enClass)+'</small>':'')+'</td><td>'+((a.courses||[]).map(function(c){return '<span class="ch">'+esc(c)+'</span>'}).join("")||'-')+'</td><td>'+(a.withMath?"함께 (20%↓)":"-")+'</td><td>'+esc(a.bus||"-")+'</td><td><a href="tel:'+esc(a.parentPhone)+'">'+esc(a.parentPhone)+'</a></td><td>'+stl(a.status)+'</td></tr>'}).join("")+'</tbody></table>':'<div class="empty">아직 신청이 없습니다.</div>';
+ $("acList").innerHTML=al.length?'<table><thead><tr><th>접수</th><th>학생</th><th>구분</th><th>재원</th><th>반</th><th>올클리어 시간</th><th>연락처</th><th>상태</th></tr></thead><tbody>'+al.map(function(a){return '<tr><td>'+fmt(a.createdAt)+'</td><td><b>'+esc(a.studentName)+'</b><br><small>'+esc([a.school,a.grade].filter(Boolean).join(" "))+'</small></td><td>'+esc(a.want)+'</td><td>'+esc(a.member||"")+'</td><td>'+esc([a.klass,a.part].filter(Boolean).join(" ")||"-")+'</td><td>'+esc(a.slot||"-")+'</td><td><a href="tel:'+esc(a.parentPhone)+'">'+esc(a.parentPhone)+'</a></td><td>'+stl(a.status)+'</td></tr>'}).join("")+'</tbody></table>':'<div class="empty">아직 신청이 없습니다.</div>';
+}
+$("lgo").onclick=async function(){pw=$("pw").value;if(await load()){sessionStorage.setItem("apply2pw",pw);show(true)}};
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("lgo").click()});
+$("rl").onclick=load;$("fEn").onchange=render;$("fAc").onchange=render;
+if(pw)load().then(function(ok){if(ok)show(true)});
+setInterval(function(){if(!$("app").hidden)load()},60000);
+})();
+</script>
+</body>
+</html>
