@@ -619,8 +619,10 @@ function a4Open(rs,back){rs=rs.filter(function(r){return T(r.exam)});if(!rs.leng
 function hubOpen(){bar("");a4Msg("정밀 분석지를 준비하는 중…");
   var t=setTimeout(function(){a4Msg("평가 분석센터에서 ‘정밀 분석지’를 다시 눌러 주세요.")},8000);
   addEventListener("message",function(e){if(HUBS.indexOf(e.origin)<0||e.source!==window.opener||!e.data||e.data.type!="pt-a4")return;clearTimeout(t);var r=e.data.r||{};
-    a4Open([{exam:String(r.exam),name:String(r.name||""),school:String(r.school||""),date:String(r.date||""),wrong:(Array.isArray(r.wrong)?r.wrong:[]).map(Number).filter(function(n){return n>0&&n<100}),why:{}}],"")});
+    r={exam:String(r.exam),name:String(r.name||""),school:String(r.school||""),date:String(r.date||""),wrong:(Array.isArray(r.wrong)?r.wrong:[]).map(Number).filter(function(n){return n>0&&n<100}),why:{}};a4Open([r],"");if(T(r.exam))$("#barBtns").insertAdjacentHTML("afterbegin",'<button class="btn s w" onclick="hubEdit()">힌트 △ · 원인 넣어 다시 진단</button> ');S.hub=r});
   if(window.opener)HUBS.forEach(function(h){window.opener.postMessage({type:"pt-ready"},h)})}
+
+function hubEdit(){document.documentElement.classList.remove('a4');S.go=S.hub;if(!PW)return viewPin();load().then(function(ok){ok&&home()})}
 
 function viewParent(tok){
   $("#app").innerHTML='<p style="color:#fff;text-align:center;margin-top:60px">분석지를 불러오는 중…</p>';
@@ -642,7 +644,10 @@ function viewPin(){
   bar("");
   $("#app").innerHTML='<section class="page" style="max-width:420px;margin:40px auto;text-align:center"><h2>선생님 화면</h2><p class="muted">관리자 비밀번호를 입력하세요.</p><input class="t" id="pin" type="password" style="text-align:center" onkeydown="if(event.key==\'Enter\')chkPin()"><div style="margin-top:12px"><button class="btn" onclick="chkPin()">들어가기</button></div></section>';
 }
-function chkPin(){PW=$("#pin").value;api({action:"list"}).then(function(j){if(!j.ok){toast(j.message||"비밀번호를 확인해 주세요");return}try{sessionStorage.setItem("ptpw",PW)}catch(e){}S.list=j.list;viewList()})}
+function chkPin(){PW=$("#pin").value;api({action:"list"}).then(function(j){if(!j.ok){toast(j.message||"비밀번호를 확인해 주세요");return}try{sessionStorage.setItem("ptpw",PW)}catch(e){}load().then(function(ok){ok&&home()})})}
+/* 평가 분석센터에서 온 경우: 고른 시험(/pt?new=시험번호) 또는 넘겨받은 결과로 입력 화면을 바로 엶 */
+function home(){var g=S.go;S.go=null;if(!g||!T(g.exam))return viewList();S.deep=1;var k=-1;if(g.name)S.list.forEach(function(x,i){if(k<0&&!x.online&&x.exam==g.exam&&nm(x)==nm(g)&&(x.date||'')==(g.date||''))k=i});
+  if(k>=0){edit(k);toast('저장된 분석지를 열었습니다');return}edit(null);if(g.name){S.ed.name=g.name;S.ed.school=g.school;S.ed.date=g.date||S.ed.date}pickEx(g.exam);if(g.name){S.ed.wrong=g.wrong.slice().sort(function(a,b){return a-b});drawEdit()}scrollTo(0,0)}
 var DMAP={m11:"dm11",m21:"dm21",m22:"dm22",p62:"e62-a",x11p:"m11-pre",x11a:"m11-all",x12g:"m12-geo",x21i:"m21-ineq",x21a:"m21-all",x22a:"m22-all",y11:"m2-11",y12:"m2-12"};
 function conv(d){var ex=DMAP[d.exam];if(!ex||!d.items)return null;var why={},hint=0;d.items.forEach(function(it){if(!it.ok&&it.why)why[it.n]=it.why;hint+=it.h||0});
   return {id:"d_"+d.id,online:1,exam:ex,name:d.name,school:d.school||"",date:String(d.date||"").slice(0,10),wrong:d.items.filter(function(it){return !it.ok}).map(function(it){return it.n}),hq:d.items.filter(function(it){return it.ok&&(it.h||it.p2)}).map(function(it){return it.n}),why:why,hl:d.items.reduce(function(o,it){if(it.ok&&it.h)o[it.n]=it.h;return o},{}),hint:hint,comment:d.comment||"",token:"d:"+d.token}}
@@ -698,7 +703,7 @@ function save(){var r=S.ed;if(!r.exam||!r.name.trim()){toast("시험지와 이�
       var id=ids[k],d=m.d[id],x=JSON.parse(JSON.stringify(r));x.exam=id;x.wrong=d.wrong;x.hq=d.hq;x.why=d.why;delete x.id;if(k>0)x.comment="";
       api({action:"save",result:x}).then(function(j){if(!j.ok){toast((j.message||"저장 실패")+" ("+T(id).code+")");return}one(k+1)})};
     one(0);return}
-  api({action:"save",result:r}).then(function(j){if(!j.ok){toast(j.message||"저장 실패");return}toast("저장했습니다");load().then(function(ok){if(!ok)return;var i=S.list.map(function(x){return x.id}).indexOf(j.id);show(i<0?0:i)})})}
+  api({action:"save",result:r}).then(function(j){if(!j.ok){toast(j.message||"저장 실패");return}toast("저장했습니다");load().then(function(ok){if(!ok)return;var i=S.list.map(function(x){return x.id}).indexOf(j.id);i=i<0?0:i;S.deep?a4View(i):show(i)})})}
 
 var PMCSS=null;
 function buildPM(){if(PMCSS)return;var out=[];
@@ -717,6 +722,7 @@ function fitPrint(){buildPM();var MM=96/25.4,W=264*MM,H=185*MM,R=document.docume
 
 (function(){var tok=new URLSearchParams(location.search).get("r");if(tok)return viewParent(tok);
   if(new URLSearchParams(location.search).get("a4")=="hub")return hubOpen();
-  if(!PW)return viewPin();load().then(function(ok){ok&&viewList()})})();
+  var nw=new URLSearchParams(location.search).get("new");if(nw&&T(nw))S.go={exam:nw};
+  if(!PW)return viewPin();load().then(function(ok){ok&&home()})})();
 </script>
 </body></html>
